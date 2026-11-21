@@ -1,0 +1,2040 @@
+{
+ "goods": [
+  {
+   "id": "wood",
+   "name": "Wood",
+   "kind": "raw",
+   "keeps": true,
+   "value": 1,
+   "emoji": "🪵"
+  },
+  {
+   "id": "stone",
+   "name": "Stone",
+   "kind": "raw",
+   "keeps": true,
+   "value": 1,
+   "emoji": "🪨"
+  },
+  {
+   "id": "clay",
+   "name": "Clay",
+   "kind": "raw",
+   "keeps": true,
+   "value": 1,
+   "emoji": "🟤"
+  },
+  {
+   "id": "ore",
+   "name": "Iron ore",
+   "kind": "raw",
+   "keeps": true,
+   "value": 2,
+   "emoji": "⛏️"
+  },
+  {
+   "id": "hides",
+   "name": "Hides",
+   "kind": "raw",
+   "keeps": true,
+   "value": 2,
+   "emoji": "🧶"
+  },
+  {
+   "id": "flax",
+   "name": "Flax",
+   "kind": "raw",
+   "keeps": true,
+   "value": 1,
+   "emoji": "🌾"
+  },
+  {
+   "id": "herbs",
+   "name": "Herbs",
+   "kind": "raw",
+   "keeps": true,
+   "value": 2,
+   "emoji": "🌿"
+  },
+  {
+   "id": "grain",
+   "name": "Grain",
+   "kind": "food",
+   "keeps": true,
+   "value": 1,
+   "emoji": "🌾"
+  },
+  {
+   "id": "veg",
+   "name": "Vegetables",
+   "kind": "food",
+   "keeps": false,
+   "value": 1,
+   "emoji": "🥕"
+  },
+  {
+   "id": "meat",
+   "name": "Meat",
+   "kind": "food",
+   "keeps": false,
+   "value": 2,
+   "emoji": "🍖"
+  },
+  {
+   "id": "fish",
+   "name": "Fish",
+   "kind": "food",
+   "keeps": false,
+   "value": 1,
+   "emoji": "🐟"
+  },
+  {
+   "id": "fruit",
+   "name": "Fruit and berries",
+   "kind": "food",
+   "keeps": false,
+   "value": 1,
+   "emoji": "🍎"
+  },
+  {
+   "id": "firewood",
+   "name": "Firewood",
+   "kind": "made",
+   "keeps": true,
+   "value": 0.5,
+   "emoji": "🔥"
+  },
+  {
+   "id": "planks",
+   "name": "Planks",
+   "kind": "made",
+   "keeps": true,
+   "value": 2,
+   "emoji": "🪵"
+  },
+  {
+   "id": "iron",
+   "name": "Iron",
+   "kind": "made",
+   "keeps": true,
+   "value": 5,
+   "emoji": "⚙️"
+  },
+  {
+   "id": "tools",
+   "name": "Tools",
+   "kind": "made",
+   "keeps": true,
+   "value": 6,
+   "emoji": "🔨"
+  },
+  {
+   "id": "leather",
+   "name": "Leather",
+   "kind": "made",
+   "keeps": true,
+   "value": 3,
+   "emoji": "👞"
+  },
+  {
+   "id": "cloth",
+   "name": "Cloth",
+   "kind": "made",
+   "keeps": true,
+   "value": 3,
+   "emoji": "🧵"
+  },
+  {
+   "id": "coats",
+   "name": "Coats",
+   "kind": "made",
+   "keeps": true,
+   "value": 8,
+   "emoji": "🧥"
+  },
+  {
+   "id": "pots",
+   "name": "Pots",
+   "kind": "made",
+   "keeps": true,
+   "value": 2,
+   "emoji": "🏺"
+  },
+  {
+   "id": "poultice",
+   "name": "Poultices",
+   "kind": "made",
+   "keeps": true,
+   "value": 4,
+   "emoji": "🩹"
+  },
+  {
+   "id": "medicine",
+   "name": "Medicine",
+   "kind": "made",
+   "keeps": true,
+   "value": 8,
+   "emoji": "🧪"
+  },
+  {
+   "id": "bread",
+   "name": "Bread",
+   "kind": "food",
+   "keeps": false,
+   "value": 2,
+   "emoji": "🍞"
+  },
+  {
+   "id": "smoked",
+   "name": "Smoked food",
+   "kind": "food",
+   "keeps": true,
+   "value": 2,
+   "emoji": "🥓"
+  },
+  {
+   "id": "ale",
+   "name": "Ale",
+   "kind": "made",
+   "keeps": true,
+   "value": 3,
+   "emoji": "🍺"
+  }
+ ],
+ "buildings": [
+  {
+   "id": "shelter",
+   "name": "Shelter",
+   "areas": [
+    "green",
+    "meadow",
+    "river",
+    "forest",
+    "hills"
+   ],
+   "cost": {
+    "wood": 6
+   },
+   "bp": 3,
+   "workers": 0,
+   "does": "Houses 3; burns more firewood",
+   "opens": 0,
+   "kind": "house",
+   "emoji": "⛺",
+   "beds": 3,
+   "fire": [
+    2,
+    0,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "house",
+   "name": "Wooden house",
+   "areas": [
+    "meadow",
+    "green",
+    "river"
+   ],
+   "cost": {
+    "wood": 16,
+    "stone": 4
+   },
+   "bp": 8,
+   "workers": 0,
+   "does": "Houses 4",
+   "opens": 0,
+   "kind": "house",
+   "emoji": "🏠",
+   "beds": 4,
+   "fire": [
+    2,
+    0,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "stonehouse",
+   "name": "Stone house",
+   "areas": [
+    "meadow",
+    "green",
+    "river",
+    "hills"
+   ],
+   "cost": {
+    "planks": 6,
+    "stone": 20
+   },
+   "bp": 14,
+   "workers": 0,
+   "does": "Houses 5; burns less firewood",
+   "opens": 3,
+   "kind": "house",
+   "emoji": "🏡",
+   "beds": 5,
+   "fire": [
+    1,
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "field",
+   "name": "Field",
+   "areas": [
+    "meadow",
+    "river"
+   ],
+   "cost": {
+    "wood": 4
+   },
+   "bp": 4,
+   "workers": 2,
+   "does": "Grows grain, vegetables or flax; 20% more on the Riverside",
+   "opens": 0,
+   "kind": "farm",
+   "emoji": "🌾",
+   "skill": "farm"
+  },
+  {
+   "id": "forager",
+   "name": "Forager's hut",
+   "areas": [
+    "forest"
+   ],
+   "cost": {
+    "wood": 8
+   },
+   "bp": 4,
+   "workers": 2,
+   "does": "Fruit and herbs",
+   "opens": 0,
+   "kind": "gather",
+   "emoji": "🧺",
+   "skill": "forage"
+  },
+  {
+   "id": "hunter",
+   "name": "Hunter's lodge",
+   "areas": [
+    "forest"
+   ],
+   "cost": {
+    "wood": 10,
+    "stone": 2
+   },
+   "bp": 5,
+   "workers": 2,
+   "does": "Meat and hides",
+   "opens": 0,
+   "kind": "gather",
+   "emoji": "🦌",
+   "skill": "forage"
+  },
+  {
+   "id": "dock",
+   "name": "Fishing dock",
+   "areas": [
+    "river"
+   ],
+   "cost": {
+    "wood": 12
+   },
+   "bp": 6,
+   "workers": 2,
+   "does": "Fish",
+   "opens": 0,
+   "kind": "gather",
+   "emoji": "⚓",
+   "skill": "forage"
+  },
+  {
+   "id": "pasture",
+   "name": "Pasture",
+   "areas": [
+    "meadow"
+   ],
+   "cost": {
+    "wood": 10
+   },
+   "bp": 6,
+   "workers": 1,
+   "does": "Meat and hides all year",
+   "opens": 2,
+   "kind": "gather",
+   "emoji": "🐐",
+   "skill": "farm"
+  },
+  {
+   "id": "orchard",
+   "name": "Orchard",
+   "areas": [
+    "meadow"
+   ],
+   "cost": {
+    "wood": 8
+   },
+   "bp": 6,
+   "workers": 1,
+   "does": "Fruit each autumn, after two years",
+   "opens": 4,
+   "kind": "gather",
+   "emoji": "🍎",
+   "skill": "farm"
+  },
+  {
+   "id": "storehouse",
+   "name": "Storehouse",
+   "areas": [
+    "green"
+   ],
+   "cost": {
+    "wood": 14,
+    "stone": 4
+   },
+   "bp": 10,
+   "workers": 0,
+   "does": "200 more storage",
+   "opens": 0,
+   "kind": "store",
+   "emoji": "🏚️"
+  },
+  {
+   "id": "cellar",
+   "name": "Root cellar",
+   "areas": [
+    "green"
+   ],
+   "cost": {
+    "wood": 6,
+    "stone": 12
+   },
+   "bp": 8,
+   "workers": 0,
+   "does": "Fresh food spoils at 10%, not 25%",
+   "opens": 1,
+   "kind": "store",
+   "emoji": "🥔"
+  },
+  {
+   "id": "woodcutter",
+   "name": "Woodcutter's camp",
+   "areas": [
+    "forest"
+   ],
+   "cost": {
+    "wood": 6
+   },
+   "bp": 3,
+   "workers": 3,
+   "does": "Wood",
+   "opens": 0,
+   "kind": "gather",
+   "emoji": "🪓",
+   "skill": "labour"
+  },
+  {
+   "id": "woodshed",
+   "name": "Woodshed",
+   "areas": [
+    "green"
+   ],
+   "cost": {
+    "wood": 6
+   },
+   "bp": 3,
+   "workers": 2,
+   "does": "Firewood",
+   "opens": 0,
+   "kind": "shop",
+   "emoji": "🔥",
+   "skill": "craft"
+  },
+  {
+   "id": "quarry",
+   "name": "Quarry",
+   "areas": [
+    "hills"
+   ],
+   "cost": {
+    "wood": 10
+   },
+   "bp": 6,
+   "workers": 3,
+   "does": "Stone",
+   "opens": 0,
+   "kind": "gather",
+   "emoji": "🪨",
+   "skill": "labour"
+  },
+  {
+   "id": "claypit",
+   "name": "Clay pit",
+   "areas": [
+    "river",
+    "hills"
+   ],
+   "cost": {
+    "wood": 6
+   },
+   "bp": 4,
+   "workers": 2,
+   "does": "Clay",
+   "opens": 0,
+   "kind": "gather",
+   "emoji": "🟤",
+   "skill": "labour"
+  },
+  {
+   "id": "mine",
+   "name": "Mine",
+   "areas": [
+    "hills"
+   ],
+   "cost": {
+    "wood": 16,
+    "stone": 10
+   },
+   "bp": 12,
+   "workers": 3,
+   "does": "Iron ore",
+   "opens": 1,
+   "kind": "gather",
+   "emoji": "⛏️",
+   "skill": "labour"
+  },
+  {
+   "id": "sawmill",
+   "name": "Sawmill",
+   "areas": [
+    "green",
+    "river"
+   ],
+   "cost": {
+    "wood": 14,
+    "stone": 4
+   },
+   "bp": 8,
+   "workers": 2,
+   "does": "Planks",
+   "opens": 1,
+   "kind": "shop",
+   "emoji": "🪚",
+   "skill": "craft"
+  },
+  {
+   "id": "tannery",
+   "name": "Tannery",
+   "areas": [
+    "green"
+   ],
+   "cost": {
+    "wood": 10,
+    "stone": 4
+   },
+   "bp": 6,
+   "workers": 2,
+   "does": "Leather",
+   "opens": 1,
+   "kind": "shop",
+   "emoji": "🧶",
+   "skill": "craft"
+  },
+  {
+   "id": "weaver",
+   "name": "Weaver",
+   "areas": [
+    "green"
+   ],
+   "cost": {
+    "wood": 12
+   },
+   "bp": 6,
+   "workers": 2,
+   "does": "Cloth and coats",
+   "opens": 1,
+   "kind": "shop",
+   "emoji": "🧵",
+   "skill": "craft"
+  },
+  {
+   "id": "kiln",
+   "name": "Kiln",
+   "areas": [
+    "green"
+   ],
+   "cost": {
+    "wood": 4,
+    "stone": 12,
+    "clay": 6
+   },
+   "bp": 8,
+   "workers": 2,
+   "does": "Pots",
+   "opens": 1,
+   "kind": "shop",
+   "emoji": "🏺",
+   "skill": "craft"
+  },
+  {
+   "id": "smokehouse",
+   "name": "Smokehouse",
+   "areas": [
+    "green"
+   ],
+   "cost": {
+    "wood": 10,
+    "stone": 6
+   },
+   "bp": 6,
+   "workers": 2,
+   "does": "Smoked food",
+   "opens": 1,
+   "kind": "shop",
+   "emoji": "🥓",
+   "skill": "craft"
+  },
+  {
+   "id": "smelter",
+   "name": "Smelter",
+   "areas": [
+    "green",
+    "hills"
+   ],
+   "cost": {
+    "wood": 6,
+    "stone": 16,
+    "clay": 6
+   },
+   "bp": 10,
+   "workers": 2,
+   "does": "Iron",
+   "opens": 1,
+   "kind": "shop",
+   "emoji": "🌋",
+   "skill": "craft"
+  },
+  {
+   "id": "smithy",
+   "name": "Smithy",
+   "areas": [
+    "green"
+   ],
+   "cost": {
+    "planks": 8,
+    "stone": 10,
+    "iron": 2
+   },
+   "bp": 10,
+   "workers": 2,
+   "does": "Tools",
+   "opens": 1,
+   "kind": "shop",
+   "emoji": "🔨",
+   "skill": "craft"
+  },
+  {
+   "id": "apothecary",
+   "name": "Apothecary",
+   "areas": [
+    "green"
+   ],
+   "cost": {
+    "planks": 6,
+    "stone": 4,
+    "pots": 1
+   },
+   "bp": 8,
+   "workers": 2,
+   "does": "Poultices and medicine",
+   "opens": 2,
+   "kind": "shop",
+   "emoji": "🌿",
+   "skill": "craft"
+  },
+  {
+   "id": "bakery",
+   "name": "Bakery",
+   "areas": [
+    "green"
+   ],
+   "cost": {
+    "planks": 6,
+    "stone": 10,
+    "clay": 4
+   },
+   "bp": 8,
+   "workers": 2,
+   "does": "Bread",
+   "opens": 2,
+   "kind": "shop",
+   "emoji": "🍞",
+   "skill": "craft"
+  },
+  {
+   "id": "brewery",
+   "name": "Brewery",
+   "areas": [
+    "green"
+   ],
+   "cost": {
+    "planks": 10,
+    "stone": 6,
+    "pots": 4
+   },
+   "bp": 10,
+   "workers": 2,
+   "does": "Ale",
+   "opens": 3,
+   "kind": "shop",
+   "emoji": "🍺",
+   "skill": "craft"
+  },
+  {
+   "id": "well",
+   "name": "Well",
+   "areas": [
+    "green"
+   ],
+   "cost": {
+    "stone": 12
+   },
+   "bp": 5,
+   "workers": 0,
+   "does": "A quarter less sickness; halves fire damage",
+   "opens": 0,
+   "kind": "civic",
+   "emoji": "🺣"
+  },
+  {
+   "id": "stones",
+   "name": "Remembrance stones",
+   "areas": [
+    "green"
+   ],
+   "cost": {
+    "stone": 6
+   },
+   "bp": 2,
+   "workers": 0,
+   "does": "Grief fades in two seasons, not four",
+   "opens": 0,
+   "kind": "civic",
+   "emoji": "🪦"
+  },
+  {
+   "id": "healer",
+   "name": "Healer's house",
+   "areas": [
+    "green"
+   ],
+   "cost": {
+    "planks": 8,
+    "stone": 6
+   },
+   "bp": 8,
+   "workers": 2,
+   "does": "A healer tends 6 people; without it, 3",
+   "opens": 2,
+   "kind": "care",
+   "emoji": "🩺",
+   "skill": "heal"
+  },
+  {
+   "id": "school",
+   "name": "Schoolhouse",
+   "areas": [
+    "green",
+    "meadow",
+    "river"
+   ],
+   "cost": {
+    "planks": 12,
+    "stone": 6
+   },
+   "bp": 10,
+   "workers": 1,
+   "does": "Children grow up with 2 extra skill levels",
+   "opens": 2,
+   "kind": "care",
+   "emoji": "📚",
+   "skill": "heal"
+  },
+  {
+   "id": "hall",
+   "name": "Meeting hall",
+   "areas": [
+    "green",
+    "meadow"
+   ],
+   "cost": {
+    "planks": 20,
+    "stone": 16
+   },
+   "bp": 16,
+   "workers": 0,
+   "does": "+1 mood for everyone; allows festivals",
+   "opens": 3,
+   "kind": "civic",
+   "emoji": "🏛️"
+  },
+  {
+   "id": "tavern",
+   "name": "Tavern",
+   "areas": [
+    "green"
+   ],
+   "cost": {
+    "planks": 12,
+    "stone": 8,
+    "pots": 4
+   },
+   "bp": 10,
+   "workers": 1,
+   "does": "Ale gives +2 mood, not +1",
+   "opens": 3,
+   "kind": "care",
+   "emoji": "🍻",
+   "skill": "craft"
+  },
+  {
+   "id": "tradepost",
+   "name": "Trading post",
+   "areas": [
+    "green",
+    "river",
+    "meadow"
+   ],
+   "cost": {
+    "planks": 16,
+    "stone": 8
+   },
+   "bp": 10,
+   "workers": 0,
+   "does": "Twice the traders; better prices",
+   "opens": 3,
+   "kind": "civic",
+   "emoji": "⚖️"
+  },
+  {
+   "id": "tower",
+   "name": "Watchtower",
+   "areas": [
+    "green",
+    "meadow",
+    "river",
+    "forest",
+    "hills"
+   ],
+   "cost": {
+    "planks": 12,
+    "stone": 6
+   },
+   "bp": 8,
+   "workers": 0,
+   "does": "+3 defence; raids are seen a season early",
+   "opens": 3,
+   "kind": "civic",
+   "emoji": "🗼",
+   "def": 3
+  },
+  {
+   "id": "palisade",
+   "name": "Palisade",
+   "areas": [
+    "green"
+   ],
+   "cost": {
+    "wood": 60,
+    "planks": 10
+   },
+   "bp": 24,
+   "workers": 0,
+   "does": "+5 defence; keeps wolves out",
+   "opens": 4,
+   "kind": "civic",
+   "emoji": "🚧",
+   "def": 5
+  },
+  {
+   "id": "keep",
+   "name": "Stone keep",
+   "areas": [
+    "green",
+    "hills",
+    "meadow"
+   ],
+   "cost": {
+    "planks": 30,
+    "stone": 80,
+    "iron": 12
+   },
+   "bp": 40,
+   "workers": 0,
+   "does": "+8 defence; nobody is hurt in a raid",
+   "opens": 4,
+   "kind": "civic",
+   "emoji": "🏰",
+   "def": 8
+  }
+ ],
+ "gather": {
+  "forager": [
+   {
+    "fruit": 4,
+    "herbs": 1
+   },
+   {
+    "fruit": 6,
+    "herbs": 2
+   },
+   {
+    "fruit": 6,
+    "herbs": 2
+   },
+   {
+    "fruit": 1
+   }
+  ],
+  "hunter": [
+   {
+    "meat": 4,
+    "hides": 1
+   },
+   {
+    "meat": 4,
+    "hides": 1
+   },
+   {
+    "meat": 4,
+    "hides": 1
+   },
+   {
+    "meat": 3,
+    "hides": 1
+   }
+  ],
+  "dock": [
+   {
+    "fish": 5
+   },
+   {
+    "fish": 5
+   },
+   {
+    "fish": 5
+   },
+   {
+    "fish": 2
+   }
+  ],
+  "pasture": [
+   {
+    "meat": 3,
+    "hides": 2
+   },
+   {
+    "meat": 3,
+    "hides": 2
+   },
+   {
+    "meat": 3,
+    "hides": 2
+   },
+   {
+    "meat": 3,
+    "hides": 2
+   }
+  ],
+  "woodcutter": [
+   {
+    "wood": 8
+   },
+   {
+    "wood": 8
+   },
+   {
+    "wood": 8
+   },
+   {
+    "wood": 8
+   }
+  ],
+  "quarry": [
+   {
+    "stone": 5
+   },
+   {
+    "stone": 5
+   },
+   {
+    "stone": 5
+   },
+   {
+    "stone": 5
+   }
+  ],
+  "claypit": [
+   {
+    "clay": 4
+   },
+   {
+    "clay": 4
+   },
+   {
+    "clay": 4
+   },
+   {
+    "clay": 4
+   }
+  ],
+  "mine": [
+   {
+    "ore": 3
+   },
+   {
+    "ore": 3
+   },
+   {
+    "ore": 3
+   },
+   {
+    "ore": 3
+   }
+  ]
+ },
+ "recipes": [
+  {
+   "id": "firewood",
+   "shop": "woodshed",
+   "name": "Firewood",
+   "in": {
+    "wood": 1
+   },
+   "out": {
+    "firewood": 3
+   },
+   "max": 5
+  },
+  {
+   "id": "planks",
+   "shop": "sawmill",
+   "name": "Planks",
+   "in": {
+    "wood": 1
+   },
+   "out": {
+    "planks": 1
+   },
+   "max": 4
+  },
+  {
+   "id": "iron",
+   "shop": "smelter",
+   "name": "Iron",
+   "in": {
+    "ore": 3,
+    "firewood": 2
+   },
+   "out": {
+    "iron": 2
+   },
+   "max": 1
+  },
+  {
+   "id": "tools",
+   "shop": "smithy",
+   "name": "Tools",
+   "in": {
+    "iron": 1,
+    "wood": 1
+   },
+   "out": {
+    "tools": 2
+   },
+   "max": 2
+  },
+  {
+   "id": "leather",
+   "shop": "tannery",
+   "name": "Leather",
+   "in": {
+    "hides": 1
+   },
+   "out": {
+    "leather": 1
+   },
+   "max": 3
+  },
+  {
+   "id": "cloth",
+   "shop": "weaver",
+   "name": "Cloth",
+   "in": {
+    "flax": 4
+   },
+   "out": {
+    "cloth": 3
+   },
+   "max": 1
+  },
+  {
+   "id": "coat_leather",
+   "shop": "weaver",
+   "name": "Coats from leather",
+   "in": {
+    "leather": 2
+   },
+   "out": {
+    "coats": 1
+   },
+   "max": 3
+  },
+  {
+   "id": "coat_cloth",
+   "shop": "weaver",
+   "name": "Coats from cloth",
+   "in": {
+    "cloth": 3
+   },
+   "out": {
+    "coats": 1
+   },
+   "max": 3
+  },
+  {
+   "id": "pots",
+   "shop": "kiln",
+   "name": "Pots",
+   "in": {
+    "clay": 3,
+    "firewood": 1
+   },
+   "out": {
+    "pots": 3
+   },
+   "max": 1
+  },
+  {
+   "id": "poultice",
+   "shop": "apothecary",
+   "name": "Poultices",
+   "in": {
+    "herbs": 2,
+    "cloth": 1
+   },
+   "out": {
+    "poultice": 2
+   },
+   "max": 2
+  },
+  {
+   "id": "medicine",
+   "shop": "apothecary",
+   "name": "Medicine",
+   "in": {
+    "herbs": 2,
+    "pots": 1
+   },
+   "out": {
+    "medicine": 1
+   },
+   "max": 2
+  },
+  {
+   "id": "bread",
+   "shop": "bakery",
+   "name": "Bread",
+   "in": {
+    "grain": 4,
+    "firewood": 1
+   },
+   "out": {
+    "bread": 6
+   },
+   "max": 2
+  },
+  {
+   "id": "smoke_meat",
+   "shop": "smokehouse",
+   "name": "Smoke meat",
+   "in": {
+    "meat": 4,
+    "firewood": 1
+   },
+   "out": {
+    "smoked": 4
+   },
+   "max": 2
+  },
+  {
+   "id": "smoke_fish",
+   "shop": "smokehouse",
+   "name": "Smoke fish",
+   "in": {
+    "fish": 4,
+    "firewood": 1
+   },
+   "out": {
+    "smoked": 4
+   },
+   "max": 2
+  },
+  {
+   "id": "ale",
+   "shop": "brewery",
+   "name": "Ale",
+   "in": {
+    "grain": 3,
+    "pots": 1
+   },
+   "out": {
+    "ale": 4
+   },
+   "max": 2
+  }
+ ],
+ "events": [
+  {
+   "id": "raiders",
+   "name": "Raiders",
+   "kind": "threat",
+   "severe": true,
+   "seasons": [
+    0,
+    1,
+    2
+   ],
+   "text": "Riders with torches have come over the ridge. They want the stores.",
+   "choices": [
+    {
+     "k": "fight",
+     "label": "Stand and fight"
+    },
+    {
+     "k": "pay",
+     "label": "Pay them off"
+    },
+    {
+     "k": "hide",
+     "label": "Hide in the woods"
+    }
+   ]
+  },
+  {
+   "id": "wolves",
+   "name": "Wolves",
+   "kind": "threat",
+   "severe": false,
+   "seasons": [
+    2,
+    3
+   ],
+   "text": "A pack of wolves circles the valley at night.",
+   "choices": [
+    {
+     "k": "drive",
+     "label": "Drive them off"
+    },
+    {
+     "k": "stay",
+     "label": "Keep everyone in"
+    }
+   ]
+  },
+  {
+   "id": "bear",
+   "name": "Bear at the stores",
+   "kind": "threat",
+   "severe": false,
+   "seasons": [
+    2
+   ],
+   "text": "A bear has broken into the food store.",
+   "choices": [
+    {
+     "k": "let",
+     "label": "Let it eat"
+    },
+    {
+     "k": "fight",
+     "label": "Fight it"
+    }
+   ]
+  },
+  {
+   "id": "fever",
+   "name": "Fever",
+   "kind": "threat",
+   "severe": false,
+   "seasons": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "text": "A fever goes round the houses.",
+   "choices": []
+  },
+  {
+   "id": "cough",
+   "name": "The coughing sickness",
+   "kind": "threat",
+   "severe": true,
+   "seasons": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "text": "A hard cough spreads from house to house.",
+   "choices": [
+    {
+     "k": "close",
+     "label": "Close the houses"
+    },
+    {
+     "k": "carry",
+     "label": "Carry on"
+    }
+   ]
+  },
+  {
+   "id": "fire",
+   "name": "Fire",
+   "kind": "threat",
+   "severe": true,
+   "seasons": [
+    1,
+    2
+   ],
+   "text": "Sparks have caught a roof. The fire is spreading.",
+   "choices": [
+    {
+     "k": "building",
+     "label": "Save the building"
+    },
+    {
+     "k": "stores",
+     "label": "Save the stores"
+    }
+   ]
+  },
+  {
+   "id": "storm",
+   "name": "Storm",
+   "kind": "threat",
+   "severe": false,
+   "seasons": [
+    0,
+    1
+   ],
+   "text": "A storm tears through the valley.",
+   "choices": []
+  },
+  {
+   "id": "hardwinter",
+   "name": "Hard winter",
+   "kind": "threat",
+   "severe": false,
+   "seasons": [
+    3
+   ],
+   "text": "The cold comes early and bites deep. Firewood will go fast.",
+   "choices": []
+  },
+  {
+   "id": "latespring",
+   "name": "Late spring",
+   "kind": "threat",
+   "severe": false,
+   "seasons": [
+    0
+   ],
+   "text": "Snow lies late on the fields. Nothing will grow this season.",
+   "choices": []
+  },
+  {
+   "id": "drought",
+   "name": "Drought",
+   "kind": "threat",
+   "severe": false,
+   "seasons": [
+    1
+   ],
+   "text": "No rain for weeks. The fields are drying out.",
+   "choices": [
+    {
+     "k": "water",
+     "label": "Carry water"
+    },
+    {
+     "k": "wait",
+     "label": "Wait for rain"
+    }
+   ]
+  },
+  {
+   "id": "blight",
+   "name": "Blight",
+   "kind": "threat",
+   "severe": true,
+   "seasons": [
+    1,
+    2
+   ],
+   "text": "Black rot has appeared in one of the fields.",
+   "choices": [
+    {
+     "k": "burn",
+     "label": "Burn the field"
+    },
+    {
+     "k": "wait",
+     "label": "Wait and hope"
+    }
+   ]
+  },
+  {
+   "id": "rats",
+   "name": "Rats in the store",
+   "kind": "threat",
+   "severe": false,
+   "seasons": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "text": "Rats have got into the grain.",
+   "choices": []
+  },
+  {
+   "id": "accident",
+   "name": "Accident",
+   "kind": "threat",
+   "severe": false,
+   "seasons": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "text": "Someone has been hurt at work.",
+   "choices": []
+  },
+  {
+   "id": "cavein",
+   "name": "Cave-in",
+   "kind": "threat",
+   "severe": false,
+   "seasons": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "text": "Part of the mine has fallen in, and a miner is trapped.",
+   "choices": [
+    {
+     "k": "dig",
+     "label": "Dig now"
+    },
+    {
+     "k": "shore",
+     "label": "Shore it up first"
+    }
+   ]
+  },
+  {
+   "id": "trader",
+   "name": "Trader caravan",
+   "kind": "arrival",
+   "severe": false,
+   "seasons": [
+    0,
+    1,
+    2
+   ],
+   "text": "A trader's wagon rolls onto the green. They will stay for a season.",
+   "choices": []
+  },
+  {
+   "id": "wanderer",
+   "name": "A wanderer",
+   "kind": "arrival",
+   "severe": false,
+   "seasons": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "text": "A lone traveller asks to stay.",
+   "choices": [
+    {
+     "k": "take",
+     "label": "Take them in"
+    },
+    {
+     "k": "send",
+     "label": "Send them on with 3 food"
+    },
+    {
+     "k": "turn",
+     "label": "Turn them away"
+    }
+   ]
+  },
+  {
+   "id": "refugees",
+   "name": "Refugee family",
+   "kind": "arrival",
+   "severe": false,
+   "seasons": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "text": "A family with nowhere to go asks for shelter.",
+   "choices": [
+    {
+     "k": "take",
+     "label": "Take them in"
+    },
+    {
+     "k": "give",
+     "label": "Give them 10 food"
+    },
+    {
+     "k": "turn",
+     "label": "Turn them away"
+    }
+   ]
+  },
+  {
+   "id": "healer",
+   "name": "Travelling healer",
+   "kind": "arrival",
+   "severe": false,
+   "seasons": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "text": "A travelling healer passes through.",
+   "choices": [
+    {
+     "k": "cure",
+     "label": "Pay 10 to cure the sick"
+    },
+    {
+     "k": "teach",
+     "label": "Pay 15 to teach a healer"
+    },
+    {
+     "k": "no",
+     "label": "Thank them and let them go"
+    }
+   ]
+  },
+  {
+   "id": "journeyman",
+   "name": "Journeyman",
+   "kind": "arrival",
+   "severe": false,
+   "seasons": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "text": "A craftsman offers to teach.",
+   "choices": [
+    {
+     "k": "teach",
+     "label": "Pay 15 to teach a skill"
+    },
+    {
+     "k": "no",
+     "label": "Not this time"
+    }
+   ]
+  },
+  {
+   "id": "lostchild",
+   "name": "Lost child",
+   "kind": "arrival",
+   "severe": false,
+   "seasons": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "text": "A child has been found alone on the pass.",
+   "choices": [
+    {
+     "k": "adopt",
+     "label": "Take the child in"
+    },
+    {
+     "k": "send",
+     "label": "Send word with the next trader"
+    }
+   ]
+  },
+  {
+   "id": "harvest",
+   "name": "Bountiful harvest",
+   "kind": "good",
+   "severe": false,
+   "seasons": [
+    2
+   ],
+   "text": "The fields are heavy this year. Every field will pay out half as much again.",
+   "choices": []
+  },
+  {
+   "id": "wedding",
+   "name": "Wedding feast",
+   "kind": "good",
+   "severe": false,
+   "seasons": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "text": "The village wants to celebrate the wedding.",
+   "choices": [
+    {
+     "k": "feast",
+     "label": "Hold a feast"
+    },
+    {
+     "k": "toast",
+     "label": "A quiet toast"
+    }
+   ]
+  },
+  {
+   "id": "festival",
+   "name": "Harvest festival",
+   "kind": "good",
+   "severe": false,
+   "seasons": [
+    2
+   ],
+   "text": "Everyone wants a feast, music and games at the hall.",
+   "choices": [
+    {
+     "k": "hold",
+     "label": "Hold the festival"
+    },
+    {
+     "k": "skip",
+     "label": "Not this year"
+    }
+   ]
+  },
+  {
+   "id": "mildwinter",
+   "name": "Mild winter",
+   "kind": "good",
+   "severe": false,
+   "seasons": [
+    3
+   ],
+   "text": "A gentle winter is coming. Houses will burn half the firewood.",
+   "choices": []
+  },
+  {
+   "id": "hunting",
+   "name": "Good hunting",
+   "kind": "good",
+   "severe": false,
+   "seasons": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "text": "Game is plentiful. Hunters and foragers will bring in half as much again.",
+   "choices": []
+  },
+  {
+   "id": "salmon",
+   "name": "Salmon run",
+   "kind": "good",
+   "severe": false,
+   "seasons": [
+    2
+   ],
+   "text": "The river is thick with salmon. Fishers will catch three times as much.",
+   "choices": []
+  },
+  {
+   "id": "thaw",
+   "name": "The thaw gives back",
+   "kind": "good",
+   "severe": false,
+   "seasons": [
+    0
+   ],
+   "text": "A cart lost on the pass has been found as the snow melts.",
+   "choices": []
+  },
+  {
+   "id": "quiet",
+   "name": "Quiet season",
+   "kind": "quiet",
+   "severe": false,
+   "seasons": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "text": "Nothing out of the ordinary. A good season to get things done.",
+   "choices": []
+  },
+  {
+   "id": "famine",
+   "name": "Not enough to go round",
+   "kind": "dilemma",
+   "seasons": [
+    3,
+    0
+   ],
+   "text": "",
+   "choices": [
+    {
+     "k": "equal",
+     "label": "Equal shares for everyone"
+    },
+    {
+     "k": "children",
+     "label": "Feed the children first"
+    },
+    {
+     "k": "elders",
+     "label": "Let the old ones choose to go"
+    }
+   ]
+  },
+  {
+   "id": "thief",
+   "name": "A thief in the stores",
+   "kind": "dilemma",
+   "seasons": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "text": "",
+   "choices": [
+    {
+     "k": "flog",
+     "label": "Flog them in front of everyone"
+    },
+    {
+     "k": "banish",
+     "label": "Drive them out of the valley"
+    },
+    {
+     "k": "forgive",
+     "label": "Let it go"
+    }
+   ]
+  },
+  {
+   "id": "sealhouse",
+   "name": "Fever in one house",
+   "kind": "dilemma",
+   "seasons": [
+    3,
+    0,
+    2
+   ],
+   "text": "",
+   "choices": [
+    {
+     "k": "nurse",
+     "label": "Open the door and nurse them"
+    },
+    {
+     "k": "seal",
+     "label": "Nail the door shut"
+    }
+   ]
+  },
+  {
+   "id": "hostage",
+   "name": "The riders' price",
+   "kind": "dilemma",
+   "seasons": [
+    0,
+    1,
+    2
+   ],
+   "text": "",
+   "choices": [
+    {
+     "k": "pay",
+     "label": "Pay them in goods"
+    },
+    {
+     "k": "give",
+     "label": "Hand over the young one"
+    },
+    {
+     "k": "refuse",
+     "label": "Send them away with nothing"
+    }
+   ]
+  },
+  {
+   "id": "stranger",
+   "name": "A stranger in the snow",
+   "kind": "dilemma",
+   "seasons": [
+    3
+   ],
+   "text": "",
+   "choices": [
+    {
+     "k": "take",
+     "label": "Let him in"
+    },
+    {
+     "k": "turn",
+     "label": "Bar the door"
+    }
+   ]
+  },
+  {
+   "id": "killing",
+   "name": "Blood in the village",
+   "kind": "dilemma",
+   "seasons": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "text": "",
+   "choices": [
+    {
+     "k": "exile",
+     "label": "Send the killer away"
+    },
+    {
+     "k": "hang",
+     "label": "Hang the killer"
+    },
+    {
+     "k": "price",
+     "label": "Make the family pay a blood price"
+    }
+   ]
+  },
+  {
+   "id": "seedgrain",
+   "name": "The seed grain",
+   "kind": "dilemma",
+   "seasons": [
+    3
+   ],
+   "text": "",
+   "choices": [
+    {
+     "k": "keep",
+     "label": "Keep it for spring"
+    },
+    {
+     "k": "eat",
+     "label": "Eat it now"
+    }
+   ]
+  },
+  {
+   "id": "leaving",
+   "name": "They want to leave",
+   "kind": "dilemma",
+   "seasons": [
+    0,
+    1,
+    2
+   ],
+   "text": "",
+   "choices": [
+    {
+     "k": "feast",
+     "label": "Open the stores for a feast"
+    },
+    {
+     "k": "let",
+     "label": "Let them go, with a share"
+    },
+    {
+     "k": "bar",
+     "label": "Forbid it"
+    }
+   ]
+  }
+ ],
+ "stories": [
+  {
+   "id": "friends1",
+   "text": "{a} and {b} have become close friends.",
+   "fx": "friends",
+   "who": "two"
+  },
+  {
+   "id": "friends2",
+   "text": "{a} and {b} spend every evening talking by the fire.",
+   "fx": "friends",
+   "who": "two"
+  },
+  {
+   "id": "feud1",
+   "text": "{a} and {b} have fallen out over a borrowed tool.",
+   "fx": "feud",
+   "who": "two"
+  },
+  {
+   "id": "feud2",
+   "text": "{a} says {b} takes more than a fair share at supper.",
+   "fx": "feud",
+   "who": "two"
+  },
+  {
+   "id": "apprentice",
+   "text": "{a} followed the {job} around all season and picked up the knack.",
+   "fx": "childskill",
+   "who": "child"
+  },
+  {
+   "id": "elder",
+   "text": "{a} tells stories by the fire, and the children hang on every word.",
+   "fx": "elderstories",
+   "who": "elder"
+  },
+  {
+   "id": "knack1",
+   "text": "{a} has found a real knack for the work.",
+   "fx": "skillup",
+   "who": "worker"
+  },
+  {
+   "id": "knack2",
+   "text": "Something clicked for {a} this season; the work comes easier now.",
+   "fx": "skillup",
+   "who": "worker"
+  },
+  {
+   "id": "restless",
+   "text": "{a} is restless and wishes for different work.",
+   "fx": "moodminus",
+   "who": "worker"
+  },
+  {
+   "id": "homesick",
+   "text": "{a} misses the Lowmarch and is quiet these days.",
+   "fx": "moodminus",
+   "who": "adult"
+  },
+  {
+   "id": "song",
+   "text": "{a} taught everyone a new song.",
+   "fx": "moodall",
+   "who": "adult"
+  },
+  {
+   "id": "berries",
+   "text": "{a} found a hidden patch of berries.",
+   "fx": "find:fruit:6",
+   "who": "adult"
+  },
+  {
+   "id": "herbs",
+   "text": "{a} came back from the woods with a basket of herbs.",
+   "fx": "find:herbs:3",
+   "who": "adult"
+  },
+  {
+   "id": "antler",
+   "text": "{a} found a shed antler and carved it into handles.",
+   "fx": "find:tools:1",
+   "who": "adult"
+  },
+  {
+   "id": "clay",
+   "text": "{a} noticed a good seam of clay by the river.",
+   "fx": "find:clay:6",
+   "who": "adult"
+  },
+  {
+   "id": "deer",
+   "text": "{a} brought down a deer on the way home.",
+   "fx": "find:meat:6",
+   "who": "adult"
+  },
+  {
+   "id": "nap",
+   "text": "{a} fell asleep in the sun and woke up happier.",
+   "fx": "moodplus",
+   "who": "adult"
+  },
+  {
+   "id": "letter",
+   "text": "{a} carved the names of the founders into the hall door.",
+   "fx": "moodplus",
+   "who": "adult"
+  },
+  {
+   "id": "pup",
+   "text": "A stray dog has adopted {a}.",
+   "fx": "moodplus",
+   "who": "anyone"
+  },
+  {
+   "id": "brag",
+   "text": "{a} boasts of being the best worker in the valley, and {b} is not pleased.",
+   "fx": "feud",
+   "who": "two"
+  },
+  {
+   "id": "help",
+   "text": "{a} helped {b} fix a leaking roof, and they are friends now.",
+   "fx": "friends",
+   "who": "two"
+  },
+  {
+   "id": "learn",
+   "text": "{a} has been teaching {b} what they know.",
+   "fx": "teach",
+   "who": "two"
+  },
+  {
+   "id": "dream",
+   "text": "{a} dreamt of a hard winter and has been filling the woodpile.",
+   "fx": "find:firewood:6",
+   "who": "adult"
+  },
+  {
+   "id": "quarrel",
+   "text": "{a} quarrelled with everyone at supper and stomped off.",
+   "fx": "moodminus",
+   "who": "adult"
+  }
+ ]
+}

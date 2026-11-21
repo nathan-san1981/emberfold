@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Emberfold</title><meta name="description" content="A solo village card game: get your settlers through the first winter, then build something that lasts.">
+<meta name="theme-color" content="#17110d">
+<link rel="stylesheet" href="client/ef.css">
+<style>html,body{margin:0;height:100%;background:#17110d}#stage{position:fixed;inset:0}#host{height:100%}</style></head>
+<body><div id="stage"><div id="host"></div></div>
+<script>window.EF_BASE = "client/";</script>
+<script src="rules.js"></script><script src="client/ef-sound.js"></script><script src="client/ef.js"></script>
+<script>
+Promise.all(["game", "map", "cards"].map(k => fetch("default-content/" + k + ".json").then(r => r.json()))).then(([game, map, cards]) => {
+  window.GameClient.mount(document.getElementById("host"), { content: { game, map, cards }, mode: "practice", seat: "A" });
+});
+</script></body></html>

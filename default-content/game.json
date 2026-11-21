@@ -1,0 +1,1184 @@
+{
+ "title": "Emberfold",
+ "version": 1,
+ "sides": {
+  "A": {
+   "name": "Steward",
+   "short": "You",
+   "color": "#b5793a"
+  }
+ },
+ "seasons": [
+  "Spring",
+  "Summer",
+  "Autumn",
+  "Winter"
+ ],
+ "skills": [
+  {
+   "id": "farm",
+   "name": "Farming",
+   "desc": "Fields, orchards, pastures"
+  },
+  {
+   "id": "forage",
+   "name": "Foraging",
+   "desc": "Gathering, hunting, fishing, guard duty"
+  },
+  {
+   "id": "labour",
+   "name": "Labour",
+   "desc": "Felling, quarrying, mining, digging clay"
+  },
+  {
+   "id": "build",
+   "name": "Building",
+   "desc": "Putting up and repairing buildings"
+  },
+  {
+   "id": "craft",
+   "name": "Crafting",
+   "desc": "Every workshop"
+  },
+  {
+   "id": "heal",
+   "name": "Healing",
+   "desc": "Tending the hurt and the sick"
+  }
+ ],
+ "traits": [
+  {
+   "id": "hardworking",
+   "name": "Hard-working",
+   "desc": "+20% output in any job",
+   "tone": "good"
+  },
+  {
+   "id": "lazy",
+   "name": "Lazy",
+   "desc": "−20% output in any job",
+   "tone": "bad"
+  },
+  {
+   "id": "careful",
+   "name": "Careful",
+   "desc": "Never has accidents; +10% crafting output",
+   "tone": "good"
+  },
+  {
+   "id": "clumsy",
+   "name": "Clumsy",
+   "desc": "Twice the accident chance",
+   "tone": "bad"
+  },
+  {
+   "id": "hardy",
+   "name": "Hardy",
+   "desc": "Half the chance of sickness and frostbite",
+   "tone": "good"
+  },
+  {
+   "id": "sickly",
+   "name": "Sickly",
+   "desc": "Twice the chance of sickness",
+   "tone": "bad"
+  },
+  {
+   "id": "cheerful",
+   "name": "Cheerful",
+   "desc": "+1 mood; lifts the mood of the people in their house by 1",
+   "tone": "good"
+  },
+  {
+   "id": "gloomy",
+   "name": "Gloomy",
+   "desc": "−1 mood",
+   "tone": "bad"
+  },
+  {
+   "id": "brave",
+   "name": "Brave",
+   "desc": "+2 to the village's defence when on guard",
+   "tone": "good"
+  },
+  {
+   "id": "timid",
+   "name": "Timid",
+   "desc": "Gives nothing to defence; −1 mood for a year after a raid",
+   "tone": "bad"
+  },
+  {
+   "id": "greenfingered",
+   "name": "Green-fingered",
+   "desc": "+1 level in Farming",
+   "tone": "good"
+  },
+  {
+   "id": "keeneyed",
+   "name": "Keen-eyed",
+   "desc": "+1 level in Foraging",
+   "tone": "good"
+  },
+  {
+   "id": "strong",
+   "name": "Strong",
+   "desc": "+1 level in Labour and Building",
+   "tone": "good"
+  },
+  {
+   "id": "deft",
+   "name": "Deft",
+   "desc": "+1 level in Crafting",
+   "tone": "good"
+  },
+  {
+   "id": "gentle",
+   "name": "Gentle",
+   "desc": "+1 level in Healing; children in their house grow up with +1 mood",
+   "tone": "good"
+  },
+  {
+   "id": "quick",
+   "name": "Quick learner",
+   "desc": "Gains skill levels in half the time",
+   "tone": "good"
+  },
+  {
+   "id": "bigeater",
+   "name": "Big eater",
+   "desc": "Eats 1 extra food each season",
+   "tone": "bad"
+  },
+  {
+   "id": "lighteater",
+   "name": "Light eater",
+   "desc": "Eats 1 less food each season",
+   "tone": "good"
+  },
+  {
+   "id": "stubborn",
+   "name": "Stubborn",
+   "desc": "−1 mood for a season when moved to a new job",
+   "tone": "bad"
+  },
+  {
+   "id": "warm",
+   "name": "Warm-hearted",
+   "desc": "Twice as likely to marry; grief fades in half the time",
+   "tone": "good"
+  }
+ ],
+ "names": {
+  "f": [
+   "Ada",
+   "Bryn",
+   "Cora",
+   "Dilys",
+   "Edda",
+   "Fen",
+   "Gwen",
+   "Hester",
+   "Ida",
+   "Juna",
+   "Kesta",
+   "Lise",
+   "Marit",
+   "Nell",
+   "Odile",
+   "Petra",
+   "Quinn",
+   "Rosa",
+   "Senna",
+   "Tamsin",
+   "Una",
+   "Vera",
+   "Wren",
+   "Yara",
+   "Zelie",
+   "Alma",
+   "Brisa",
+   "Cass",
+   "Delia",
+   "Elin"
+  ],
+  "m": [
+   "Abel",
+   "Bram",
+   "Cael",
+   "Dov",
+   "Emeric",
+   "Finn",
+   "Gareth",
+   "Hale",
+   "Ivo",
+   "Jory",
+   "Kit",
+   "Lio",
+   "Mato",
+   "Ned",
+   "Osric",
+   "Piet",
+   "Rafe",
+   "Soren",
+   "Tobin",
+   "Ulric",
+   "Vane",
+   "Wyn",
+   "Yannick",
+   "Zeb",
+   "Amos",
+   "Bastian",
+   "Corin",
+   "Dace",
+   "Evan",
+   "Fitch"
+  ],
+  "fam": [
+   "Ashdown",
+   "Barrow",
+   "Coldwell",
+   "Dunmore",
+   "Elder",
+   "Fallow",
+   "Greaves",
+   "Hollins",
+   "Ivey",
+   "Jessop",
+   "Kettle",
+   "Lowe",
+   "Marsh",
+   "Nettle",
+   "Oakes",
+   "Pryor",
+   "Quill",
+   "Rook",
+   "Sedge",
+   "Thorne",
+   "Underhill",
+   "Vale",
+   "Wick",
+   "Yarrow",
+   "Blackmoor",
+   "Carrow",
+   "Dell",
+   "Fenwick",
+   "Hart",
+   "Linden"
+  ]
+ },
+ "portraitAge": {"pf.01": "y", "pf.02": "y", "pf.04": "y", "pf.06": "y", "pf.08": "y", "pf.12": "y", "pf.05": "m", "pf.07": "m", "pf.09": "m", "pf.10": "m", "pf.03": "o", "pf.11": "o", "pm.02": "y", "pm.04": "y", "pm.06": "y", "pm.08": "y", "pm.12": "y", "pm.01": "m", "pm.07": "m", "pm.10": "m", "pm.11": "m", "pm.03": "o", "pm.05": "o", "pm.09": "o"},
+  "portraits": {
+  "f": [
+   "pf.01",
+   "pf.02",
+   "pf.03",
+   "pf.04",
+   "pf.05",
+   "pf.06",
+   "pf.07",
+   "pf.08",
+   "pf.09",
+   "pf.10",
+   "pf.11",
+   "pf.12"
+  ],
+  "m": [
+   "pm.01",
+   "pm.02",
+   "pm.03",
+   "pm.04",
+   "pm.05",
+   "pm.06",
+   "pm.07",
+   "pm.08",
+   "pm.09",
+   "pm.10",
+   "pm.11",
+   "pm.12"
+  ],
+  "girl": [
+   "pc.1",
+   "pc.3",
+   "pc.5"
+  ],
+  "boy": [
+   "pc.2",
+   "pc.4",
+   "pc.6"
+  ]
+ },
+ "difficulty": {
+  "gentle": {
+   "name": "Gentle",
+   "cart": 1.5,
+   "threat": 0.25,
+   "raid": -2,
+   "gather": 1.2,
+   "dark": 0.7,
+   "rare": 1.4,
+   "winter": 0.85,
+   "guide": "always",
+      "helper": "full",
+      "breakup": 0,
+      "rations": 0.25,
+   "grow": 0.3
+  },
+  "standard": {
+   "name": "Standard",
+   "cart": 1.0,
+   "threat": 0.35,
+   "raid": 0,
+   "gather": 1.05,
+   "dark": 1.0,
+   "rare": 1.0,
+   "winter": 0.95,
+   "guide": "urgent",
+      "helper": "full",
+      "breakup": 0.6,
+      "rations": 0.5,
+   "grow": 0.7
+  },
+  "harsh": {
+   "name": "Harsh",
+   "cart": 0.75,
+   "threat": 0.5,
+   "raid": 2,
+   "gather": 0.8,
+   "dark": 1.4,
+   "rare": 0.6,
+   "winter": 1.25,
+   "guide": "first",
+      "helper": "plain",
+      "breakup": 0.7,
+      "rations": 0.5,
+   "grow": 1.5
+  }
+ },
+ "options": [
+  {
+   "id": "traits",
+   "group": "People",
+   "name": "Traits per settler",
+   "help": "How much personality each person has.",
+   "choices": [
+    {
+     "label": "1",
+     "lean": "H"
+    },
+    {
+     "label": "2",
+     "lean": "N"
+    },
+    {
+     "label": "3",
+     "lean": "S"
+    }
+   ],
+   "def": 1
+  },
+  {
+   "id": "stories",
+   "group": "People",
+   "name": "Small stories",
+   "help": "Little moments about named settlers, once the village has 10 people.",
+   "choices": [
+    {
+     "label": "Off",
+     "lean": "H"
+    },
+    {
+     "label": "One a season",
+     "lean": "N"
+    },
+    {
+     "label": "Two a season",
+     "lean": "S"
+    }
+   ],
+   "def": 1
+  },
+  {
+   "id": "bonds",
+   "group": "People",
+   "name": "Friendships and feuds",
+   "help": "Settlers can become friends or fall out, which changes their mood.",
+   "choices": [
+    {
+     "label": "Off",
+     "lean": "H"
+    },
+    {
+     "label": "On",
+     "lean": "S"
+    }
+   ],
+   "def": 1
+  },
+  {
+   "id": "callings",
+   "group": "People",
+   "name": "Callings",
+   "help": "Each settler has one skill they learn twice as fast and enjoy doing.",
+   "choices": [
+    {
+     "label": "Off",
+     "lean": "N"
+    },
+    {
+     "label": "On",
+     "lean": "S"
+    }
+   ],
+   "def": 1
+  },
+  {
+   "id": "breaks",
+   "group": "People",
+   "name": "When mood breaks",
+   "help": "What a miserable settler does.",
+   "choices": [
+    {
+     "label": "Work slows only",
+     "lean": "H"
+    },
+    {
+     "label": "The miserable may leave",
+     "lean": "N"
+    },
+    {
+     "label": "Leave, quarrel, refuse work or drink the ale",
+     "lean": "S"
+    }
+   ],
+   "def": 1
+  },
+  {
+   "id": "marks",
+   "group": "People",
+   "name": "Lasting injuries",
+   "help": "Whether some injuries leave a lasting mark.",
+   "choices": [
+    {
+     "label": "Heal fully",
+     "lean": "N"
+    },
+    {
+     "label": "Some leave a mark",
+     "lean": "S"
+    }
+   ],
+   "def": 0
+  },
+  {
+   "id": "newcomers",
+   "group": "People",
+   "name": "Newcomers",
+   "help": "How often travellers ask to join.",
+   "choices": [
+    {
+     "label": "Rare",
+     "lean": "H"
+    },
+    {
+     "label": "Normal",
+     "lean": "N"
+    },
+    {
+     "label": "Frequent",
+     "lean": "S"
+    }
+   ],
+   "def": 1
+  },
+  {
+   "id": "raiders",
+   "group": "Danger",
+   "name": "Raiders",
+   "help": "Whether raiders come for the stores.",
+   "choices": [
+    {
+     "label": "None",
+     "lean": "H"
+    },
+    {
+     "label": "From year 3",
+     "lean": "N"
+    },
+    {
+     "label": "From year 2, and stronger",
+     "lean": "S"
+    }
+   ],
+   "def": 1
+  },
+  {
+   "id": "beasts",
+   "group": "Danger",
+   "name": "Wolves and bears",
+   "help": "Whether wild animals trouble the village.",
+   "choices": [
+    {
+     "label": "Off",
+     "lean": "H"
+    },
+    {
+     "label": "On",
+     "lean": "S"
+    }
+   ],
+   "def": 1
+  },
+  {
+   "id": "pace",
+   "group": "Danger",
+   "name": "Event pace",
+   "help": "How many event cards a season brings.",
+   "choices": [
+    {
+     "label": "One card a season",
+     "lean": "N"
+    },
+    {
+     "label": "Sometimes two",
+     "lean": "S"
+    }
+   ],
+   "def": 0
+  },
+  {
+   "id": "growth",
+   "group": "Danger",
+   "name": "How danger grows",
+   "help": "How the threats change over time.",
+   "choices": [
+    {
+     "label": "Steady",
+     "lean": "H"
+    },
+    {
+     "label": "With the village's size",
+     "lean": "N"
+    },
+    {
+     "label": "In waves",
+     "lean": "S"
+    }
+   ],
+   "def": 1
+  },
+  {
+   "id": "disasters",
+   "group": "Danger",
+   "name": "Disasters",
+   "help": "Fire, storm, drought and blight.",
+   "choices": [
+    {
+     "label": "Off",
+     "lean": "S"
+    },
+    {
+     "label": "Normal",
+     "lean": "N"
+    },
+    {
+     "label": "Frequent",
+     "lean": "H"
+    }
+   ],
+   "def": 1
+  },
+  {
+   "id": "sickness",
+   "group": "Danger",
+   "name": "Sickness",
+   "help": "How dangerous fevers and coughs are.",
+   "choices": [
+    {
+     "label": "Mild",
+     "lean": "N"
+    },
+    {
+     "label": "Normal",
+     "lean": "N"
+    },
+    {
+     "label": "Deadly",
+     "lean": "N"
+    }
+   ],
+   "def": 1
+  },
+  {
+   "id": "winter",
+   "group": "Survival",
+   "name": "Winter",
+   "help": "How much firewood and warmth winter takes.",
+   "choices": [
+    {
+     "label": "Mild",
+     "lean": "S"
+    },
+    {
+     "label": "Normal",
+     "lean": "N"
+    },
+    {
+     "label": "Harsh",
+     "lean": "H"
+    }
+   ],
+   "def": 1
+  },
+  {
+   "id": "harvest",
+   "group": "Survival",
+   "name": "Harvest",
+   "help": "Crop points each farmer grows a season.",
+   "choices": [
+    {
+     "label": "Generous (12)",
+     "lean": "S"
+    },
+    {
+     "label": "Normal (10)",
+     "lean": "N"
+    },
+    {
+     "label": "Lean (8)",
+     "lean": "H"
+    }
+   ],
+   "def": 1
+  },
+  {
+   "id": "wear",
+   "group": "Survival",
+   "name": "Wear and spoilage",
+   "help": "How fast tools break, coats wear out and food spoils.",
+   "choices": [
+    {
+     "label": "Off",
+     "lean": "S"
+    },
+    {
+     "label": "Normal",
+     "lean": "N"
+    },
+    {
+     "label": "Heavy",
+     "lean": "H"
+    }
+   ],
+   "def": 1
+  },
+  {
+   "id": "gear",
+   "group": "Survival",
+   "name": "Tools and coats",
+   "help": "Whether tools and coats are truly needed.",
+   "choices": [
+    {
+     "label": "Helpful but not needed",
+     "lean": "S"
+    },
+    {
+     "label": "Needed",
+     "lean": "H"
+    }
+   ],
+   "def": 1
+  },
+  {
+   "id": "deplete",
+   "group": "Survival",
+   "name": "Forest and game",
+   "help": "Whether wood and game run thin when overused.",
+   "choices": [
+    {
+     "label": "Never run out",
+     "lean": "N"
+    },
+    {
+     "label": "Thin out when overused",
+     "lean": "H"
+    }
+   ],
+   "def": 0
+  },
+  {
+   "id": "seeds",
+   "group": "Survival",
+   "name": "Seeds and herds",
+   "help": "What you can grow and raise from the start.",
+   "choices": [
+    {
+     "label": "All crops from the start",
+     "lean": "N"
+    },
+    {
+     "label": "Grain only; other seeds and herds come from traders",
+     "lean": "H"
+    }
+   ],
+   "def": 0
+  },
+  {
+   "id": "storage",
+   "group": "Survival",
+   "name": "Storage limit",
+   "help": "Whether goods over the store's limit are lost.",
+   "choices": [
+    {
+     "label": "Off",
+     "lean": "S"
+    },
+    {
+     "label": "On",
+     "lean": "H"
+    }
+   ],
+   "def": 1
+  },
+  {
+   "id": "ageing",
+   "group": "Families",
+   "name": "Ageing",
+   "help": "How many years people age each game year.",
+   "choices": [
+    {
+     "label": "1 year per game year",
+     "lean": "N"
+    },
+    {
+     "label": "2 years",
+     "lean": "H"
+    },
+    {
+     "label": "4 years",
+     "lean": "H"
+    }
+   ],
+   "def": 0
+  },
+  {
+   "id": "births",
+   "group": "Families",
+   "name": "Births",
+   "help": "How often couples have children.",
+   "choices": [
+    {
+     "label": "Few",
+     "lean": "S"
+    },
+    {
+     "label": "Normal",
+     "lean": "N"
+    },
+    {
+     "label": "Many",
+     "lean": "H"
+    }
+   ],
+   "def": 1
+  },
+  {
+   "id": "housing",
+   "group": "Families",
+   "name": "Housing for families",
+   "help": "What a couple needs before children come.",
+   "choices": [
+    {
+     "label": "Any free bed",
+     "lean": "N"
+    },
+    {
+     "label": "A house of their own",
+     "lean": "H"
+    }
+   ],
+   "def": 0
+  },
+  {
+   "id": "schooling",
+   "group": "Families",
+   "name": "Schooling",
+   "help": "What school means for children growing up.",
+   "choices": [
+    {
+     "label": "A bonus for the schooled",
+     "lean": "N"
+    },
+    {
+     "label": "Unschooled adults work a quarter slower",
+     "lean": "H"
+    }
+   ],
+   "def": 0
+  },
+  {
+   "id": "childdeath",
+   "group": "Families",
+   "name": "Can children die",
+   "help": "Whether children can die.",
+   "choices": [
+    {
+     "label": "Never",
+     "lean": "N"
+    },
+    {
+     "label": "From sickness only",
+     "lean": "N"
+    },
+    {
+     "label": "Like anyone",
+     "lean": "N"
+    }
+   ],
+   "def": 1
+  },
+  {
+   "id": "start",
+   "group": "Shape",
+   "name": "Starting group",
+   "help": "Who comes over the pass.",
+   "choices": [
+    {
+     "label": "4 adults",
+     "lean": "S"
+    },
+    {
+     "label": "6 adults and 2 children",
+     "lean": "N"
+    },
+    {
+     "label": "5 families",
+     "lean": "H"
+    }
+   ],
+   "def": 1
+  },
+  {
+   "id": "cart",
+   "group": "Shape",
+   "name": "Supply cart",
+   "help": "How much the founders bring with them.",
+   "choices": [
+    {
+     "label": "Rich",
+     "lean": "N"
+    },
+    {
+     "label": "Normal",
+     "lean": "N"
+    },
+    {
+     "label": "Poor",
+     "lean": "N"
+    }
+   ],
+   "def": 1
+  },
+  {
+   "id": "chapters",
+   "group": "Shape",
+   "name": "Chapters",
+   "help": "Whether buildings open step by step.",
+   "choices": [
+    {
+     "label": "Unlock buildings step by step",
+     "lean": "N"
+    },
+    {
+     "label": "Everything open from the start",
+     "lean": "N"
+    }
+   ],
+   "def": 0
+  },
+  {
+   "id": "losing",
+   "group": "Shape",
+   "name": "Losing",
+   "help": "What happens if no adults remain.",
+   "choices": [
+    {
+     "label": "The village can be lost",
+     "lean": "N"
+    },
+    {
+     "label": "A relief party arrives",
+     "lean": "N"
+    }
+   ],
+   "def": 0
+  },
+  {
+   "id": "trade",
+   "group": "Shape",
+   "name": "Trade",
+   "help": "How often traders come.",
+   "choices": [
+    {
+     "label": "Rare",
+     "lean": "N"
+    },
+    {
+     "label": "About once a year",
+     "lean": "N"
+    },
+    {
+     "label": "Often",
+     "lean": "N"
+    }
+   ],
+   "def": 1
+  }
+ ],
+ "fixedOptions": [
+  "start",
+  "cart",
+  "ageing"
+ ],
+ "presets": {
+  "storyteller": {
+   "name": "Storyteller",
+   "lean": "Story",
+   "desc": "The drama comes from the people.",
+   "set": {
+    "traits": 2,
+    "stories": 2,
+    "bonds": 1,
+    "callings": 1,
+    "breaks": 2,
+    "marks": 1,
+    "newcomers": 2,
+    "raiders": 2,
+    "beasts": 1,
+    "pace": 1,
+    "growth": 2,
+    "disasters": 1,
+    "wear": 0,
+    "harvest": 0,
+    "gear": 0,
+    "births": 0,
+    "ageing": 0,
+    "start": 0,
+    "storage": 0,
+    "winter": 1
+   }
+  },
+  "balanced": {
+   "name": "Balanced",
+   "lean": "Even",
+   "desc": "A bit of both.",
+   "set": {}
+  },
+  "homesteader": {
+   "name": "Homesteader",
+   "lean": "Homestead",
+   "desc": "The drama comes from the seasons.",
+   "set": {
+    "traits": 0,
+    "stories": 0,
+    "bonds": 0,
+    "callings": 0,
+    "breaks": 0,
+    "newcomers": 0,
+    "raiders": 0,
+    "beasts": 0,
+    "growth": 0,
+    "disasters": 2,
+    "winter": 2,
+    "harvest": 2,
+    "wear": 2,
+    "deplete": 1,
+    "seeds": 1,
+    "births": 2,
+    "ageing": 1,
+    "housing": 1,
+    "schooling": 1,
+    "start": 2
+   }
+  }
+ },
+ "chapters": [
+  {
+   "id": "first",
+   "name": "First Winter",
+   "goal": [
+    "Reach the spring of year 2",
+    "Keep at least 6 people alive"
+   ],
+   "reward": "Word of the valley has gone back over the pass, and a family has followed it.",
+   "gift": {
+    "families": [
+     {
+      "kids": 1
+     }
+    ],
+    "goods": {
+     "grain": 20,
+     "coats": 3,
+     "tools": 2
+    }
+   }
+  },
+  {
+   "id": "roots",
+   "name": "Putting Down Roots",
+   "goal": [
+    "12 people",
+    "Everyone has a bed",
+    "3 houses",
+    "A storehouse",
+    "10 planks made"
+   ],
+   "reward": "A trader's cart found the road, and another family came with it.",
+   "gift": {
+    "families": [
+     {
+      "kids": 0
+     }
+    ],
+    "goods": {
+     "iron": 4,
+     "tools": 3,
+     "coats": 3,
+     "herbs": 4
+    }
+   }
+  },
+  {
+   "id": "made",
+   "name": "Made Here",
+   "goal": [
+    "Make tools, coats and medicine in the village"
+   ],
+   "reward": "Folk beyond the pass hear there is work and bread in the valley.",
+   "gift": {
+    "families": [
+     {
+      "kids": 2
+     },
+     {
+      "kids": 0
+     }
+    ],
+    "goods": {
+     "planks": 10,
+     "medicine": 2
+    }
+   }
+  },
+  {
+   "id": "proper",
+   "name": "A Proper Village",
+   "goal": [
+    "25 people",
+    "A meeting hall",
+    "A schoolhouse",
+    "Hold a harvest festival"
+   ],
+   "reward": "Masons from the lowlands come to help with the keep.",
+   "gift": {
+    "families": [
+     {
+      "kids": 1
+     },
+     {
+      "kids": 1
+     }
+    ],
+    "goods": {
+     "stone": 40,
+     "planks": 15,
+     "iron": 8
+    }
+   }
+  },
+  {
+   "id": "stone",
+   "name": "Stone and Smoke",
+   "goal": [
+    "35 people",
+    "The stone keep",
+    "Drive off a raid"
+   ]
+  }
+ ],
+ "milestones": [
+  {
+   "id": "p50",
+   "name": "50 people"
+  },
+  {
+   "id": "p75",
+   "name": "75 people"
+  },
+  {
+   "id": "p100",
+   "name": "100 people"
+  },
+  {
+   "id": "y10",
+   "name": "10 years"
+  },
+  {
+   "id": "y25",
+   "name": "25 years"
+  },
+  {
+   "id": "y50",
+   "name": "50 years"
+  },
+  {
+   "id": "y100",
+   "name": "100 years"
+  },
+  {
+   "id": "elder",
+   "name": "A child born in the valley became an elder"
+  },
+  {
+   "id": "gens",
+   "name": "Three generations of one family alive at once"
+  },
+  {
+   "id": "allshops",
+   "name": "Every workshop working in the same season"
+  },
+  {
+   "id": "healthy",
+   "name": "A full year with nobody sick or hurt"
+  },
+  {
+   "id": "warm",
+   "name": "A winter with nobody cold or hungry at 50 people or more"
+  }
+ ],
+ "start": {
+  "cart": {
+   "grain": 40,
+   "smoked": 20,
+   "wood": 30,
+   "firewood": 20,
+   "stone": 10,
+   "tools": 8,
+   "coats": 8,
+   "poultice": 4,
+   "medicine": 2
+  },
+  "shelters": 3,
+  "fields": 1
+ },
+ "foods": [
+  "veg",
+  "meat",
+  "fish",
+  "fruit",
+  "bread",
+  "smoked",
+  "grain"
+ ],
+ "maxVillages": 3
+}
