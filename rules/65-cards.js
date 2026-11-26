@@ -122,18 +122,21 @@ function dealHand(c, s) {
   let adv = [];
   try { v.forecast = forecast(c, s); adv = advice(c, v); } catch { adv = []; }
   const hand = [], keys = new Set(); let urg = false; const HN = s.config.pace === 2 ? 5 : 3;   // two-card seasons deal five
-  const push = (cd, why) => { const k = cd.id + ":" + (cd.t || cd.k || cd.area || ""); if (keys.has(k) || hand.length >= 10) return; const x = Object.assign({}, cd, why ? { why } : {}, urg ? { urgent: true } : {}); if (!cardInfo(c, s, x).ok) return; keys.add(k); hand.push(x); };
+  let goal = false;   // a card that moves an open chapter goal along
+  const push = (cd, why) => { const k = cd.id + ":" + (cd.t || cd.k || cd.area || ""); if (keys.has(k) || hand.length >= 10) return; const x = Object.assign({}, cd, why ? { why } : {}, urg ? { urgent: true } : {}, goal ? { goal: true } : {}); if (!cardInfo(c, s, x).ok) return; keys.add(k); hand.push(x); };
   // what the advice asks for, turned into cards
   for (const a of adv) {
     if (hand.length >= HN - 1) break;
     const g = a.go || {};
-    urg = a.pri < 40;
+    urg = a.pri < 40; goal = a.pri >= 50 && a.pri < 60;
+    if (a.card) push(a.card, a.why);
     if (g.build) push({ id: "build", t: g.build }, a.why);
     else if (g.clear) push({ id: "clear", area: g.clear }, a.why);
     else if (g.bld) { const b = s.blds.find(x => x.k === g.bld); if (b && bdef(c, b).kind === "shop") push({ id: "rush", t: b.t }, a.why); else if (b && GOOD_PARTY[Object.keys(c.cards.gather[b.t] ? c.cards.gather[b.t][0] : {})[0]]) push({ id: "party", k: GOOD_PARTY[Object.keys(c.cards.gather[b.t][0])[0]] }, a.why); }
     const m = /needs \d+ ([a-z ]+?) \(/.exec(a.why || "");
     if (m) { const gid = Object.keys(ix(c).good).find(k => ix(c).good[k].name.toLowerCase() === m[1]); if (gid && GOOD_PARTY[gid]) push({ id: "party", k: GOOD_PARTY[gid] }, a.why); }
   }
+  goal = false;
   // food if it is getting low, firewood before winter
   const need = s.people.reduce((t, p) => t + eats(p), 0);
   urg = foodStock(c, s) < need * 1.2;
@@ -158,7 +161,7 @@ function dealHand(c, s) {
   // the guide's pick is marked, then the hand is shuffled so the useful card is not always first
   // how loud the guide is depends on the difficulty: always, only when it matters, or only in the first year
   const gm = dget(c, s, "guide", "urgent"), first = year(s) === 1;
-  const top = hand[0]; if (top && top.why && (gm === "always" || first || (gm === "urgent" && top.urgent))) top.tip = true;
+  const top = hand[0]; if (top && top.why && (gm === "always" || first || (gm === "urgent" && (top.urgent || top.goal)))) top.tip = true;
   hand.forEach((x, i) => { x.rank = i; });   // how much the village needs it (tests use this; the screen does not show it)
   s.hand = shuffle(s, hand.slice(0, HN));
 }
@@ -247,8 +250,9 @@ function peopleCards(c, s) {
   if (out.length) return out.slice(-1);   // a death comes first
   const wp = weddingPair(s); if (wp) out.push({ id: "wed", p: wp[0], q: wp[1] });
   const young = s.people.filter(p => isAdult(p) && p.age <= 26 && !p.sick);
-  if (young.length) { const a = pick(s, young); const sk = pick(s, SKILLS.filter(k => (a.sk[k] || 0) < 4)); if (sk) out.push({ id: "apprentice", p: a.id, sk }); }
-  const sad = s.people.filter(p => isAdult(p) && p.mood <= 4).sort((x, y) => x.mood - y.mood)[0]; if (sad) out.push({ id: "cheer", p: sad.id });
+  // (no one-person cards: the apprentice and 'someone is miserable' cards were dropped 2026-11-21, they wasted a card)
+  if (false) {if (young.length) { const a = pick(s, young); const sk = pick(s, SKILLS.filter(k => (a.sk[k] || 0) < 4)); if (sk) out.push({ id: "apprentice", p: a.id, sk }); } }
+  if (false) {const sad = s.people.filter(p => isAdult(p) && p.mood <= 4).sort((x, y) => x.mood - y.mood)[0]; if (sad) out.push({ id: "cheer", p: sad.id }); }
   const elder = s.people.filter(p => p.age >= 45).sort((x, y) => y.age - x.age)[0]; if (elder && s.people.filter(p => !isAdult(p)).length >= 2) out.push({ id: "tale", p: elder.id });
   return out;
 }
@@ -296,7 +300,7 @@ function checkStreak(c, s) {
   const r = s.report;
   const good = !(r.short > 0) && !r.coldHomes && !r.deaths.length && !(r.coatsShort > 0);
   s.streak = good ? (s.streak || 0) + 1 : 0;
-  if (good && s.streak === 3) r.lines.push("🔥 Three good seasons in a row: you get a fourth card while it lasts.");
+  if (good && s.streak === 3) r.lines.push("⭐ Three good seasons in a row: you get a fourth card while it lasts.");
   if (!good && r.turn > 0) r.lines.push("The good-season streak is broken.");
 }
 const _dealHand1 = dealHand;

@@ -187,7 +187,7 @@ resolveEvent = function (c, s, card, k) {
 const _kill0 = kill;
 kill = function (c, s, p, why) {
   if (!s.people.includes(p)) return;
-  s.graves = (s.graves || []).concat({ name: fullName(p), first: p.name, face: p.face, age: Math.floor(p.age), why: why || "", turn: s.turn, kid: !isAdult(p) });
+  s.graves = (s.graves || []).concat({ id: p.id, name: fullName(p), first: p.name, face: p.face, age: Math.floor(p.age), why: why || "", turn: s.turn, kid: !isAdult(p) });
   _kill0(c, s, p, why);
 };
 // each season: the hostage may come home; a forgiven thief may steal again; seed grain eaten means thin fields

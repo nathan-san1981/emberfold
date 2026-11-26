@@ -44,7 +44,7 @@ function doWork(c, s, rep) {
     if (!isDone(b)) continue;
     const d = bdef(c, b); if (!d.workers) continue;
     const ws = workersAt(s, b.k).filter(p => workers.includes(p)); if (!ws.length) continue;
-    const pow = ws.reduce((t, p) => t + workMult(c, s, p, d.skill), 0) * (TOOL_JOBS[d.skill] ? gearF : 1);
+    const pow = ws.reduce((t, p) => t + workMult(c, s, p, d.skill) * (1 + homeBonus(c, s, p, b)), 0) * (TOOL_JOBS[d.skill] ? gearF : 1) * (1 + storeBonus(c, s, b));
     if (d.kind === "farm") {
       let pts = [12, 10, 8][opt(c, s, "harvest")] * SEASONF[se] * pow;
       if (b.area === "river") pts *= 1.2;
@@ -130,7 +130,7 @@ function upkeep(c, s, rep) {
   rep.cold = s.people.filter(p => p.cold >= 1).length;
   // spoilage of fresh food
   const wear = [0, 1, 1.4][opt(c, s, "wear")];
-  const rate = (hasBuilt(s, "cellar") ? 0.1 : 0.25) * wear;
+  const rate = Math.min(hasBuilt(s, "cellar") ? 0.1 : 0.25, ...s.blds.filter(isDone).map(b => (bdef(c, b) || {}).spoil).filter(x => x != null)) * wear;
   let sp = 0;
   for (const g of c.game.foods) { if (ix(c).good[g].keeps) continue; const n = r2(has(s, g) * rate); if (n > 0) { add(s, g, -n); sp += n; } }
   rep.spoiled = r2(sp);

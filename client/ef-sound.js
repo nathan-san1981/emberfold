@@ -9,6 +9,7 @@
      fx(kind | {k: kind})  one game event, with the gain/combination chosen here (see FX below); unknown kinds = silence.
                            Events arriving within 60 ms are spaced out 0.12 s apart, at most two of a kind.
      ui(kind)              "tap" (buttons), "open" / "close" (sheet slides up / down)
+     dread(on)             monster night attack: music cuts out, heartbeat over a low drone (clip "heartbeat" if packed)
      music(name | null)    crossfade (2 s) to one looping piece, null = fade out. Pieces (dark set, 2026-11-21;
                            two takes each, alternating): "title", "spring", "summer", "autumn", "winter", "danger",
                            "night", "raid" (upbeat: raiders attack), "plague" (sickness), "mourning" (a death /
@@ -220,6 +221,40 @@ const first = () => unlock();
 try { ["pointerdown", "touchend", "keydown"].forEach(ev => window.addEventListener(ev, first, { capture: true, passive: true })); } catch {}
 try { document.addEventListener("visibilitychange", () => { if (!ctx) return; if (document.hidden) ctx.suspend().catch(() => {}); else ctx.resume().catch(() => {}); }); } catch {}
 
-try { if (window.ISAudio) window.ISAudio.onLeaveGame(() => music(null)); } catch {}
-window.EFSound = { unlock, play: (name, o) => { try { play(name, o); } catch {} }, fx, ui, music, settings, set: save };
+// ---- dread: a heartbeat over a low drone, for a monster's night attack (2026-11-25) ----
+// The music cuts out; a recorded clip "heartbeat" in snd-pack.json is used when there is one, otherwise it is made here.
+let dreadOn = false, dreadT = null, drone = null;
+function thump(at, f, g0) {
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = "sine"; o.frequency.setValueAtTime(f, at); o.frequency.exponentialRampToValueAtTime(f * 0.55, at + 0.18);
+  g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(g0, at + 0.02); g.gain.exponentialRampToValueAtTime(0.001, at + 0.28);
+  o.connect(g); g.connect(sfxBus); o.start(at); o.stop(at + 0.3);
+}
+function beat() {
+  if (!dreadOn || !ctx || ctx.state !== "running") return;
+  if (pack && (pack["heartbeat"] || pack["heartbeat.0"])) play("heartbeat", { gain: 0.9, wobble: 0 });
+  else if (set.sfx) { const t = ctx.currentTime + 0.02; thump(t, 62, 0.9); thump(t + 0.26, 55, 0.6); }
+  dreadT = setTimeout(beat, 1050);
+}
+function dread(on) {
+  on = !!on; if (on === dreadOn) return; dreadOn = on;
+  if (!audio()) return;
+  if (on) {
+    music(null);
+    if (set.sfx && ctx.state === "running") try {
+      const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
+      o.type = "sawtooth"; o.frequency.value = 41; o2.type = "sine"; o2.frequency.value = 41.6;
+      const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 160;
+      o.connect(lp); o2.connect(lp); lp.connect(g); g.connect(sfxBus);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.16, t + 3);
+      o.start(t); o2.start(t); drone = { o, o2, g };
+    } catch {}
+    beat();
+  } else {
+    clearTimeout(dreadT); dreadT = null;
+    if (drone) { const t = ctx.currentTime, d = drone; drone = null; try { d.g.gain.cancelScheduledValues(t); d.g.gain.setValueAtTime(d.g.gain.value, t); d.g.gain.linearRampToValueAtTime(0, t + 1.5); d.o.stop(t + 1.6); d.o2.stop(t + 1.6); } catch {} }
+  }
+}
+try { if (window.ISAudio) window.ISAudio.onLeaveGame(() => { music(null); dread(false); }); } catch {}
+window.EFSound = { unlock, play: (name, o) => { try { play(name, o); } catch {} }, fx, ui, music, dread: on => { try { dread(on); } catch {} }, settings, set: save };
 })();

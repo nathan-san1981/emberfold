@@ -4,6 +4,8 @@ R._ = { rule, ix, opt, applyPlan, resolveSeason, doWork, upkeep, assignHomes, fo
 R.ui = { ix, opt, year, season, isAdult, canWork, HELPER, workMult, skillLevel, jobSkill, bedsTotal, defence, opensOk, areaOpen, plotFree, freePlots, clearingIn, capacity, workersAt,
   bdef, isDone, hasBuilt, storeCap, storeUsed, cropOk, tradeRates, value, foodStock, eats, person, fullName, chapterProgress, forecast, applyPlan, clone, SKILLS, ADULT, ELDER };
 R.ui.advice = advice;
+R.ui.monStr = monStr; R.ui.monWard = monWard; R.ui.huntOdds = huntOdds;
+R.ui.homeBonus = homeBonus; R.ui.storeBonus = storeBonus; R.ui.posOf = posOf;
 R.ui.cardInfo = cardInfo; R.ui.cardRole = cardRole;
 R.ui.score = scoreOf; R.ui.medal = medalOf;
 // preview a plan on a copy of a view: returns { v, error }

@@ -210,7 +210,7 @@ function botChoice(c, s) {
       case "journeyman": return "teach";
       case "lostchild": return "adopt";
       case "wedding": return fs > 3 ? "feast" : "toast";
-      case "festival": return foodStock(c, s) > 40 ? "hold" : "skip";
+      case "festival": return foodStock(c, s) > 40 || (!s.stats.festivals && foodStock(c, s) >= 20) ? "hold" : "skip";   // the chapter goal: hold it as soon as there is food for it
     }
     return card.choices[0];
   })();

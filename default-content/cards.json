@@ -199,6 +199,214 @@
    "keeps": true,
    "value": 3,
    "emoji": "🍺"
+  },
+  {
+   "id": "wool",
+   "name": "Wool",
+   "kind": "raw",
+   "value": 2,
+   "keeps": true,
+   "emoji": "🐑"
+  },
+  {
+   "id": "honey",
+   "name": "Honey",
+   "kind": "food",
+   "value": 2,
+   "keeps": true,
+   "emoji": "🍯"
+  },
+  {
+   "id": "wax",
+   "name": "Wax",
+   "kind": "raw",
+   "value": 2,
+   "keeps": true,
+   "emoji": "🕯️"
+  },
+  {
+   "id": "milk",
+   "name": "Milk",
+   "kind": "food",
+   "value": 1,
+   "keeps": false,
+   "emoji": "🥛"
+  },
+  {
+   "id": "cheese",
+   "name": "Cheese",
+   "kind": "food",
+   "value": 3,
+   "keeps": true,
+   "emoji": "🧀"
+  },
+  {
+   "id": "salt",
+   "name": "Salt",
+   "kind": "raw",
+   "value": 2,
+   "keeps": true,
+   "emoji": "🧂"
+  },
+  {
+   "id": "sand",
+   "name": "Sand",
+   "kind": "raw",
+   "value": 1,
+   "keeps": true,
+   "emoji": "⏳"
+  },
+  {
+   "id": "flour",
+   "name": "Flour",
+   "kind": "made",
+   "value": 1.5,
+   "keeps": true,
+   "emoji": "🌾"
+  },
+  {
+   "id": "candles",
+   "name": "Candles",
+   "kind": "made",
+   "value": 3,
+   "keeps": true,
+   "emoji": "🕯️",
+   "comfort": {
+    "per": 4,
+    "mood": 1,
+    "seasons": [
+     2,
+     3
+    ],
+    "does": "+1 mood in autumn and winter (1 for every 4 people)"
+   }
+  },
+  {
+   "id": "rope",
+   "name": "Rope",
+   "kind": "made",
+   "value": 2,
+   "keeps": true,
+   "emoji": "🪢"
+  },
+  {
+   "id": "barrels",
+   "name": "Barrels",
+   "kind": "made",
+   "value": 4,
+   "keeps": true,
+   "emoji": "🛢️",
+   "storeAdd": 6,
+   "does": "Each barrel holds 6 more in the stores"
+  },
+  {
+   "id": "furniture",
+   "name": "Furniture",
+   "kind": "made",
+   "value": 6,
+   "keeps": true,
+   "emoji": "🪑",
+   "comfort": {
+    "per": 6,
+    "mood": 1,
+    "use": 0.1,
+    "does": "+1 mood (1 piece for every 6 people; lasts years)"
+   }
+  },
+  {
+   "id": "toys",
+   "name": "Toys",
+   "kind": "made",
+   "value": 3,
+   "keeps": true,
+   "emoji": "🧸",
+   "comfort": {
+    "per": 2,
+    "mood": 2,
+    "kids": true,
+    "use": 0.25,
+    "does": "+2 mood for children (1 toy for every 2)"
+   }
+  },
+  {
+   "id": "spears",
+   "name": "Spears",
+   "kind": "made",
+   "value": 5,
+   "keeps": true,
+   "emoji": "🔱",
+   "defEach": 0.5,
+   "does": "Each adult with a spear adds ½ defence"
+  },
+  {
+   "id": "glass",
+   "name": "Glass",
+   "kind": "made",
+   "value": 4,
+   "keeps": true,
+   "emoji": "🪟"
+  },
+  {
+   "id": "paper",
+   "name": "Paper",
+   "kind": "made",
+   "value": 3,
+   "keeps": true,
+   "emoji": "📜"
+  },
+  {
+   "id": "books",
+   "name": "Books",
+   "kind": "made",
+   "value": 8,
+   "keeps": true,
+   "emoji": "📖",
+   "comfort": {
+    "per": 8,
+    "mood": 1,
+    "use": 0.1,
+    "does": "+1 mood (1 book for every 8 people); a school with books teaches more"
+   }
+  },
+  {
+   "id": "jam",
+   "name": "Jam",
+   "kind": "food",
+   "value": 2,
+   "keeps": true,
+   "emoji": "🫙"
+  },
+  {
+   "id": "pickles",
+   "name": "Pickles",
+   "kind": "food",
+   "value": 2,
+   "keeps": true,
+   "emoji": "🥒"
+  },
+  {
+   "id": "pie",
+   "name": "Pies",
+   "kind": "food",
+   "value": 3,
+   "keeps": false,
+   "emoji": "🥧"
+  },
+  {
+   "id": "bricks",
+   "name": "Bricks",
+   "kind": "made",
+   "value": 2,
+   "keeps": true,
+   "emoji": "🧱"
+  },
+  {
+   "id": "charms",
+   "name": "Charms",
+   "kind": "made",
+   "keeps": true,
+   "value": 5,
+   "emoji": "🧿"
   }
  ],
  "buildings": [
@@ -210,7 +418,8 @@
     "meadow",
     "river",
     "forest",
-    "hills"
+    "hills",
+    "lake"
    ],
    "cost": {
     "wood": 6
@@ -227,15 +436,19 @@
     0,
     2,
     5
-   ]
+   ],
+   "homeRank": 3
   },
   {
    "id": "house",
    "name": "Wooden house",
    "areas": [
     "meadow",
+    "river",
+    "lake",
     "green",
-    "river"
+    "forest",
+    "hills"
    ],
    "cost": {
     "wood": 16,
@@ -253,7 +466,8 @@
     0,
     2,
     4
-   ]
+   ],
+   "homeRank": 1.5
   },
   {
    "id": "stonehouse",
@@ -280,7 +494,9 @@
     0,
     1,
     3
-   ]
+   ],
+   "homeRank": 1,
+   "homeMood": 1
   },
   {
    "id": "field",
@@ -339,6 +555,7 @@
    "id": "dock",
    "name": "Fishing dock",
    "areas": [
+    "lake",
     "river"
    ],
    "cost": {
@@ -390,7 +607,12 @@
    "id": "storehouse",
    "name": "Storehouse",
    "areas": [
-    "green"
+    "green",
+    "meadow",
+    "river",
+    "forest",
+    "hills",
+    "lake"
    ],
    "cost": {
     "wood": 14,
@@ -398,10 +620,11 @@
    },
    "bp": 10,
    "workers": 0,
-   "does": "200 more storage",
+   "does": "200 more storage; workplaces close to it work 10% faster",
    "opens": 0,
    "kind": "store",
-   "emoji": "🏚️"
+   "emoji": "🏚️",
+   "storePoint": true
   },
   {
    "id": "cellar",
@@ -475,8 +698,9 @@
    "id": "claypit",
    "name": "Clay pit",
    "areas": [
-    "river",
-    "hills"
+    "hills",
+    "lake",
+    "river"
    ],
    "cost": {
     "wood": 6
@@ -828,7 +1052,8 @@
     "meadow",
     "river",
     "forest",
-    "hills"
+    "hills",
+    "lake"
    ],
    "cost": {
     "planks": 12,
@@ -880,6 +1105,756 @@
    "kind": "civic",
    "emoji": "🏰",
    "def": 8
+  },
+  {
+   "id": "garden",
+   "name": "Kitchen Garden",
+   "areas": [
+    "green",
+    "meadow",
+    "river",
+    "lake"
+   ],
+   "cost": {
+    "wood": 6
+   },
+   "bp": 3,
+   "workers": 1,
+   "does": "Vegetables and herbs, spring to autumn",
+   "opens": 0,
+   "kind": "gather",
+   "emoji": "🥕",
+   "skill": "farm"
+  },
+  {
+   "id": "reedbed",
+   "name": "Reed Beds",
+   "areas": [
+    "river",
+    "lake"
+   ],
+   "cost": {
+    "wood": 4
+   },
+   "bp": 3,
+   "workers": 1,
+   "does": "Flax and herbs from the reeds",
+   "opens": 0,
+   "kind": "gather",
+   "emoji": "🌿",
+   "skill": "forage"
+  },
+  {
+   "id": "fishweir",
+   "name": "Fish Weir",
+   "areas": [
+    "river",
+    "lake"
+   ],
+   "cost": {
+    "wood": 8
+   },
+   "bp": 4,
+   "workers": 1,
+   "does": "Fish, best in spring and autumn; one keeper",
+   "opens": 0,
+   "kind": "gather",
+   "emoji": "🐟",
+   "skill": "forage"
+  },
+  {
+   "id": "henhouse",
+   "name": "Henhouse",
+   "areas": [
+    "green",
+    "meadow"
+   ],
+   "cost": {
+    "wood": 8
+   },
+   "bp": 4,
+   "workers": 1,
+   "does": "Eggs and the odd chicken, all year",
+   "opens": 1,
+   "kind": "gather",
+   "emoji": "🐔",
+   "skill": "farm"
+  },
+  {
+   "id": "apiary",
+   "name": "Beehives",
+   "areas": [
+    "meadow",
+    "forest"
+   ],
+   "cost": {
+    "wood": 8
+   },
+   "bp": 4,
+   "workers": 1,
+   "does": "Honey and wax, spring to autumn",
+   "opens": 1,
+   "kind": "gather",
+   "emoji": "🐝",
+   "skill": "farm"
+  },
+  {
+   "id": "sheepfold",
+   "name": "Sheepfold",
+   "areas": [
+    "meadow",
+    "hills"
+   ],
+   "cost": {
+    "wood": 12
+   },
+   "bp": 6,
+   "workers": 1,
+   "does": "Wool and a little meat",
+   "opens": 1,
+   "kind": "gather",
+   "emoji": "🐑",
+   "skill": "farm"
+  },
+  {
+   "id": "dairy",
+   "name": "Dairy",
+   "areas": [
+    "meadow"
+   ],
+   "cost": {
+    "wood": 12,
+    "stone": 4
+   },
+   "bp": 6,
+   "workers": 2,
+   "does": "Milk (it spoils; make cheese)",
+   "opens": 1,
+   "kind": "gather",
+   "emoji": "🐄",
+   "skill": "farm"
+  },
+  {
+   "id": "trapper",
+   "name": "Trapper's Hut",
+   "areas": [
+    "forest"
+   ],
+   "cost": {
+    "wood": 8
+   },
+   "bp": 4,
+   "workers": 1,
+   "does": "Hides and meat, best in winter",
+   "opens": 1,
+   "kind": "gather",
+   "emoji": "🦊",
+   "skill": "forage"
+  },
+  {
+   "id": "mushrooms",
+   "name": "Mushroom Cave",
+   "areas": [
+    "hills"
+   ],
+   "cost": {
+    "wood": 6,
+    "stone": 4
+   },
+   "bp": 5,
+   "workers": 1,
+   "does": "Vegetables all year, most in winter",
+   "opens": 1,
+   "kind": "gather",
+   "emoji": "🍄",
+   "skill": "forage"
+  },
+  {
+   "id": "saltspring",
+   "name": "Salt Spring",
+   "areas": [
+    "hills",
+    "lake"
+   ],
+   "cost": {
+    "wood": 8,
+    "stone": 4
+   },
+   "bp": 5,
+   "workers": 2,
+   "does": "Salt for pickles and salted meat",
+   "opens": 2,
+   "kind": "gather",
+   "emoji": "🧂",
+   "skill": "labour"
+  },
+  {
+   "id": "sandpit",
+   "name": "Sand Pit",
+   "areas": [
+    "river",
+    "lake"
+   ],
+   "cost": {
+    "wood": 6
+   },
+   "bp": 4,
+   "workers": 2,
+   "does": "Sand for glass",
+   "opens": 2,
+   "kind": "gather",
+   "emoji": "⏳",
+   "skill": "labour"
+  },
+  {
+   "id": "greenhouse",
+   "name": "Glasshouse",
+   "areas": [
+    "green",
+    "meadow"
+   ],
+   "cost": {
+    "glass": 8,
+    "planks": 8,
+    "stone": 6
+   },
+   "bp": 12,
+   "workers": 1,
+   "does": "Vegetables all year, even in winter",
+   "opens": 4,
+   "kind": "gather",
+   "emoji": "🌱",
+   "skill": "farm"
+  },
+  {
+   "id": "mill",
+   "name": "Mill",
+   "areas": [
+    "river",
+    "lake"
+   ],
+   "cost": {
+    "planks": 8,
+    "stone": 10
+   },
+   "bp": 10,
+   "workers": 1,
+   "does": "Grain into flour (flour makes more bread)",
+   "opens": 2,
+   "kind": "shop",
+   "emoji": "🌀",
+   "skill": "craft"
+  },
+  {
+   "id": "cheesery",
+   "name": "Cheese House",
+   "areas": [
+    "green",
+    "meadow"
+   ],
+   "cost": {
+    "wood": 10,
+    "stone": 6
+   },
+   "bp": 6,
+   "workers": 1,
+   "does": "Milk into cheese that keeps",
+   "opens": 1,
+   "kind": "shop",
+   "emoji": "🧀",
+   "skill": "craft"
+  },
+  {
+   "id": "chandler",
+   "name": "Chandler",
+   "areas": [
+    "green"
+   ],
+   "cost": {
+    "wood": 8,
+    "stone": 4
+   },
+   "bp": 6,
+   "workers": 1,
+   "does": "Candles from wax or tallow",
+   "opens": 1,
+   "kind": "shop",
+   "emoji": "🕯️",
+   "skill": "craft"
+  },
+  {
+   "id": "ropewalk",
+   "name": "Ropewalk",
+   "areas": [
+    "green",
+    "river",
+    "meadow"
+   ],
+   "cost": {
+    "wood": 12
+   },
+   "bp": 6,
+   "workers": 1,
+   "does": "Rope from flax",
+   "opens": 1,
+   "kind": "shop",
+   "emoji": "🪢",
+   "skill": "craft"
+  },
+  {
+   "id": "cooper",
+   "name": "Cooper",
+   "areas": [
+    "green",
+    "river"
+   ],
+   "cost": {
+    "planks": 8,
+    "stone": 4
+   },
+   "bp": 8,
+   "workers": 1,
+   "does": "Barrels (more storage)",
+   "opens": 2,
+   "kind": "shop",
+   "emoji": "🛢️",
+   "skill": "craft"
+  },
+  {
+   "id": "carpenter",
+   "name": "Carpenter",
+   "areas": [
+    "green",
+    "forest"
+   ],
+   "cost": {
+    "planks": 8,
+    "stone": 4
+   },
+   "bp": 8,
+   "workers": 2,
+   "does": "Furniture and toys",
+   "opens": 2,
+   "kind": "shop",
+   "emoji": "🪑",
+   "skill": "craft"
+  },
+  {
+   "id": "armoury",
+   "name": "Armoury",
+   "areas": [
+    "green",
+    "hills"
+   ],
+   "cost": {
+    "planks": 8,
+    "stone": 12,
+    "iron": 2
+   },
+   "bp": 10,
+   "workers": 2,
+   "does": "Spears and shields (defence)",
+   "opens": 3,
+   "kind": "shop",
+   "emoji": "🔱",
+   "skill": "craft"
+  },
+  {
+   "id": "glassworks",
+   "name": "Glassworks",
+   "areas": [
+    "green",
+    "river",
+    "lake"
+   ],
+   "cost": {
+    "stone": 14,
+    "clay": 6,
+    "planks": 4
+   },
+   "bp": 10,
+   "workers": 2,
+   "does": "Glass from sand",
+   "opens": 3,
+   "kind": "shop",
+   "emoji": "🪟",
+   "skill": "craft"
+  },
+  {
+   "id": "brickworks",
+   "name": "Brickworks",
+   "areas": [
+    "river",
+    "hills",
+    "lake"
+   ],
+   "cost": {
+    "wood": 8,
+    "stone": 8
+   },
+   "bp": 8,
+   "workers": 2,
+   "does": "Bricks from clay",
+   "opens": 2,
+   "kind": "shop",
+   "emoji": "🧱",
+   "skill": "craft"
+  },
+  {
+   "id": "papermill",
+   "name": "Paper Mill",
+   "areas": [
+    "river",
+    "lake"
+   ],
+   "cost": {
+    "planks": 10,
+    "stone": 6
+   },
+   "bp": 8,
+   "workers": 1,
+   "does": "Paper from flax",
+   "opens": 3,
+   "kind": "shop",
+   "emoji": "📜",
+   "skill": "craft"
+  },
+  {
+   "id": "library",
+   "name": "Library",
+   "areas": [
+    "green"
+   ],
+   "cost": {
+    "planks": 12,
+    "bricks": 10,
+    "glass": 2
+   },
+   "bp": 12,
+   "workers": 1,
+   "does": "Books from paper and leather",
+   "opens": 4,
+   "kind": "shop",
+   "emoji": "📖",
+   "skill": "craft"
+  },
+  {
+   "id": "pantry",
+   "name": "Preserving Kitchen",
+   "areas": [
+    "green",
+    "meadow"
+   ],
+   "cost": {
+    "wood": 8,
+    "stone": 6,
+    "pots": 2
+   },
+   "bp": 6,
+   "workers": 1,
+   "does": "Jam and pickles that keep",
+   "opens": 2,
+   "kind": "shop",
+   "emoji": "🫙",
+   "skill": "craft"
+  },
+  {
+   "id": "shrine",
+   "name": "Shrine",
+   "areas": [
+    "meadow",
+    "forest",
+    "hills",
+    "lake",
+    "river",
+    "green"
+   ],
+   "cost": {
+    "stone": 8,
+    "wood": 4
+   },
+   "bp": 4,
+   "workers": 0,
+   "does": "+1 mood for people who live close by",
+   "opens": 0,
+   "kind": "civic",
+   "emoji": "⛩️",
+   "nearMood": 1
+  },
+  {
+   "id": "playground",
+   "name": "Children's Green",
+   "areas": [
+    "green",
+    "meadow"
+   ],
+   "cost": {
+    "wood": 10
+   },
+   "bp": 4,
+   "workers": 0,
+   "does": "+2 mood for children",
+   "opens": 1,
+   "kind": "civic",
+   "emoji": "🪁",
+   "kidMood": 2
+  },
+  {
+   "id": "market",
+   "name": "Market Square",
+   "areas": [
+    "green",
+    "meadow",
+    "river"
+   ],
+   "cost": {
+    "planks": 12,
+    "stone": 6
+   },
+   "bp": 8,
+   "workers": 0,
+   "does": "Counts as a store: workplaces close by work 10% faster; +80 storage",
+   "opens": 2,
+   "kind": "store",
+   "emoji": "🛒",
+   "store": 80,
+   "storePoint": true
+  },
+  {
+   "id": "granary",
+   "name": "Granary",
+   "areas": [
+    "green",
+    "meadow",
+    "river",
+    "forest",
+    "hills",
+    "lake"
+   ],
+   "cost": {
+    "bricks": 8,
+    "planks": 8
+   },
+   "bp": 10,
+   "workers": 0,
+   "does": "+150 storage; counts as a store for workplaces close by",
+   "opens": 2,
+   "kind": "store",
+   "emoji": "🏯",
+   "store": 150,
+   "storePoint": true
+  },
+  {
+   "id": "bridge",
+   "name": "Bridge",
+   "areas": [
+    "river"
+   ],
+   "cost": {
+    "planks": 10,
+    "stone": 10,
+    "rope": 4
+   },
+   "bp": 10,
+   "workers": 0,
+   "does": "Riverside and lakeshore workplaces work 10% faster",
+   "opens": 2,
+   "kind": "civic",
+   "emoji": "🌉",
+   "areaBonus": {
+    "river": 0.1,
+    "lake": 0.1
+   }
+  },
+  {
+   "id": "beacon",
+   "name": "Beacon",
+   "areas": [
+    "hills",
+    "forest"
+   ],
+   "cost": {
+    "wood": 10,
+    "stone": 6
+   },
+   "bp": 5,
+   "workers": 0,
+   "does": "+2 defence",
+   "opens": 2,
+   "kind": "civic",
+   "emoji": "🔥",
+   "def": 2
+  },
+  {
+   "id": "icehouse",
+   "name": "Ice House",
+   "areas": [
+    "river",
+    "hills",
+    "lake"
+   ],
+   "cost": {
+    "stone": 16,
+    "planks": 4
+   },
+   "bp": 8,
+   "workers": 0,
+   "does": "Fresh food spoils at 5%",
+   "opens": 3,
+   "kind": "store",
+   "emoji": "🧊",
+   "spoil": 0.05
+  },
+  {
+   "id": "bathhouse",
+   "name": "Bathhouse",
+   "areas": [
+    "river",
+    "green",
+    "lake"
+   ],
+   "cost": {
+    "bricks": 10,
+    "planks": 6,
+    "stone": 6
+   },
+   "bp": 10,
+   "workers": 0,
+   "does": "A fifth less sickness; +1 mood for people close by",
+   "opens": 3,
+   "kind": "civic",
+   "emoji": "♨️",
+   "sickLess": 0.8,
+   "nearMood": 1
+  },
+  {
+   "id": "gatehouse",
+   "name": "Gatehouse",
+   "areas": [
+    "green",
+    "meadow",
+    "river",
+    "forest",
+    "hills",
+    "lake"
+   ],
+   "cost": {
+    "stone": 14,
+    "planks": 4
+   },
+   "bp": 8,
+   "workers": 0,
+   "does": "+2 defence",
+   "opens": 3,
+   "kind": "civic",
+   "emoji": "🚪",
+   "def": 2
+  },
+  {
+   "id": "monument",
+   "name": "Founders' Stone",
+   "areas": [
+    "green"
+   ],
+   "cost": {
+    "stone": 30
+   },
+   "bp": 8,
+   "workers": 0,
+   "does": "+1 mood for everyone",
+   "opens": 4,
+   "kind": "civic",
+   "emoji": "🗿",
+   "mood": 1
+  },
+  {
+   "id": "longhouse",
+   "name": "Longhouse",
+   "areas": [
+    "meadow",
+    "forest",
+    "hills",
+    "lake",
+    "river",
+    "green"
+   ],
+   "cost": {
+    "wood": 30,
+    "stone": 4
+   },
+   "bp": 12,
+   "workers": 0,
+   "does": "Houses 8; burns a lot of firewood",
+   "opens": 1,
+   "kind": "house",
+   "emoji": "🛖",
+   "beds": 8,
+   "fire": [
+    3,
+    0,
+    3,
+    7
+   ],
+   "homeRank": 2
+  },
+  {
+   "id": "cottage",
+   "name": "Cottage",
+   "areas": [
+    "meadow",
+    "river",
+    "lake",
+    "green",
+    "forest"
+   ],
+   "cost": {
+    "planks": 8,
+    "stone": 6
+   },
+   "bp": 8,
+   "workers": 0,
+   "does": "Houses 4; burns little firewood",
+   "opens": 2,
+   "kind": "house",
+   "emoji": "🏘️",
+   "beds": 4,
+   "fire": [
+    1,
+    0,
+    1,
+    3
+   ],
+   "homeRank": 1
+  },
+  {
+   "id": "manor",
+   "name": "Manor House",
+   "areas": [
+    "green",
+    "meadow",
+    "hills",
+    "lake"
+   ],
+   "cost": {
+    "bricks": 16,
+    "glass": 4,
+    "planks": 10
+   },
+   "bp": 18,
+   "workers": 0,
+   "does": "Houses 6; +1 mood for those who live there",
+   "opens": 4,
+   "kind": "house",
+   "emoji": "🏛️",
+   "beds": 6,
+   "fire": [
+    1,
+    0,
+    1,
+    2
+   ],
+   "homeMood": 1,
+   "homeRank": 0
   }
  ],
  "gather": {
@@ -1005,6 +1980,184 @@
    {
     "ore": 3
    }
+  ],
+  "garden": [
+   {
+    "veg": 2,
+    "herbs": 1
+   },
+   {
+    "veg": 4,
+    "herbs": 1
+   },
+   {
+    "veg": 4,
+    "herbs": 1
+   },
+   {}
+  ],
+  "reedbed": [
+   {
+    "flax": 2,
+    "herbs": 1
+   },
+   {
+    "flax": 3,
+    "herbs": 1
+   },
+   {
+    "flax": 3,
+    "herbs": 1
+   },
+   {}
+  ],
+  "fishweir": [
+   {
+    "fish": 5
+   },
+   {
+    "fish": 2
+   },
+   {
+    "fish": 5
+   },
+   {
+    "fish": 1
+   }
+  ],
+  "henhouse": [
+   {
+    "meat": 2
+   },
+   {
+    "meat": 2
+   },
+   {
+    "meat": 2
+   },
+   {
+    "meat": 1
+   }
+  ],
+  "apiary": [
+   {
+    "honey": 1
+   },
+   {
+    "honey": 3,
+    "wax": 1
+   },
+   {
+    "honey": 3,
+    "wax": 2
+   },
+   {}
+  ],
+  "sheepfold": [
+   {
+    "wool": 3,
+    "meat": 1
+   },
+   {
+    "wool": 2,
+    "meat": 1
+   },
+   {
+    "wool": 2,
+    "meat": 2
+   },
+   {
+    "wool": 1,
+    "meat": 1
+   }
+  ],
+  "dairy": [
+   {
+    "milk": 5
+   },
+   {
+    "milk": 6
+   },
+   {
+    "milk": 5
+   },
+   {
+    "milk": 3
+   }
+  ],
+  "trapper": [
+   {
+    "hides": 2,
+    "meat": 1
+   },
+   {
+    "hides": 1,
+    "meat": 1
+   },
+   {
+    "hides": 2,
+    "meat": 2
+   },
+   {
+    "hides": 3,
+    "meat": 2
+   }
+  ],
+  "mushrooms": [
+   {
+    "veg": 2
+   },
+   {
+    "veg": 2
+   },
+   {
+    "veg": 3
+   },
+   {
+    "veg": 4
+   }
+  ],
+  "saltspring": [
+   {
+    "salt": 3
+   },
+   {
+    "salt": 3
+   },
+   {
+    "salt": 3
+   },
+   {
+    "salt": 2
+   }
+  ],
+  "sandpit": [
+   {
+    "sand": 4
+   },
+   {
+    "sand": 4
+   },
+   {
+    "sand": 4
+   },
+   {
+    "sand": 2
+   }
+  ],
+  "greenhouse": [
+   {
+    "veg": 3
+   },
+   {
+    "veg": 4
+   },
+   {
+    "veg": 4
+   },
+   {
+    "veg": 3
+   }
   ]
  },
  "recipes": [
@@ -1120,19 +2273,6 @@
    "max": 1
   },
   {
-   "id": "poultice",
-   "shop": "apothecary",
-   "name": "Poultices",
-   "in": {
-    "herbs": 2,
-    "cloth": 1
-   },
-   "out": {
-    "poultice": 2
-   },
-   "max": 2
-  },
-  {
    "id": "medicine",
    "shop": "apothecary",
    "name": "Medicine",
@@ -1142,6 +2282,19 @@
    },
    "out": {
     "medicine": 1
+   },
+   "max": 2
+  },
+  {
+   "id": "poultice",
+   "shop": "apothecary",
+   "name": "Poultices",
+   "in": {
+    "herbs": 2,
+    "cloth": 1
+   },
+   "out": {
+    "poultice": 2
    },
    "max": 2
   },
@@ -1196,6 +2349,336 @@
     "ale": 4
    },
    "max": 2
+  },
+  {
+   "id": "flour",
+   "shop": "mill",
+   "name": "Flour",
+   "in": {
+    "grain": 3
+   },
+   "out": {
+    "flour": 4
+   },
+   "max": 3
+  },
+  {
+   "id": "bread_flour",
+   "shop": "bakery",
+   "name": "Bread from flour",
+   "in": {
+    "flour": 3,
+    "firewood": 1
+   },
+   "out": {
+    "bread": 7
+   },
+   "max": 2
+  },
+  {
+   "id": "pie",
+   "shop": "bakery",
+   "name": "Fruit pies",
+   "in": {
+    "flour": 2,
+    "fruit": 3,
+    "firewood": 1
+   },
+   "out": {
+    "pie": 6
+   },
+   "max": 2
+  },
+  {
+   "id": "cheese",
+   "shop": "cheesery",
+   "name": "Cheese",
+   "in": {
+    "milk": 4
+   },
+   "out": {
+    "cheese": 3
+   },
+   "max": 3
+  },
+  {
+   "id": "candles",
+   "shop": "chandler",
+   "name": "Beeswax candles",
+   "in": {
+    "wax": 2,
+    "firewood": 1
+   },
+   "out": {
+    "candles": 4
+   },
+   "max": 2
+  },
+  {
+   "id": "tallow",
+   "shop": "chandler",
+   "name": "Tallow candles",
+   "in": {
+    "meat": 3
+   },
+   "out": {
+    "candles": 2
+   },
+   "max": 2
+  },
+  {
+   "id": "rope",
+   "shop": "ropewalk",
+   "name": "Rope",
+   "in": {
+    "flax": 3
+   },
+   "out": {
+    "rope": 3
+   },
+   "max": 2
+  },
+  {
+   "id": "wool_cloth",
+   "shop": "weaver",
+   "name": "Cloth from wool",
+   "in": {
+    "wool": 3
+   },
+   "out": {
+    "cloth": 3
+   },
+   "max": 2
+  },
+  {
+   "id": "coat_wool",
+   "shop": "weaver",
+   "name": "Coats from wool",
+   "in": {
+    "wool": 4
+   },
+   "out": {
+    "coats": 1
+   },
+   "max": 3
+  },
+  {
+   "id": "barrels",
+   "shop": "cooper",
+   "name": "Barrels",
+   "in": {
+    "planks": 3,
+    "iron": 1
+   },
+   "out": {
+    "barrels": 2
+   },
+   "max": 2
+  },
+  {
+   "id": "furniture",
+   "shop": "carpenter",
+   "name": "Furniture",
+   "in": {
+    "planks": 4
+   },
+   "out": {
+    "furniture": 1
+   },
+   "max": 2
+  },
+  {
+   "id": "toys",
+   "shop": "carpenter",
+   "name": "Toys",
+   "in": {
+    "wood": 2
+   },
+   "out": {
+    "toys": 3
+   },
+   "max": 2
+  },
+  {
+   "id": "spears",
+   "shop": "armoury",
+   "name": "Spears",
+   "in": {
+    "iron": 1,
+    "wood": 2
+   },
+   "out": {
+    "spears": 2
+   },
+   "max": 2
+  },
+  {
+   "id": "shields",
+   "shop": "armoury",
+   "name": "Shields",
+   "in": {
+    "planks": 2,
+    "leather": 1
+   },
+   "out": {
+    "spears": 1
+   },
+   "max": 2
+  },
+  {
+   "id": "glass",
+   "shop": "glassworks",
+   "name": "Glass",
+   "in": {
+    "sand": 3,
+    "firewood": 2
+   },
+   "out": {
+    "glass": 2
+   },
+   "max": 2
+  },
+  {
+   "id": "bricks",
+   "shop": "brickworks",
+   "name": "Bricks",
+   "in": {
+    "clay": 3,
+    "firewood": 1
+   },
+   "out": {
+    "bricks": 4
+   },
+   "max": 2
+  },
+  {
+   "id": "paper",
+   "shop": "papermill",
+   "name": "Paper",
+   "in": {
+    "flax": 2
+   },
+   "out": {
+    "paper": 3
+   },
+   "max": 2
+  },
+  {
+   "id": "books",
+   "shop": "library",
+   "name": "Books",
+   "in": {
+    "paper": 3,
+    "leather": 1
+   },
+   "out": {
+    "books": 1
+   },
+   "max": 2
+  },
+  {
+   "id": "jam",
+   "shop": "pantry",
+   "name": "Jam",
+   "in": {
+    "fruit": 4,
+    "honey": 1
+   },
+   "out": {
+    "jam": 4
+   },
+   "max": 2
+  },
+  {
+   "id": "pickles",
+   "shop": "pantry",
+   "name": "Pickles",
+   "in": {
+    "veg": 4,
+    "salt": 1
+   },
+   "out": {
+    "pickles": 4
+   },
+   "max": 2
+  },
+  {
+   "id": "salt_meat",
+   "shop": "smokehouse",
+   "name": "Salted meat",
+   "in": {
+    "meat": 4,
+    "salt": 1
+   },
+   "out": {
+    "smoked": 6
+   },
+   "max": 2
+  },
+  {
+   "id": "salt_fish",
+   "shop": "smokehouse",
+   "name": "Salted fish",
+   "in": {
+    "fish": 4,
+    "salt": 1
+   },
+   "out": {
+    "smoked": 6
+   },
+   "max": 2
+  },
+  {
+   "id": "salve",
+   "shop": "apothecary",
+   "name": "Honey salve",
+   "in": {
+    "honey": 1,
+    "herbs": 1
+   },
+   "out": {
+    "poultice": 2
+   },
+   "max": 2
+  },
+  {
+   "id": "mead",
+   "shop": "brewery",
+   "name": "Mead",
+   "in": {
+    "honey": 2,
+    "pots": 1
+   },
+   "out": {
+    "ale": 4
+   },
+   "max": 2
+  },
+  {
+   "id": "kiln_bricks",
+   "shop": "kiln",
+   "name": "Bricks",
+   "in": {
+    "clay": 3,
+    "firewood": 1
+   },
+   "out": {
+    "bricks": 3
+   },
+   "max": 2
+  },
+  {
+   "id": "charms",
+   "shop": "apothecary",
+   "name": "Charms against the dark",
+   "in": {
+    "herbs": 2,
+    "iron": 1
+   },
+   "out": {
+    "charms": 2
+   },
+   "max": 2
   }
  ],
  "events": [
@@ -1223,7 +2706,29 @@
      "k": "hide",
      "label": "Hide in the woods"
     }
-   ]
+   ],
+   "story": [
+    "Smoke on the ridge at first light. Then the sound of hooves.",
+    "{kid} runs in from the far field, white in the face.",
+    "Riders with torches. They have come for what the village has saved."
+   ],
+   "after": {
+    "fight": [
+     "Everyone took up an axe, a spade, a stick.",
+     "When it was over, the village knew what it was made of.",
+     "Some nights it is enough. Some nights it is not."
+    ],
+    "pay": [
+     "The stores were opened and the riders filled their sacks.",
+     "They rode off laughing. The shelves are thinner now.",
+     "Nobody was hurt. {elder} says that is worth a lot."
+    ],
+    "hide": [
+     "Everyone crept into the trees and held the children close.",
+     "From the hill they watched the riders empty the stores.",
+     "The houses still stand. The pride took longer to come back."
+    ]
+   }
   },
   {
    "id": "wolves",
@@ -1244,7 +2749,24 @@
      "k": "stay",
      "label": "Keep everyone in"
     }
-   ]
+   ],
+   "story": [
+    "The dogs will not stop barking after dark.",
+    "In the morning there are big paw prints in the mud by the pens.",
+    "At night, eyes shine at the edge of the trees."
+   ],
+   "after": {
+    "drive": [
+     "Torches and shouting and banging pots, out past the last house.",
+     "The wolves went back up the hill. Maybe someone got a bite for it.",
+     "{kid} wants to hear the story again and again."
+    ],
+    "stay": [
+     "Doors barred, fires high, nobody out after dusk.",
+     "All night the howling went round and round the houses.",
+     "The hunters stayed close to home all season, cross and bored."
+    ]
+   }
   },
   {
    "id": "bear",
@@ -1264,7 +2786,24 @@
      "k": "fight",
      "label": "Fight it"
     }
-   ]
+   ],
+   "story": [
+    "The storehouse door hangs off one hinge.",
+    "Inside something big is grunting, and there is honey and grain everywhere.",
+    "{a} backs away slowly. It is a bear, fat for winter and in no hurry."
+   ],
+   "after": {
+    "let": [
+     "Nobody went near it. It ate until it could eat no more.",
+     "Then it waddled off into the woods, sleepy and full.",
+     "The stores are lighter. At least everyone is whole."
+    ],
+    "fight": [
+     "Spears, dogs, and a lot of shouting.",
+     "The bear is dead. There is meat for weeks and a fine thick hide.",
+     "It was close. Someone may carry the marks of it."
+    ]
+   }
   },
   {
    "id": "fever",
@@ -1278,7 +2817,19 @@
     3
    ],
    "text": "A fever goes round the houses.",
-   "choices": []
+   "choices": [],
+   "story": [
+    "{a} woke up hot and shivering and could not get out of bed.",
+    "By the next day there were others.",
+    "The village goes quiet. Pots of broth sit by every bed."
+   ],
+   "after": {
+    "_": [
+     "The fever went where it wanted.",
+     "Some took to their beds. Others carried water and kept working.",
+     "{elder} says it always comes after the rains."
+    ]
+   }
   },
   {
    "id": "cough",
@@ -1301,7 +2852,24 @@
      "k": "carry",
      "label": "Carry on"
     }
-   ]
+   ],
+   "story": [
+    "It started with one dry cough at supper.",
+    "Now you can hear it through the walls of every house.",
+    "{elder} has seen this before, and does not like it."
+   ],
+   "after": {
+    "close": [
+     "Each house kept to itself. Food was left at doorsteps.",
+     "Work slowed to a crawl, but fewer people fell sick.",
+     "{kid} waved to friends through the shutters."
+    ],
+    "carry": [
+     "Work went on. People coughed into their sleeves and kept going.",
+     "The cough went with them, from field to hall to hearth.",
+     "Many more were in bed by the end of the season."
+    ]
+   }
   },
   {
    "id": "fire",
@@ -1322,7 +2890,24 @@
      "k": "stores",
      "label": "Save the stores"
     }
-   ]
+   ],
+   "story": [
+    "A spark jumped from a chimney onto dry thatch.",
+    "Now the roof is burning and the wind is pushing it on.",
+    "There is no time to save everything. {a} is shouting for buckets."
+   ],
+   "after": {
+    "building": [
+     "Everyone threw water on the walls and beat at the flames.",
+     "The building still stands, black at the edges.",
+     "But the fire got into the stores, and some of them are ash."
+    ],
+    "stores": [
+     "Sacks and barrels were carried out into the mud.",
+     "The food is safe. The building took the worst of it.",
+     "{a} sat by the smoking beams for a long time that night."
+    ]
+   }
   },
   {
    "id": "storm",
@@ -1334,7 +2919,19 @@
     1
    ],
    "text": "A storm tears through the valley.",
-   "choices": []
+   "choices": [],
+   "story": [
+    "The sky went green, then black.",
+    "Wind ripped across the valley, rain came sideways.",
+    "Somewhere a door banged and banged until it broke."
+   ],
+   "after": {
+    "_": [
+     "By morning the woodpile was soaked through.",
+     "A roof was torn, and boards lay in the field.",
+     "{a} and {b} climbed up with hammers before breakfast."
+    ]
+   }
   },
   {
    "id": "hardwinter",
@@ -1345,7 +2942,19 @@
     3
    ],
    "text": "The cold comes early and bites deep. Firewood will go fast.",
-   "choices": []
+   "choices": [],
+   "story": [
+    "The first snow came before the leaves had fallen.",
+    "The river froze at the edges overnight.",
+    "{elder} says it will be a long one. Nobody argues."
+   ],
+   "after": {
+    "_": [
+     "Fires burn day and night. The woodpile shrinks fast.",
+     "Everyone sleeps in their coats.",
+     "Each armful of wood is counted now."
+    ]
+   }
   },
   {
    "id": "latespring",
@@ -1356,7 +2965,19 @@
     0
    ],
    "text": "Snow lies late on the fields. Nothing will grow this season.",
-   "choices": []
+   "choices": [],
+   "story": [
+    "It should be planting time. The snow will not go.",
+    "{a} kicks at the frozen ground with a boot.",
+    "The seed sits in its sacks, waiting."
+   ],
+   "after": {
+    "_": [
+     "The fields stayed white and hard all season.",
+     "Nothing could be sown. The other work has to carry the village.",
+     "Everyone looks at the food store a little more often."
+    ]
+   }
   },
   {
    "id": "drought",
@@ -1376,7 +2997,24 @@
      "k": "wait",
      "label": "Wait for rain"
     }
-   ]
+   ],
+   "story": [
+    "No rain for weeks. The stream is a trickle.",
+    "The young plants droop by midday and the soil cracks.",
+    "{a} keeps looking at the sky. It stays blue."
+   ],
+   "after": {
+    "water": [
+     "Every bucket and pot went to the river and back, all day long.",
+     "Backs ached and hands blistered, but the fields held on.",
+     "The harvest will be smaller, not ruined."
+    ],
+    "wait": [
+     "Everyone went on with their work and watched the sky.",
+     "Maybe the rain came. Maybe it did not.",
+     "Either way, the fields had the last word."
+    ]
+   }
   },
   {
    "id": "blight",
@@ -1397,7 +3035,24 @@
      "k": "wait",
      "label": "Wait and hope"
     }
-   ]
+   ],
+   "story": [
+    "Black spots on the leaves. Then the stalks go soft.",
+    "{a} pulls one up and it smells of rot.",
+    "It is only in one field. For now."
+   ],
+   "after": {
+    "burn": [
+     "The field was set alight and everyone watched it burn.",
+     "It hurt to see good work go up in smoke.",
+     "But the rot is gone, and the other fields are clean."
+    ],
+    "wait": [
+     "The field was left alone and everyone hoped.",
+     "Sometimes rot dies out on its own. Sometimes it spreads.",
+     "{elder} walked the rows every morning, saying nothing."
+    ]
+   }
   },
   {
    "id": "rats",
@@ -1411,7 +3066,19 @@
     3
    ],
    "text": "Rats have got into the grain.",
-   "choices": []
+   "choices": [],
+   "story": [
+    "Little holes in the bottom of the grain sacks.",
+    "Droppings on the shelves. Scratching in the walls at night.",
+    "{kid} saw one as big as a cat. Probably."
+   ],
+   "after": {
+    "_": [
+     "The rats had a good season. The village did not.",
+     "A good part of the grain was spoiled or eaten.",
+     "{a} wants a cat. Everyone wants a cat."
+    ]
+   }
   },
   {
    "id": "accident",
@@ -1425,7 +3092,19 @@
     3
    ],
    "text": "Someone has been hurt at work.",
-   "choices": []
+   "choices": [],
+   "story": [
+    "A shout from across the village, then silence.",
+    "Someone has been hurt at work. A slip, a fall, a tool in the wrong place.",
+    "People come running."
+   ],
+   "after": {
+    "_": [
+     "They were carried home and put to bed.",
+     "The work will have to wait for them, or go to someone else.",
+     "{elder} tells everyone to slow down. For a day or two, they do."
+    ]
+   }
   },
   {
    "id": "cavein",
@@ -1448,7 +3127,24 @@
      "k": "shore",
      "label": "Shore it up first"
     }
-   ]
+   ],
+   "story": [
+    "A roar under the hill, and dust pours from the mine mouth.",
+    "Someone is still inside. A voice is calling from behind the rocks.",
+    "{a} is already reaching for a shovel."
+   ],
+   "after": {
+    "dig": [
+     "They dug with hands and shovels through the night.",
+     "Stones kept slipping. Nobody stopped.",
+     "In the grey morning they came out, and the village held its breath."
+    ],
+    "shore": [
+     "Timbers first, then digging, slow and careful.",
+     "It took too long. When they reached the miner, they were badly hurt.",
+     "The mine is closed while the roof is made safe."
+    ]
+   }
   },
   {
    "id": "trader",
@@ -1461,7 +3157,19 @@
     2
    ],
    "text": "A trader's wagon rolls onto the green. They will stay for a season.",
-   "choices": []
+   "choices": [],
+   "story": [
+    "Bells on a harness, and a painted wagon comes up the road.",
+    "The trader waves a hat and starts unpacking before the wheels stop.",
+    "Tools, cloth, things from far away. {kid} cannot stop staring."
+   ],
+   "after": {
+    "_": [
+     "The wagon is parked on the green for the season.",
+     "Anyone with goods to swap can go and haggle.",
+     "{a} has already been twice, just to look."
+    ]
+   }
   },
   {
    "id": "wanderer",
@@ -1488,7 +3196,29 @@
      "k": "turn",
      "label": "Turn them away"
     }
-   ]
+   ],
+   "story": [
+    "Someone is walking up the valley road alone.",
+    "Muddy boots, a thin pack, and tired eyes.",
+    "They ask if there is room for one more."
+   ],
+   "after": {
+    "take": [
+     "A bed was found and a bowl was filled.",
+     "By the end of the week they were working like they had always been here.",
+     "Another name to learn. Another pair of hands."
+    ],
+    "send": [
+     "They were given a little food and pointed down the road.",
+     "They said thank you and meant it.",
+     "{kid} watched until they were out of sight."
+    ],
+    "turn": [
+     "The village said no. The traveller nodded and walked on.",
+     "Nobody talked about it at supper.",
+     "The kinder ones in the village took it hardest."
+    ]
+   }
   },
   {
    "id": "refugees",
@@ -1515,7 +3245,29 @@
      "k": "turn",
      "label": "Turn them away"
     }
-   ]
+   ],
+   "story": [
+    "A family stands at the edge of the village: two grown-ups and a child.",
+    "Their cart is broken and their home is gone.",
+    "The child hides behind her mother's coat and will not look up."
+   ],
+   "after": {
+    "take": [
+     "They were given a corner and a share of supper.",
+     "The little one was playing with {kid} by the next day.",
+     "Three more at the table. Three more to keep warm."
+    ],
+    "give": [
+     "A sack of food was put on their cart.",
+     "They went on with full bellies and a lot of thanks.",
+     "Everyone felt a bit better for it."
+    ],
+    "turn": [
+     "The village turned them away.",
+     "They went back down the pass, slow, the child looking back.",
+     "Nobody slept well that night."
+    ]
+   }
   },
   {
    "id": "healer",
@@ -1542,7 +3294,29 @@
      "k": "no",
      "label": "Thank them and let them go"
     }
-   ]
+   ],
+   "story": [
+    "A healer with a pack of jars and dried roots stops on the green.",
+    "They look at the sick and the hurt, and nod.",
+    "They can help, for a price."
+   ],
+   "after": {
+    "cure": [
+     "The healer went house to house with salves and bitter drinks.",
+     "If the village could pay, the sick got up and the hurt walked again.",
+     "{elder} wrote down the names of the roots."
+    ],
+    "teach": [
+     "The healer sat with one villager for days, talking and showing.",
+     "If the price was paid, that learning stays in the valley.",
+     "The house smells of herbs for weeks after."
+    ],
+    "no": [
+     "The healer thanked you for the water and went on.",
+     "{a} watched them go and wondered.",
+     "Maybe next time."
+    ]
+   }
   },
   {
    "id": "journeyman",
@@ -1565,7 +3339,24 @@
      "k": "no",
      "label": "Not this time"
     }
-   ]
+   ],
+   "story": [
+    "A craftsman with a leather roll of tools knocks at the hall.",
+    "They have walked a long way, and they know their trade.",
+    "They offer to teach the best hands in the village, for a fee."
+   ],
+   "after": {
+    "teach": [
+     "The journeyman worked beside your best crafter for a season.",
+     "If the fee was paid, new tricks were learned that will not be forgotten.",
+     "Then they picked up their roll and walked on."
+    ],
+    "no": [
+     "The journeyman shrugged and went down the road.",
+     "There will be others.",
+     "{a} kept looking at their tools as they left."
+    ]
+   }
   },
   {
    "id": "lostchild",
@@ -1588,7 +3379,24 @@
      "k": "send",
      "label": "Send word with the next trader"
     }
-   ]
+   ],
+   "story": [
+    "{a} came down from the pass carrying a small, cold child.",
+    "No name they will say. No family anyone knows.",
+    "The child holds on and will not let go."
+   ],
+   "after": {
+    "adopt": [
+     "The child has a bed now, and a family to sit with at supper.",
+     "By spring they had a favourite spot by the fire.",
+     "{v} is home now."
+    ],
+    "send": [
+     "Word was sent down the pass with the next traveller.",
+     "Maybe somebody is out there looking.",
+     "{kid} gave the child a carved toy to take along."
+    ]
+   }
   },
   {
    "id": "harvest",
@@ -1599,7 +3407,19 @@
     2
    ],
    "text": "The fields are heavy this year. Every field will pay out half as much again.",
-   "choices": []
+   "choices": [],
+   "story": [
+    "The grain stands tall and heavy, bending in the wind.",
+    "{a} has never seen ears so fat.",
+    "It looks like the whole valley is gold this year."
+   ],
+   "after": {
+    "_": [
+     "Every field is giving more than anyone hoped.",
+     "Backs will ache from the cutting, and nobody minds.",
+     "{elder} says to put plenty by. Good years do not last."
+    ]
+   }
   },
   {
    "id": "wedding",
@@ -1622,7 +3442,24 @@
      "k": "toast",
      "label": "A quiet toast"
     }
-   ]
+   ],
+   "story": [
+    "Two people have been walking home the long way together.",
+    "Everyone has noticed. Nobody has said a word.",
+    "Now they have asked. There will be a wedding."
+   ],
+   "after": {
+    "feast": [
+     "Long tables, every lamp lit, and music until late.",
+     "The food store took a knock, but nobody talked about that.",
+     "{kid} danced until falling asleep under a bench."
+    ],
+    "toast": [
+     "A cup raised by the fire and a few kind words.",
+     "Simple, and just as true.",
+     "The new couple walked home under the stars."
+    ]
+   }
   },
   {
    "id": "festival",
@@ -1642,7 +3479,24 @@
      "k": "skip",
      "label": "Not this year"
     }
-   ]
+   ],
+   "story": [
+    "The harvest is in and the nights are drawing in.",
+    "The children are already making paper lanterns.",
+    "{a} has been tuning a fiddle all week, badly."
+   ],
+   "after": {
+    "hold": [
+     "Lanterns, music, games on the green and long tables in the hall.",
+     "Food and ale went fast. Nobody counted.",
+     "People will be smiling about this one all year."
+    ],
+    "skip": [
+     "The hall stayed dark this autumn.",
+     "The children put their lanterns away.",
+     "Maybe next year."
+    ]
+   }
   },
   {
    "id": "mildwinter",
@@ -1653,7 +3507,19 @@
     3
    ],
    "text": "A gentle winter is coming. Houses will burn half the firewood.",
-   "choices": []
+   "choices": [],
+   "story": [
+    "The geese are flying late this year.",
+    "The frost is thin, and the mornings are soft and grey.",
+    "{elder} sniffs the air and smiles. It will be an easy one."
+   ],
+   "after": {
+    "_": [
+     "The fires need less feeding this winter.",
+     "The woodpile lasts and lasts.",
+     "{kid} complains there is not enough snow for sledding."
+    ]
+   }
   },
   {
    "id": "hunting",
@@ -1667,7 +3533,19 @@
     3
    ],
    "text": "Game is plentiful. Hunters and foragers will bring in half as much again.",
-   "choices": []
+   "choices": [],
+   "story": [
+    "Tracks everywhere. Deer in the meadow at dawn.",
+    "The bushes are heavy with nuts and berries.",
+    "{a} says the woods have not been this full in years."
+   ],
+   "after": {
+    "_": [
+     "Hunters and foragers come home with full bags every day.",
+     "The smoke racks are crowded.",
+     "It is a good season to have quick feet and a sharp eye."
+    ]
+   }
   },
   {
    "id": "salmon",
@@ -1678,7 +3556,19 @@
     2
    ],
    "text": "The river is thick with salmon. Fishers will catch three times as much.",
-   "choices": []
+   "choices": [],
+   "story": [
+    "The river is boiling with silver backs.",
+    "The salmon are coming home to spawn, thick as stones.",
+    "{kid} caught one with bare hands and screamed with joy."
+   ],
+   "after": {
+    "_": [
+     "Every net comes up heavy.",
+     "There are fish drying on every line in the village.",
+     "Everyone smells of salmon, and nobody cares."
+    ]
+   }
   },
   {
    "id": "thaw",
@@ -1689,7 +3579,19 @@
     0
    ],
    "text": "A cart lost on the pass has been found as the snow melts.",
-   "choices": []
+   "choices": [],
+   "story": [
+    "The snow on the pass is melting fast.",
+    "{a} saw something dark sticking out of a drift. A wheel.",
+    "It is a cart, lost in some old storm and never found."
+   ],
+   "after": {
+    "_": [
+     "It took four people to pull it free.",
+     "Inside: wood, tools, coats and a sack of grain, cold but good.",
+     "Somebody's bad luck, long ago. The village's good luck today."
+    ]
+   }
   },
   {
    "id": "quiet",
@@ -1703,7 +3605,19 @@
     3
    ],
    "text": "Nothing out of the ordinary. A good season to get things done.",
-   "choices": []
+   "choices": [],
+   "story": [
+    "Nothing came over the ridge. Nothing went wrong.",
+    "The sun comes up, people work, supper is eaten.",
+    "{a} says these are the best seasons, the ones nobody remembers."
+   ],
+   "after": {
+    "_": [
+     "A good season to get things done.",
+     "Roofs were patched and fences mended.",
+     "Quiet days add up."
+    ]
+   }
   },
   {
    "id": "famine",
@@ -1727,7 +3641,29 @@
      "k": "elders",
      "label": "Let the old ones choose to go"
     }
-   ]
+   ],
+   "story": [
+    "The bins are scraped clean every morning, and it is not enough.",
+    "Mothers give their bowls to the children and say they are not hungry.",
+    "Everyone is doing sums in their head and nobody likes the answer."
+   ],
+   "after": {
+    "equal": [
+     "Everyone got the same small bowl. Bark in the bread, nettles in the soup.",
+     "Nobody starves this season. Nobody is full either.",
+     "Thin faces at every table."
+    ],
+    "children": [
+     "The children ate first, and ate enough.",
+     "The grown ones went to work hungry and came home hungrier.",
+     "Hands shake a little now, holding the tools."
+    ],
+    "elders": [
+     "The old ones talked quietly among themselves, then put on their coats.",
+     "They walked out past the fields at dusk and did not come back.",
+     "Their bowls feed the young now. Nobody can look at the empty seats."
+    ]
+   }
   },
   {
    "id": "thief",
@@ -1753,7 +3689,29 @@
      "k": "forgive",
      "label": "Let it go"
     }
-   ]
+   ],
+   "story": [
+    "The grain in the store has been going down faster than it should.",
+    "Last night someone followed the footprints in the flour.",
+    "Now the whole village is waiting by the storehouse."
+   ],
+   "after": {
+    "flog": [
+     "It happened in front of the storehouse, with everyone there.",
+     "Some watched. Some looked away. The grain went back on the shelf.",
+     "The thief will not forget it. Neither will anyone else."
+    ],
+    "banish": [
+     "The thief was walked to the edge of the valley and told not to return.",
+     "Family may have gone with them. Doors were shut that night.",
+     "The grain is back. The village is smaller."
+    ],
+    "forgive": [
+     "You let it go. What was eaten was eaten.",
+     "The thief cried, and said thank you, and could not look at anyone.",
+     "Some say you were kind. Some keep an eye on the store now."
+    ]
+   }
   },
   {
    "id": "sealhouse",
@@ -1774,7 +3732,24 @@
      "k": "seal",
      "label": "Nail the door shut"
     }
-   ]
+   ],
+   "story": [
+    "One house has gone quiet. Then the coughing started inside.",
+    "It is the sweating fever, and it moves fast.",
+    "Outside, people stand well back from the door, whispering."
+   ],
+   "after": {
+    "nurse": [
+     "The door stayed open. Broth and cool cloths went in, all day and night.",
+     "The house was nursed, but the fever slipped out with the nurses.",
+     "More beds are full now. Nobody was left alone."
+    ],
+    "seal": [
+     "Boards went across the door and the nails went in.",
+     "For a week there were voices inside. Then fewer.",
+     "The rest of the village is safe. Nobody walks past that house."
+    ]
+   }
   },
   {
    "id": "hostage",
@@ -1799,7 +3774,29 @@
      "k": "refuse",
      "label": "Send them away with nothing"
     }
-   ]
+   ],
+   "story": [
+    "Riders sit on their horses at the edge of the valley, waiting.",
+    "Their leader looks over the village like a man at a market.",
+    "He wants a young pair of hands for a year. Or goods. Or else."
+   ],
+   "after": {
+    "pay": [
+     "The stores were opened and the riders took what they liked.",
+     "They rode off laughing, sacks bouncing on their saddles.",
+     "The shelves are bare in places. Everyone is still here."
+    ],
+    "give": [
+     "The young one rode away behind the leader without looking back.",
+     "The riders kept their word and left the village alone.",
+     "A year is a long time. Some say they will come home. Some do not."
+    ],
+    "refuse": [
+     "You sent them away with nothing.",
+     "That night the torches came back over the ridge.",
+     "Whatever happened after, the village faced it together."
+    ]
+   }
   },
   {
    "id": "stranger",
@@ -1818,7 +3815,24 @@
      "k": "turn",
      "label": "Bar the door"
     }
-   ]
+   ],
+   "story": [
+    "The snow is blowing sideways and it is nearly dark.",
+    "A figure is standing at the last house, wrapped in a torn cloak.",
+    "He asks for a place by a fire. Then he coughs, a deep wet cough."
+   ],
+   "after": {
+    "take": [
+     "He was given a bed and a blanket and a bowl of soup.",
+     "Maybe the cough was nothing. Maybe it was not.",
+     "Either way, the village did not leave him in the snow."
+    ],
+    "turn": [
+     "The door was barred, and everyone sat by the fire, not talking.",
+     "At dawn the children found him by the north path, curled up and still.",
+     "He was buried where he lay. {elder} said a few words."
+    ]
+   }
   },
   {
    "id": "killing",
@@ -1844,7 +3858,29 @@
      "k": "price",
      "label": "Make the family pay a blood price"
     }
-   ]
+   ],
+   "story": [
+    "Shouting by the woodpile. Then a terrible silence.",
+    "One villager is on the ground and will not get up.",
+    "The other stands there with empty hands, waiting for what comes next."
+   ],
+   "after": {
+    "exile": [
+     "The killer was given a coat, a knife and a little food.",
+     "Then they walked over the pass and out of the story of {v}.",
+     "The grave is fresh. The anger is too."
+    ],
+    "hang": [
+     "A rope over the branch of the old oak at the edge of the fields.",
+     "It was done in the morning, quickly.",
+     "Justice, people said. Nobody slept well."
+    ],
+    "price": [
+     "The killer's family paid in grain and tools, heavy sacks to the other door.",
+     "The dead one's kin took it, and said nothing.",
+     "They still watch the killer across the fire."
+    ]
+   }
   },
   {
    "id": "seedgrain",
@@ -1863,7 +3899,24 @@
      "k": "eat",
      "label": "Eat it now"
     }
-   ]
+   ],
+   "story": [
+    "The stores are almost empty and winter has a long way to go.",
+    "In the back of the storehouse sit the sacks of seed grain for spring.",
+    "{a} keeps standing in front of them, just looking."
+   ],
+   "after": {
+    "keep": [
+     "The seed sacks stay locked and the key stays hidden.",
+     "People went to bed hungry, staring at the storehouse door.",
+     "In spring, those sacks will turn into fields."
+    ],
+    "eat": [
+     "The seed grain went into the pot. Tonight everyone ate.",
+     "{kid} fell asleep warm and full for the first time in weeks.",
+     "In spring the fields will be thin. That is spring's trouble."
+    ]
+   }
   },
   {
    "id": "leaving",
@@ -1888,7 +3941,1724 @@
      "k": "bar",
      "label": "Forbid it"
     }
-   ]
+   ],
+   "story": [
+    "A pack sits by the door, half filled.",
+    "Someone has had enough of cold mornings and hard work in this valley.",
+    "They mean to go at first light, and take a share of the stores."
+   ],
+   "after": {
+    "feast": [
+     "The stores were opened for one big night of food and music.",
+     "The one who wanted to go danced until the fire burned low.",
+     "In the morning, the pack was unpacked."
+    ],
+    "let": [
+     "At first light they went down the road, with a share of the stores.",
+     "Nobody waved. A few stood at their doors and watched.",
+     "The houses feel emptier now."
+    ],
+    "bar": [
+     "You said no one leaves with the village's stores.",
+     "They stayed. They work. They do not smile.",
+     "That kind of thing does not go away on its own."
+    ]
+   }
+  },
+  {
+   "id": "hail",
+   "name": "Hailstorm",
+   "kind": "threat",
+   "seasons": [
+    1
+   ],
+   "minYear": 1,
+   "story": [
+    "The afternoon goes dark and cold in a minute.",
+    "Then the hail comes, white stones as big as peas, then as big as eggs.",
+    "{a} runs for the fields with a sack over their head."
+   ],
+   "choices": [
+    {
+     "k": "cover",
+     "label": "Cover the young plants",
+     "do": {
+      "cost": {
+       "cloth": 4
+      },
+      "hurt": 1
+     },
+     "after": [
+      "Cloth and sacks went over the rows while the hail beat down.",
+      "Most of the plants made it. {a} has a lump on the head to show for it."
+     ]
+    },
+    {
+     "k": "shelter",
+     "label": "Get everyone inside",
+     "do": {
+      "cost": {
+       "veg": 10,
+       "grain": 6
+      },
+      "mood": -1
+     },
+     "after": [
+      "Everyone waited it out under roofs, listening to the drumming.",
+      "The vegetable beds were flattened. The garden will be thin this year."
+     ]
+    }
+   ],
+   "generic": true,
+   "text": ""
+  },
+  {
+   "id": "flood",
+   "name": "The river rises",
+   "kind": "threat",
+   "seasons": [
+    0
+   ],
+   "minYear": 1,
+   "story": [
+    "The snow on the high hills is melting all at once.",
+    "The river is brown and loud, and it is climbing the bank.",
+    "By evening it is lapping at the lowest storehouse."
+   ],
+   "choices": [
+    {
+     "k": "bank",
+     "label": "Build up the bank",
+     "do": {
+      "cost": {
+       "stone": 8,
+       "wood": 6
+      },
+      "mood": -1
+     },
+     "after": [
+      "All night, stones and logs and mud were piled on the bank.",
+      "In the morning the river was still on the right side. Everyone slept till noon."
+     ]
+    },
+    {
+     "k": "move",
+     "label": "Carry the stores uphill",
+     "do": {
+      "cost": {
+       "grain": 8,
+       "clay": 5
+      },
+      "odds": [
+       [
+        0.5,
+        {
+         "after": [
+          "The water went down before it reached the houses.",
+          "Only a few sacks were soaked."
+         ]
+        }
+       ],
+       [
+        0.5,
+        {
+         "cost": {
+          "planks": 5
+         },
+         "after": [
+          "The water came through the low houses.",
+          "Boards warped and floors turned to mud."
+         ]
+        }
+       ]
+      ]
+     },
+     "after": [
+      "The heavy sacks went up the hill on backs and in barrows."
+     ]
+    }
+   ],
+   "generic": true,
+   "text": ""
+  },
+  {
+   "id": "fox",
+   "name": "Fox in the pens",
+   "kind": "threat",
+   "seasons": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "minYear": 1,
+   "needs": "pasture",
+   "story": [
+    "Feathers everywhere in the morning, and a hole under the fence.",
+    "Something has been coming at night, quiet and clever.",
+    "{kid} says they saw a red tail by the woodpile."
+   ],
+   "choices": [
+    {
+     "k": "trap",
+     "label": "Set a trap",
+     "do": {
+      "odds": [
+       [
+        0.6,
+        {
+         "gain": {
+          "hides": 2
+         },
+         "after": [
+          "The trap snapped shut on the third night.",
+          "A fine red pelt for a winter hat."
+         ]
+        }
+       ],
+       [
+        0.4,
+        {
+         "cost": {
+          "meat": 4
+         },
+         "after": [
+          "The fox took the bait and left the trap empty.",
+          "It was a clever one."
+         ]
+        }
+       ]
+      ]
+     },
+     "after": [
+      "{a} set a snare by the hole and waited."
+     ]
+    },
+    {
+     "k": "watch",
+     "label": "Keep watch at night",
+     "do": {
+      "mood": -1
+     },
+     "after": [
+      "People took turns sitting by the pens with a lamp.",
+      "The fox stayed away. Everyone yawned through the day."
+     ]
+    }
+   ],
+   "generic": true,
+   "text": ""
+  },
+  {
+   "id": "foulwell",
+   "name": "The well goes bad",
+   "kind": "threat",
+   "seasons": [
+    1,
+    2
+   ],
+   "minYear": 2,
+   "needs": "well",
+   "story": [
+    "The water from the well tastes of iron and old leaves.",
+    "Then {a} pulled up a bucket and it smelled wrong.",
+    "Two people have upset stomachs already."
+   ],
+   "choices": [
+    {
+     "k": "clean",
+     "label": "Climb down and clean it",
+     "do": {
+      "cost": {
+       "stone": 4
+      },
+      "hurt": 1
+     },
+     "after": [
+      "{a} went down on a rope and brought up a drowned animal and a lot of muck.",
+      "Fresh stones at the bottom. The water runs clear again. {a} slipped on the way up."
+     ]
+    },
+    {
+     "k": "river",
+     "label": "Fetch water from the river",
+     "do": {
+      "sick": 2,
+      "mood": -1
+     },
+     "after": [
+      "Buckets went back and forth from the river all season.",
+      "It was hard work, and not all the river water was clean either."
+     ]
+    }
+   ],
+   "generic": true,
+   "text": ""
+  },
+  {
+   "id": "mudslide",
+   "name": "Mudslide",
+   "kind": "threat",
+   "seasons": [
+    0,
+    2
+   ],
+   "minYear": 2,
+   "needs": "quarry",
+   "story": [
+    "Days of rain, and the hillside has gone soft.",
+    "In the night there was a long, wet roar.",
+    "In the morning half the quarry path is under a river of mud."
+   ],
+   "choices": [
+    {
+     "k": "dig",
+     "label": "Dig it out now",
+     "do": {
+      "cost": {
+       "tools": 2
+      },
+      "hurt": 1
+     },
+     "after": [
+      "Shovels and barrows, in mud up to the knees.",
+      "The path is open again. One tool snapped, and so did someone's ankle."
+     ]
+    },
+    {
+     "k": "wait",
+     "label": "Wait for it to dry",
+     "do": {
+      "cost": {
+       "stone": 10
+      },
+      "mood": -1
+     },
+     "after": [
+      "The mud dried slowly. The quarry sat idle.",
+      "No stone came down the hill this season."
+     ]
+    }
+   ],
+   "generic": true,
+   "text": ""
+  },
+  {
+   "id": "losthunter",
+   "name": "A hunter is missing",
+   "kind": "threat",
+   "seasons": [
+    2,
+    3
+   ],
+   "minYear": 2,
+   "needs": "hunter",
+   "story": [
+    "{a} went up into the hills three days ago and has not come back.",
+    "The snow is starting. The tracks are fading.",
+    "{b} is pacing by the door with a lamp."
+   ],
+   "choices": [
+    {
+     "k": "search",
+     "label": "Send out a search",
+     "do": {
+      "odds": [
+       [
+        0.7,
+        {
+         "mood": 1,
+         "after": [
+          "They found {a} in a hollow with a twisted ankle, cold but alive.",
+          "There was soup and tears and a lot of hugging."
+         ]
+        }
+       ],
+       [
+        0.3,
+        {
+         "hurt": 1,
+         "after": [
+          "They found {a} at last, half frozen.",
+          "It will be a long time before those hands hold a bow again."
+         ]
+        }
+       ]
+      ]
+     },
+     "after": [
+      "Four people went up the hill with torches, calling the name."
+     ]
+    },
+    {
+     "k": "wait",
+     "label": "Wait for them to come home",
+     "do": {
+      "hurt": 1,
+      "mood": -1
+     },
+     "after": [
+      "Two more days. Then {a} limped in, grey and starving.",
+      "Nobody went looking. That will be remembered."
+     ]
+    }
+   ],
+   "generic": true,
+   "text": ""
+  },
+  {
+   "id": "bridge",
+   "name": "The bridge is down",
+   "kind": "threat",
+   "seasons": [
+    0,
+    1,
+    2
+   ],
+   "minYear": 1,
+   "story": [
+    "The old log bridge over the stream has cracked in two.",
+    "The woods, the clay and the best fields are all on the far side.",
+    "{a} tried to jump it and got very wet."
+   ],
+   "choices": [
+    {
+     "k": "rebuild",
+     "label": "Rebuild it properly",
+     "do": {
+      "cost": {
+       "planks": 6,
+       "wood": 6
+      },
+      "skill": "build"
+     },
+     "after": [
+      "It took a week of sawing and lifting and shouting.",
+      "The new bridge is wide and strong. {a} learned a lot building it."
+     ]
+    },
+    {
+     "k": "ford",
+     "label": "Wade across for now",
+     "do": {
+      "cost": {
+       "wood": 4
+      },
+      "sick": 1,
+      "mood": -1
+     },
+     "after": [
+      "Everyone waded through the cold water all season, boots in hand.",
+      "Loads were dropped. Someone caught a chill."
+     ]
+    }
+   ],
+   "generic": true,
+   "text": ""
+  },
+  {
+   "id": "taxman",
+   "name": "The lord's man",
+   "kind": "dilemma",
+   "seasons": [
+    1,
+    2
+   ],
+   "minYear": 3,
+   "story": [
+    "A man in a good coat rides in with two guards and a ledger.",
+    "He says this valley belongs to a lord far away, and the lord wants his share.",
+    "Nobody here has ever heard of this lord."
+   ],
+   "choices": [
+    {
+     "k": "pay",
+     "label": "Pay what he asks",
+     "do": {
+      "cost": {
+       "grain": 12,
+       "tools": 2
+      },
+      "mood": -1
+     },
+     "after": [
+      "He counted the sacks, wrote in his book and rode away.",
+      "Nobody knows if he will come back. Nobody likes thinking about it."
+     ]
+    },
+    {
+     "k": "bribe",
+     "label": "Slip him something to forget",
+     "do": {
+      "cost": {
+       "ale": 4,
+       "coats": 1
+      },
+      "odds": [
+       [
+        0.6,
+        {
+         "after": [
+          "He drank the ale, tried on the coat, and lost his ledger in the river.",
+          "The village laughed for a week."
+         ]
+        }
+       ],
+       [
+        0.4,
+        {
+         "cost": {
+          "grain": 10
+         },
+         "mood": -1,
+         "after": [
+          "He took the gift and the tax as well.",
+          "Some lessons are expensive."
+         ]
+        }
+       ]
+      ]
+     },
+     "after": [
+      "{a} took him aside with a jug and a warm coat."
+     ]
+    },
+    {
+     "k": "refuse",
+     "label": "Say there is no lord here",
+     "do": {
+      "odds": [
+       [
+        0.5,
+        {
+         "mood": 1,
+         "after": [
+          "He shouted and threatened, then rode off and never came back.",
+          "{v} stood its ground."
+         ]
+        }
+       ],
+       [
+        0.5,
+        {
+         "hurt": 1,
+         "cost": {
+          "grain": 8
+         },
+         "after": [
+          "His guards pushed {a} into the mud and took grain anyway.",
+          "Nobody spoke at supper."
+         ]
+        }
+       ]
+      ]
+     },
+     "after": [
+      "{elder} stood in front of the storehouse and said no."
+     ]
+    }
+   ],
+   "generic": true,
+   "text": ""
+  },
+  {
+   "id": "feud",
+   "name": "Two families at odds",
+   "kind": "dilemma",
+   "seasons": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "minYear": 2,
+   "story": [
+    "It started with a pig in the wrong garden.",
+    "Now the two families will not sit at the same fire.",
+    "Last night {a} and {b} nearly came to blows by the well."
+   ],
+   "choices": [
+    {
+     "k": "judge",
+     "label": "Judge it in the hall",
+     "do": {
+      "mood": -1,
+      "cost": {
+       "grain": 5
+      },
+      "odds": [
+       [
+        0.6,
+        {
+         "after": [
+          "The judgement was fair. Grain was paid. The two shook hands, stiffly.",
+          "It is a start."
+         ]
+        }
+       ],
+       [
+        0.4,
+        {
+         "mood": -1,
+         "after": [
+          "One side won and the other will not forget it.",
+          "Now it is quiet, the bad kind of quiet."
+         ]
+        }
+       ]
+      ]
+     },
+     "after": [
+      "Everyone gathered and both sides had their say."
+     ]
+    },
+    {
+     "k": "work",
+     "label": "Make them work together",
+     "do": {
+      "skill": "labour",
+      "odds": [
+       [
+        0.5,
+        {
+         "mood": 1,
+         "after": [
+          "A week of digging the same ditch. By the end they were sharing bread.",
+          "{elder} says it works every time."
+         ]
+        }
+       ],
+       [
+        0.5,
+        {
+         "hurt": 1,
+         "after": [
+          "A week of digging the same ditch ended in a fight.",
+          "Someone has a black eye and the ditch is crooked."
+         ]
+        }
+       ]
+      ]
+     },
+     "after": [
+      "{a} and {b} were handed one shovel each and pointed at the same ditch."
+     ]
+    },
+    {
+     "k": "ignore",
+     "label": "Let them sort it out",
+     "do": {
+      "mood": -1
+     },
+     "after": [
+      "Nobody stepped in. The feud just sat there and soured.",
+      "People are picking sides now, slowly."
+     ]
+    }
+   ],
+   "generic": true,
+   "text": ""
+  },
+  {
+   "id": "deserter",
+   "name": "The runaway soldier",
+   "kind": "dilemma",
+   "seasons": [
+    0,
+    1,
+    2
+   ],
+   "minYear": 3,
+   "story": [
+    "A young man in a torn army coat is hiding in the hay store.",
+    "He ran from a war down south. If he is found, they will hang him.",
+    "This morning riders asked if anyone had seen a soldier."
+   ],
+   "choices": [
+    {
+     "k": "hide",
+     "label": "Hide him",
+     "do": {
+      "join": 1,
+      "odds": [
+       [
+        0.7,
+        {
+         "after": [
+          "The riders searched half-heartedly and moved on.",
+          "He stayed, and works harder than anyone."
+         ]
+        }
+       ],
+       [
+        0.3,
+        {
+         "cost": {
+          "grain": 10,
+          "tools": 2
+         },
+         "after": [
+          "The riders came back angry and took a fine in goods.",
+          "He stayed anyway. He feels it every day."
+         ]
+        }
+       ]
+      ]
+     },
+     "after": [
+      "He slept under the hay while the riders rode past."
+     ]
+    },
+    {
+     "k": "tell",
+     "label": "Tell the riders",
+     "do": {
+      "gain": {
+       "iron": 4
+      },
+      "mood": -2
+     },
+     "after": [
+      "The riders took him away and left a little iron for the trouble.",
+      "{kid} asked where the nice soldier went. Nobody answered."
+     ]
+    },
+    {
+     "k": "send",
+     "label": "Give him food and send him on",
+     "do": {
+      "cost": {
+       "bread": 3,
+       "smoked": 3
+      }
+     },
+     "after": [
+      "He went up over the pass at night with a full pack.",
+      "Nobody knows if he made it. Everyone hopes so."
+     ]
+    }
+   ],
+   "generic": true,
+   "text": ""
+  },
+  {
+   "id": "neighbours",
+   "name": "The hungry village",
+   "kind": "dilemma",
+   "seasons": [
+    3,
+    0
+   ],
+   "minYear": 2,
+   "story": [
+    "A man from the next valley walks in, thin as a rake.",
+    "Their harvest failed. Their children are crying at night.",
+    "He asks for grain. He has nothing to pay with but a promise."
+   ],
+   "choices": [
+    {
+     "k": "give",
+     "label": "Give them grain",
+     "do": {
+      "cost": {
+       "grain": 15
+      },
+      "mood": 1
+     },
+     "after": [
+      "Sacks were loaded onto his sled. He cried when he saw them.",
+      "Your own bowls will be smaller. Your hearts are not."
+     ]
+    },
+    {
+     "k": "sell",
+     "label": "Sell it dear, for their tools",
+     "do": {
+      "cost": {
+       "grain": 10
+      },
+      "gain": {
+       "tools": 4
+      },
+      "mood": -1
+     },
+     "after": [
+      "He handed over his village's best tools for the grain.",
+      "It was a good trade. {elder} would not look at you all night."
+     ]
+    },
+    {
+     "k": "refuse",
+     "label": "Say you have none to spare",
+     "do": {
+      "mood": -1
+     },
+     "after": [
+      "He walked back the way he came, slower than he came.",
+      "Nobody here starved this winter. Nobody asked about over there."
+     ]
+    }
+   ],
+   "generic": true,
+   "text": ""
+  },
+  {
+   "id": "witch",
+   "name": "They blame the old woman",
+   "kind": "dilemma",
+   "seasons": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "minYear": 2,
+   "story": [
+    "The milk soured. A child fell sick. A calf was born dead.",
+    "Now people are whispering about the old woman at the end of the lane.",
+    "Someone painted a mark on her door in the night."
+   ],
+   "choices": [
+    {
+     "k": "defend",
+     "label": "Stand up for her",
+     "do": {
+      "mood": -1,
+      "skill": "heal"
+     },
+     "after": [
+      "{elder} stood at her door and told the whisperers to go home.",
+      "She was grateful, and taught {a} what she knew of herbs."
+     ]
+    },
+    {
+     "k": "send",
+     "label": "Ask her to leave",
+     "do": {
+      "gain": {
+       "herbs": 6
+      },
+      "mood": -2
+     },
+     "after": [
+      "She packed her things and left her herbs on the step.",
+      "The bad luck did not stop. Now there is shame as well."
+     ]
+    },
+    {
+     "k": "talk",
+     "label": "Call everyone to the hall",
+     "do": {
+      "odds": [
+       [
+        0.6,
+        {
+         "mood": 1,
+         "after": [
+          "Out loud, in the warm hall, the whispers sounded silly.",
+          "By the end people were laughing at themselves."
+         ]
+        }
+       ],
+       [
+        0.4,
+        {
+         "mood": -1,
+         "after": [
+          "It turned into shouting.",
+          "The old woman stopped coming to the hall at all."
+         ]
+        }
+       ]
+      ]
+     },
+     "after": [
+      "Everyone sat down and said their fear out loud."
+     ]
+    }
+   ],
+   "generic": true,
+   "text": ""
+  },
+  {
+   "id": "debt",
+   "name": "Lost at dice",
+   "kind": "dilemma",
+   "seasons": [
+    0,
+    1,
+    2
+   ],
+   "minYear": 2,
+   "story": [
+    "The trader is back, and he is not smiling.",
+    "{a} played dice with him last time, and lost. A lot.",
+    "Now he wants the village to pay what {a} owes."
+   ],
+   "choices": [
+    {
+     "k": "pay",
+     "label": "Pay the debt",
+     "do": {
+      "cost": {
+       "tools": 3,
+       "cloth": 4
+      },
+      "mood": -1
+     },
+     "after": [
+      "The trader took the goods and tipped his hat.",
+      "{a} has not been able to look anyone in the eye."
+     ]
+    },
+    {
+     "k": "work",
+     "label": "Make them work it off",
+     "do": {
+      "cost": {
+       "wood": 6
+      },
+      "skill": "labour",
+      "odds": [
+       [
+        0.6,
+        {
+         "after": [
+          "The trader agreed to take a season of chopped wood instead.",
+          "{a} came back stronger, and swears off dice for good."
+         ]
+        }
+       ],
+       [
+        0.4,
+        {
+         "cost": {
+          "tools": 2
+         },
+         "after": [
+          "The trader grumbled and took tools as well.",
+          "{a} worked all season anyway."
+         ]
+        }
+       ]
+      ]
+     },
+     "after": [
+      "{a} went with the trader's cart for a season, chopping wood."
+     ]
+    },
+    {
+     "k": "refuse",
+     "label": "Run him off",
+     "do": {
+      "mood": 1,
+      "odds": [
+       [
+        0.6,
+        {
+         "after": [
+          "He cursed and drove away.",
+          "He will not be stopping here again."
+         ]
+        }
+       ],
+       [
+        0.4,
+        {
+         "hurt": 1,
+         "after": [
+          "His guard swung a stick before they left.",
+          "Debts have a way of being paid, one way or another."
+         ]
+        }
+       ]
+      ]
+     },
+     "after": [
+      "The village stood together and told him dice debts are not village debts."
+     ]
+    }
+   ],
+   "generic": true,
+   "text": ""
+  },
+  {
+   "id": "bard",
+   "name": "The singer",
+   "kind": "arrival",
+   "seasons": [
+    0,
+    1,
+    2
+   ],
+   "minYear": 1,
+   "story": [
+    "A woman with a battered lute walks in at sunset, singing.",
+    "She knows songs from every valley between here and the sea.",
+    "She asks for supper and a bed, and offers a night of music."
+   ],
+   "choices": [
+    {
+     "k": "host",
+     "label": "Host her for the night",
+     "do": {
+      "cost": {
+       "bread": 3,
+       "ale": 2
+      },
+      "mood": 2
+     },
+     "after": [
+      "She sang until the fire was coals and everyone was hoarse.",
+      "{kid} learned a whole song by heart before breakfast."
+     ]
+    },
+    {
+     "k": "stay",
+     "label": "Ask her to stay",
+     "do": {
+      "cost": {
+       "grain": 6
+      },
+      "join": 1,
+      "mood": 1
+     },
+     "after": [
+      "She laughed and said she was tired of walking anyway.",
+      "Now {v} has its own singer."
+     ]
+    },
+    {
+     "k": "no",
+     "label": "Thank her and let her go",
+     "do": {},
+     "after": [
+      "She sang one song on the green for free, and went on.",
+      "It was a sad one. It stuck in everyone's head."
+     ]
+    }
+   ],
+   "generic": true,
+   "text": ""
+  },
+  {
+   "id": "monk",
+   "name": "A monk with seeds",
+   "kind": "arrival",
+   "seasons": [
+    0,
+    1
+   ],
+   "minYear": 2,
+   "needs": "field",
+   "story": [
+    "A quiet man in a brown robe comes up the road with a heavy bag.",
+    "Seeds, he says. From the gardens of his abbey, far to the south.",
+    "He will trade some for a few days' rest."
+   ],
+   "choices": [
+    {
+     "k": "rest",
+     "label": "Give him rest and food",
+     "do": {
+      "cost": {
+       "bread": 2
+      },
+      "gain": {
+       "veg": 10,
+       "herbs": 4
+      },
+      "skill": "farm"
+     },
+     "after": [
+      "He slept for two days, then walked the fields with {a}, pointing and talking.",
+      "He left a bag of seeds and a lot of good advice."
+     ]
+    },
+    {
+     "k": "no",
+     "label": "Send him on",
+     "do": {},
+     "after": [
+      "He blessed the village anyway and went on his way.",
+      "{elder} says that was a lucky man to have met."
+     ]
+    }
+   ],
+   "generic": true,
+   "text": ""
+  },
+  {
+   "id": "sickman",
+   "name": "A sick traveller",
+   "kind": "arrival",
+   "seasons": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "minYear": 1,
+   "story": [
+    "A traveller fell down on the road just outside the village.",
+    "He is burning hot and cannot stand.",
+    "His purse holds a little money. His pack holds medicine jars, empty."
+   ],
+   "choices": [
+    {
+     "k": "nurse",
+     "label": "Nurse him",
+     "do": {
+      "cost": {
+       "herbs": 4
+      },
+      "odds": [
+       [
+        0.6,
+        {
+         "gain": {
+          "medicine": 3
+         },
+         "after": [
+          "He got better. He was an apothecary, and made medicine to say thank you.",
+          "He left in spring, waving."
+         ]
+        }
+       ],
+       [
+        0.4,
+        {
+         "sick": 2,
+         "after": [
+          "He got better. Two of the nurses did not, not right away.",
+          "The fever went round a few beds."
+         ]
+        }
+       ]
+      ]
+     },
+     "after": [
+      "A bed in the hall, cool cloths and bitter tea."
+     ]
+    },
+    {
+     "k": "tent",
+     "label": "Give him a tent outside",
+     "do": {
+      "cost": {
+       "herbs": 2,
+       "hides": 2
+      }
+     },
+     "after": [
+      "He was nursed at arm's length in a hide tent past the fields.",
+      "He lived, and went on without ever seeing inside a house."
+     ]
+    },
+    {
+     "k": "leave",
+     "label": "Leave him on the road",
+     "do": {
+      "mood": -2
+     },
+     "after": [
+      "Nobody went near him. In the morning he was gone.",
+      "Nobody knows which way. Nobody wants to know."
+     ]
+    }
+   ],
+   "generic": true,
+   "text": ""
+  },
+  {
+   "id": "puppies",
+   "name": "A basket of puppies",
+   "kind": "arrival",
+   "seasons": [
+    0,
+    1
+   ],
+   "minYear": 1,
+   "story": [
+    "A shepherd from over the hill has too many puppies.",
+    "He sets down a basket of five, all ears and paws.",
+    "The children have already given them names."
+   ],
+   "choices": [
+    {
+     "k": "keep",
+     "label": "Keep them all",
+     "do": {
+      "cost": {
+       "meat": 6
+      },
+      "mood": 2
+     },
+     "after": [
+      "Five puppies, everywhere, all the time.",
+      "Nobody has stopped smiling. Nobody has found their other boot."
+     ]
+    },
+    {
+     "k": "one",
+     "label": "Keep one, send the rest on",
+     "do": {
+      "mood": 1,
+      "cost": {
+       "meat": 2
+      }
+     },
+     "after": [
+      "One little dog stays and sleeps by {kid}'s bed.",
+      "The others go to good homes down the valley."
+     ]
+    }
+   ],
+   "generic": true,
+   "text": ""
+  },
+  {
+   "id": "tinker",
+   "name": "The tinker",
+   "kind": "arrival",
+   "seasons": [
+    0,
+    1,
+    2
+   ],
+   "minYear": 1,
+   "story": [
+    "Clank, clank, clank. A tinker's cart, hung with pots and pans.",
+    "He mends anything with a hole in it, he says. For a small fee.",
+    "{a} has a whole pile of broken things waiting already."
+   ],
+   "choices": [
+    {
+     "k": "mend",
+     "label": "Have him mend things",
+     "do": {
+      "cost": {
+       "grain": 6
+      },
+      "gain": {
+       "tools": 3,
+       "pots": 3
+      }
+     },
+     "after": [
+      "He sat on the green for three days, banging and soldering.",
+      "Every bent pot is round again. Every loose handle is tight."
+     ]
+    },
+    {
+     "k": "learn",
+     "label": "Pay him to teach someone",
+     "do": {
+      "cost": {
+       "grain": 10
+      },
+      "skill": "craft"
+     },
+     "after": [
+      "{a} sat with him every day, burning fingers and learning.",
+      "Now the village has its own mender."
+     ]
+    },
+    {
+     "k": "no",
+     "label": "Not today",
+     "do": {},
+     "after": [
+      "He clanked away down the road.",
+      "The broken pile is still there."
+     ]
+    }
+   ],
+   "generic": true,
+   "text": ""
+  },
+  {
+   "id": "widow",
+   "name": "The widow and her goats",
+   "kind": "arrival",
+   "seasons": [
+    0,
+    1,
+    2
+   ],
+   "minYear": 2,
+   "story": [
+    "A widow walks in with two small goats on a rope.",
+    "Her farm was too much to keep alone, and her children are grown and gone.",
+    "She does not ask for much. A roof, and work."
+   ],
+   "choices": [
+    {
+     "k": "take",
+     "label": "Take her in",
+     "do": {
+      "join": 1,
+      "gain": {
+       "meat": 4,
+       "hides": 1
+      }
+     },
+     "after": [
+      "She found a corner and was up before anyone the next day.",
+      "The goats ate {a}'s washing. She paid for it in cheese."
+     ]
+    },
+    {
+     "k": "goats",
+     "label": "Buy the goats, wish her well",
+     "do": {
+      "cost": {
+       "grain": 6
+      },
+      "gain": {
+       "meat": 10,
+       "hides": 2
+      }
+     },
+     "after": [
+      "She took the grain and went down to her sister's.",
+      "The goats stayed. They were not happy about it."
+     ]
+    }
+   ],
+   "generic": true,
+   "text": ""
+  },
+  {
+   "id": "beehive",
+   "name": "Wild bees",
+   "kind": "good",
+   "seasons": [
+    1,
+    2
+   ],
+   "minYear": 1,
+   "story": [
+    "{a} came back from the woods with a puffy hand and a big grin.",
+    "There is a wild hive in a hollow oak, dripping with honey.",
+    "The bees are not happy about being found."
+   ],
+   "choices": [
+    {
+     "k": "take",
+     "label": "Smoke them out and take it",
+     "do": {
+      "gain": {
+       "fruit": 10
+      },
+      "odds": [
+       [
+        0.7,
+        {
+         "after": [
+          "Honey for every table, and some to keep.",
+          "Everyone has sticky fingers for a week."
+         ]
+        }
+       ],
+       [
+        0.3,
+        {
+         "hurt": 1,
+         "after": [
+          "The honey came home. So did a cloud of angry bees.",
+          "Someone's face is very swollen."
+         ]
+        }
+       ]
+      ]
+     },
+     "after": [
+      "Smoke, a sack, and a lot of running."
+     ]
+    },
+    {
+     "k": "move",
+     "label": "Move the hive home",
+     "do": {
+      "cost": {
+       "wood": 3
+      },
+      "skill": "forage",
+      "gain": {
+       "fruit": 4
+      }
+     },
+     "after": [
+      "{a} built a hive box and moved the bees, very slowly.",
+      "A little honey now. Much more every summer after."
+     ]
+    }
+   ],
+   "generic": true,
+   "text": ""
+  },
+  {
+   "id": "comet",
+   "name": "The long-tailed star",
+   "kind": "good",
+   "seasons": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "minYear": 1,
+   "story": [
+    "A new star with a bright tail has appeared in the north sky.",
+    "It hangs there every night, brighter than the moon's edge.",
+    "Everyone goes out after supper just to look."
+   ],
+   "do": {
+    "mood": 1
+   },
+   "after": [
+    "{elder} says a star like that means a good year.",
+    "{kid} says it means a dragon. Either way, people are smiling."
+   ],
+   "generic": true,
+   "text": "",
+   "choices": []
+  },
+  {
+   "id": "skyiron",
+   "name": "Iron from the sky",
+   "kind": "good",
+   "seasons": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "minYear": 2,
+   "story": [
+    "A streak of fire across the night, and a boom that shook the pots.",
+    "In the morning there is a smoking hole in the far meadow.",
+    "At the bottom, a black lump, heavy as anything."
+   ],
+   "do": {
+    "gain": {
+     "iron": 6,
+     "ore": 4
+    }
+   },
+   "after": [
+    "It took three people and a sled to bring it home.",
+    "It is iron, pure enough to work. A gift from the sky."
+   ],
+   "generic": true,
+   "text": "",
+   "choices": []
+  },
+  {
+   "id": "icefish",
+   "name": "Fish under the ice",
+   "kind": "good",
+   "seasons": [
+    3
+   ],
+   "minYear": 1,
+   "story": [
+    "The lake has frozen thick and clear.",
+    "You can see fish moving slowly under your feet.",
+    "{a} is already chopping a hole with an axe."
+   ],
+   "choices": [
+    {
+     "k": "fish",
+     "label": "Fish through the ice",
+     "do": {
+      "gain": {
+       "fish": 15
+      },
+      "mood": 1
+     },
+     "after": [
+      "Lines through holes in the ice, everyone wrapped in furs.",
+      "The baskets came home heavy, and {kid} caught the biggest one."
+     ]
+    },
+    {
+     "k": "skate",
+     "label": "Make a day of it on the ice",
+     "do": {
+      "gain": {
+       "fish": 6
+      },
+      "mood": 2
+     },
+     "after": [
+      "A bit of fishing, a lot of sliding and falling down.",
+      "Cold noses, hot soup, and laughing all the way home."
+     ]
+    }
+   ],
+   "generic": true,
+   "text": ""
+  },
+  {
+   "id": "lostcow",
+   "name": "A cow wanders in",
+   "kind": "good",
+   "seasons": [
+    0,
+    1,
+    2
+   ],
+   "minYear": 1,
+   "story": [
+    "A brown cow with a bell is standing in the middle of the green, chewing.",
+    "Nobody knows whose she is. She does not seem to care.",
+    "{kid} has already climbed on her back."
+   ],
+   "choices": [
+    {
+     "k": "return",
+     "label": "Look for her owner",
+     "do": {
+      "mood": 1,
+      "gain": {
+       "grain": 6
+      }
+     },
+     "after": [
+      "{a} walked her down the valley for two days and found her farm.",
+      "The farmer gave grain and a hug. Good neighbours are worth a lot."
+     ]
+    },
+    {
+     "k": "keep",
+     "label": "Keep her",
+     "do": {
+      "gain": {
+       "meat": 12,
+       "hides": 2
+      }
+     },
+     "after": [
+      "Nobody came looking for her.",
+      "She gave milk all summer, then fed the village in the cold."
+     ]
+    }
+   ],
+   "generic": true,
+   "text": ""
+  },
+  {
+   "id": "neighgift",
+   "name": "A wedding gift",
+   "kind": "good",
+   "seasons": [
+    1,
+    2
+   ],
+   "minYear": 2,
+   "story": [
+    "A cart comes up the road with ribbons on the horse.",
+    "The next valley had a wedding, and they are sharing their luck.",
+    "There is bread, and ale, and a lot of waving."
+   ],
+   "do": {
+    "gain": {
+     "bread": 6,
+     "ale": 6
+    },
+    "mood": 1
+   },
+   "after": [
+    "The cart driver stayed for supper and told the wedding news.",
+    "{v} has friends over the hill now."
+   ],
+   "generic": true,
+   "text": "",
+   "choices": []
+  },
+  {
+   "id": "mushrooms",
+   "name": "Mushroom year",
+   "kind": "good",
+   "seasons": [
+    2
+   ],
+   "minYear": 1,
+   "story": [
+    "After the rains, the woods are full of mushrooms.",
+    "Brown ones, white ones, big flat ones like plates.",
+    "{elder} knows which ones are safe. Mostly."
+   ],
+   "choices": [
+    {
+     "k": "pick",
+     "label": "Pick with care",
+     "do": {
+      "gain": {
+       "veg": 12
+      }
+     },
+     "after": [
+      "Baskets of mushrooms, sorted by {elder} one by one.",
+      "Mushroom soup, mushroom pie, mushrooms drying on strings."
+     ]
+    },
+    {
+     "k": "all",
+     "label": "Pick everything you can",
+     "do": {
+      "odds": [
+       [
+        0.6,
+        {
+         "gain": {
+          "veg": 22
+         },
+         "after": [
+          "So many mushrooms. Everyone is sick of them, but full.",
+          "Strings of them hang in every house."
+         ]
+        }
+       ],
+       [
+        0.4,
+        {
+         "gain": {
+          "veg": 14
+         },
+         "sick": 2,
+         "after": [
+          "Lots of mushrooms. A few of the wrong kind.",
+          "Two people spent a bad night groaning."
+         ]
+        }
+       ]
+      ]
+     },
+     "after": [
+      "Everyone went out with sacks and filled them fast."
+     ]
+    }
+   ],
+   "generic": true,
+   "text": ""
+  },
+  {
+   "id": "birthday",
+   "name": "A birthday",
+   "kind": "quiet",
+   "seasons": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "minYear": 1,
+   "story": [
+    "{kid} is a year older today, and has told everyone. Twice.",
+    "There is a little cake, made with the last of the honey.",
+    "Everyone sings, mostly in tune."
+   ],
+   "do": {
+    "mood": 1
+   },
+   "after": [
+    "{kid} got a carved wooden horse and a new pair of socks.",
+    "It was a small day. It was a good one."
+   ],
+   "generic": true,
+   "text": "",
+   "choices": []
+  },
+  {
+   "id": "ghost",
+   "name": "The ghost story",
+   "kind": "quiet",
+   "seasons": [
+    2,
+    3
+   ],
+   "minYear": 1,
+   "story": [
+    "{elder} told a story about a white lady who walks the fields in the fog.",
+    "Now every child in the village is scared of the dark.",
+    "{a} swears they saw something by the old oak."
+   ],
+   "choices": [
+    {
+     "k": "laugh",
+     "label": "Laugh it off",
+     "do": {},
+     "after": [
+      "{a} went out with a lamp and found a sheet on the washing line.",
+      "The children were a bit disappointed."
+     ]
+    },
+    {
+     "k": "watch",
+     "label": "Keep a lamp lit all night",
+     "do": {
+      "cost": {
+       "firewood": 3
+      },
+      "mood": 1
+     },
+     "after": [
+      "A lamp burned in the square all season.",
+      "The children slept better. So did a few grown-ups."
+     ]
+    }
+   ],
+   "generic": true,
+   "text": ""
+  },
+  {
+   "id": "firstsnow",
+   "name": "First snow",
+   "kind": "quiet",
+   "seasons": [
+    3
+   ],
+   "minYear": 1,
+   "story": [
+    "The first snow came down soft in the night.",
+    "In the morning the whole valley is white and still.",
+    "{kid} ran outside without shoes and came back in shrieking."
+   ],
+   "do": {},
+   "after": [
+    "Snow forts on the green and wet socks by every fire.",
+    "Winter is here. It looks kind, for now."
+   ],
+   "generic": true,
+   "text": "",
+   "choices": []
+  },
+  {
+   "id": "longevening",
+   "name": "A long evening",
+   "kind": "quiet",
+   "seasons": [
+    1
+   ],
+   "minYear": 1,
+   "story": [
+    "Midsummer. The sun does not want to go down.",
+    "Work is done and nobody wants to go inside.",
+    "People sit on the grass and talk about nothing much."
+   ],
+   "do": {
+    "mood": 1
+   },
+   "after": [
+    "{a} and {b} talked till the stars came out.",
+    "Nobody remembers what about. Everybody remembers the evening."
+   ],
+   "generic": true,
+   "text": "",
+   "choices": []
   }
  ],
  "stories": [
@@ -2035,6 +5805,306 @@
    "text": "{a} quarrelled with everyone at supper and stomped off.",
    "fx": "moodminus",
    "who": "adult"
+  },
+  {
+   "id": "ps_shared_coat",
+   "text": "{a} gave {b} a spare coat on a cold morning, and asked nothing for it.",
+   "fx": "friends",
+   "who": "two"
+  },
+  {
+   "id": "ps_fishing_pair",
+   "text": "{a} and {b} go fishing together and never catch anything. They do not mind.",
+   "fx": "friends",
+   "who": "two"
+  },
+  {
+   "id": "ps_laugh",
+   "text": "{a} made {b} laugh so hard at supper that soup came out of their nose.",
+   "fx": "friends",
+   "who": "two"
+  },
+  {
+   "id": "ps_sick_visit",
+   "text": "{a} sat with {b} every day while they were sick.",
+   "fx": "friends",
+   "who": "two"
+  },
+  {
+   "id": "ps_lost_found",
+   "text": "{a} found {b}'s lost knife in the mud and brought it back, cleaned.",
+   "fx": "friends",
+   "who": "two"
+  },
+  {
+   "id": "ps_wall",
+   "text": "{a} and {b} built a stone wall together and argued the whole time. Now they are friends.",
+   "fx": "friends",
+   "who": "two"
+  },
+  {
+   "id": "ps_fence",
+   "text": "{a} moved the fence a foot onto {b}'s garden. {b} noticed.",
+   "fx": "feud",
+   "who": "two"
+  },
+  {
+   "id": "ps_snore",
+   "text": "{a} snores. {b} sleeps on the other side of the wall and has had enough.",
+   "fx": "feud",
+   "who": "two"
+  },
+  {
+   "id": "ps_gossip",
+   "text": "{a} told everyone something {b} said in secret.",
+   "fx": "feud",
+   "who": "two"
+  },
+  {
+   "id": "ps_dog_garden",
+   "text": "{a}'s dog dug up {b}'s beans. Again.",
+   "fx": "feud",
+   "who": "two"
+  },
+  {
+   "id": "ps_credit",
+   "text": "{a} built the shed, but {b} took the praise for it.",
+   "fx": "feud",
+   "who": "two"
+  },
+  {
+   "id": "ps_kid_tools",
+   "text": "{a} has been sneaking off to watch the {job} and copy everything.",
+   "fx": "childskill",
+   "who": "child"
+  },
+  {
+   "id": "ps_kid_questions",
+   "text": "{a} asked the {job} a hundred questions, and remembered every answer.",
+   "fx": "childskill",
+   "who": "child"
+  },
+  {
+   "id": "ps_kid_toy",
+   "text": "{a} made a tiny copy of the {job}'s work out of sticks. It was good.",
+   "fx": "childskill",
+   "who": "child"
+  },
+  {
+   "id": "ps_kid_carry",
+   "text": "{a} carried water for the {job} all season and learned a thing or two.",
+   "fx": "childskill",
+   "who": "child"
+  },
+  {
+   "id": "ps_kid_mistake",
+   "text": "{a} broke something at the {job}'s, then stayed to learn how to fix it.",
+   "fx": "childskill",
+   "who": "child"
+  },
+  {
+   "id": "ps_elder_map",
+   "text": "{a} drew a map of the old country in the dirt for the children.",
+   "fx": "elderstories",
+   "who": "elder"
+  },
+  {
+   "id": "ps_elder_songs",
+   "text": "{a} remembers songs nobody else knows, and the children beg for more.",
+   "fx": "elderstories",
+   "who": "elder"
+  },
+  {
+   "id": "ps_elder_founding",
+   "text": "{a} tells the children how the first cart came up the pass.",
+   "fx": "elderstories",
+   "who": "elder"
+  },
+  {
+   "id": "ps_elder_stars",
+   "text": "{a} took the children out at night and named all the stars.",
+   "fx": "elderstories",
+   "who": "elder"
+  },
+  {
+   "id": "ps_skill_slow",
+   "text": "{a} slowed down this season and stopped making mistakes.",
+   "fx": "skillup",
+   "who": "worker"
+  },
+  {
+   "id": "ps_skill_trick",
+   "text": "{a} worked out a better way to do the job, and it saves half a morning.",
+   "fx": "skillup",
+   "who": "worker"
+  },
+  {
+   "id": "ps_skill_pride",
+   "text": "{a} has started to take real pride in the work.",
+   "fx": "skillup",
+   "who": "worker"
+  },
+  {
+   "id": "ps_skill_watch",
+   "text": "{a} watched the old hands closely and learned their tricks.",
+   "fx": "skillup",
+   "who": "worker"
+  },
+  {
+   "id": "ps_skill_tool",
+   "text": "{a} made a new handle that fits just right, and the work goes easier.",
+   "fx": "skillup",
+   "who": "worker"
+  },
+  {
+   "id": "ps_ring",
+   "text": "{a} lost a ring from home in the river. It was the last thing from their mother.",
+   "fx": "moodminus",
+   "who": "adult"
+  },
+  {
+   "id": "ps_letter",
+   "text": "{a} heard from a traveller that an old friend back home has died.",
+   "fx": "moodminus",
+   "who": "adult"
+  },
+  {
+   "id": "ps_tired",
+   "text": "{a} is tired all the time and does not know why.",
+   "fx": "moodminus",
+   "who": "adult"
+  },
+  {
+   "id": "ps_left_out",
+   "text": "{a} was not asked to the supper by the fire, and noticed.",
+   "fx": "moodminus",
+   "who": "adult"
+  },
+  {
+   "id": "ps_back",
+   "text": "{a} has a sore back and is grumpy about everything.",
+   "fx": "moodminus",
+   "who": "worker"
+  },
+  {
+   "id": "ps_birthday_forgot",
+   "text": "Everyone forgot {a}'s birthday. {a} did not mention it.",
+   "fx": "moodminus",
+   "who": "anyone"
+  },
+  {
+   "id": "ps_dance",
+   "text": "{a} started dancing at supper, and soon everyone was up.",
+   "fx": "moodall",
+   "who": "adult"
+  },
+  {
+   "id": "ps_joke",
+   "text": "{a} told a joke so bad that the whole village is still groaning about it.",
+   "fx": "moodall",
+   "who": "adult"
+  },
+  {
+   "id": "ps_bread",
+   "text": "{a} baked sweet buns for everyone, just because.",
+   "fx": "moodall",
+   "who": "adult"
+  },
+  {
+   "id": "ps_kid_play",
+   "text": "{a} put on a little play with the other children. Everyone came.",
+   "fx": "moodall",
+   "who": "child"
+  },
+  {
+   "id": "ps_flowers",
+   "text": "{a} found flowers by the river and put them on every table.",
+   "fx": "moodplus",
+   "who": "anyone"
+  },
+  {
+   "id": "ps_bath",
+   "text": "{a} had a hot bath for the first time in months.",
+   "fx": "moodplus",
+   "who": "adult"
+  },
+  {
+   "id": "ps_kid_tooth",
+   "text": "{a} lost a first tooth and is very proud of the gap.",
+   "fx": "moodplus",
+   "who": "child"
+  },
+  {
+   "id": "ps_new_boots",
+   "text": "{a} finally has boots that do not leak.",
+   "fx": "moodplus",
+   "who": "adult"
+  },
+  {
+   "id": "ps_kid_swim",
+   "text": "{a} learned to swim in the pond this summer.",
+   "fx": "moodplus",
+   "who": "child"
+  },
+  {
+   "id": "ps_elder_garden",
+   "text": "{a} planted a little flower garden by the door and sits in it every evening.",
+   "fx": "moodplus",
+   "who": "elder"
+  },
+  {
+   "id": "ps_teach_knots",
+   "text": "{a} showed {b} how to tie knots that never slip.",
+   "fx": "teach",
+   "who": "two"
+  },
+  {
+   "id": "ps_teach_read",
+   "text": "{a} has been teaching {b} letters by the fire, one a night.",
+   "fx": "teach",
+   "who": "two"
+  },
+  {
+   "id": "ps_teach_eye",
+   "text": "{a} showed {b} how to tell good wood from bad at a glance.",
+   "fx": "teach",
+   "who": "two"
+  },
+  {
+   "id": "ps_teach_old",
+   "text": "{a} learned from {b} that the old way is sometimes the best way.",
+   "fx": "teach",
+   "who": "two"
+  },
+  {
+   "id": "ps_nuts",
+   "text": "{a} found a tree full of nuts that the squirrels missed.",
+   "fx": "find:fruit:5",
+   "who": "adult"
+  },
+  {
+   "id": "ps_kid_stones",
+   "text": "{a} came home with pockets full of good flat stones.",
+   "fx": "find:stone:4",
+   "who": "child"
+  },
+  {
+   "id": "ps_flax",
+   "text": "{a} found wild flax growing at the edge of the marsh.",
+   "fx": "find:flax:4",
+   "who": "adult"
+  },
+  {
+   "id": "ps_fish",
+   "text": "{a} went to the river at dawn and came back with a string of fish.",
+   "fx": "find:fish:5",
+   "who": "adult"
+  },
+  {
+   "id": "ps_branch",
+   "text": "{a} dragged home a big branch the storm brought down.",
+   "fx": "find:wood:5",
+   "who": "worker"
   }
  ]
 }

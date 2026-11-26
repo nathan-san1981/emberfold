@@ -92,7 +92,7 @@ function advice(c, s) {
   }
   if (se <= 2 && year(s) >= 2 && has(s, "coats") < pop) say(make("coats", `Everyone needs a coat for the winter: ${Math.floor(has(s, "coats"))} coats for ${pop} people.`, 0), 32);
   if (f.homeless) say(build(canPay(s, ix(c).bld.house.cost) ? "house" : "shelter", `${f.homeless} ${f.homeless === 1 ? "person has" : "people have"} no bed.`, 0) || build2("house", `${f.homeless} people have no bed.`), 33);
-  if (opt(c, s, "storage") === 1 && storeUsed(c, s) > storeCap(c, s) * 0.85 && !planned("storehouse")) say(build2("storehouse", `The stores are nearly full (${Math.round(storeUsed(c, s))} of ${storeCap(c, s)}); anything over is lost.`), 34);
+  if (opt(c, s, "storage") === 1 && storeUsed(c, s) > storeCap(c, s) * 0.85 && !planned("storehouse")) say(build2("storehouse", `The stores are nearly full (${Math.round(storeUsed(c, s))} of ${storeCap(c, s)}); anything over is lost.`), (["wood", "stone", "ore", "clay"].reduce((t, g) => t + has(s, g), 0) > storeUsed(c, s) * 0.4 && s.chapter >= 3) ? 58 : 34);   // mostly heaps of wood and stone late on: a chapter goal comes first
   if (opt(c, s, "gear") === 1 && f.toolCover < 0.7 && opensOk(c, s, ix(c).bld.smithy)) say(make("tools", "Workers without a tool get much less done.", 0), 35);
   const sick = s.people.filter(p => p.sick || p.hurt).length;
   if (sick && !s.people.some(p => p.job === "heal" || (bld(s, p.job) && bld(s, p.job).t === "healer"))) say({ text: "Give someone the Healing job", why: `${sick} ${sick === 1 ? "person is" : "people are"} sick or hurt. Untended, they may die.`, go: { tab: "work", hl: "work-heal" } }, 7);
@@ -114,7 +114,7 @@ function advice(c, s) {
       break;
     }
     case 2:
-      for (const [g, w] of [["tools", "smithy"], ["coats", "weaver"], ["medicine", "apothecary"]]) if (!madeSince(s, g)) say(make(g, `Chapter goal: make ${gname(g)} in the village.`, 0), 50);
+      for (const [g, w] of [["tools", "smithy"], ["coats", "weaver"], ["medicine", "apothecary"]]) if (!madeSince(s, g)) say(make(g, `Chapter goal: make ${gname(g)} in the village.`, 0) || madeStep(g, w), 50);
       break;
     case 3:
       if (!all("hall").length) say(build("hall", "Chapter goal: a meeting hall. It cheers everyone and allows festivals.", 0), 50);
@@ -123,10 +123,29 @@ function advice(c, s) {
       if (pop < 25) say(more(25, "Chapter goal: 25 people."), 53);
       break;
     case 4:
-      if (!all("keep").length) say(build("keep", "Chapter goal: the stone keep.", 0), 50);
+      if (!all("keep").length) say(build("keep", "Chapter goal: the stone keep.", 0) || keepStep(), 50);
       if (pop < 35) say(more(35, "Chapter goal: 35 people."), 51);
       if (!s.stats.repelled && opt(c, s, "raiders") > 0 && hasBuilt(s, "keep")) say(goal("Put people on guard", "Chapter goal: drive off a raid. Raiders will come to test the keep; guards and the keep add to your defence.", { tab: "work", hl: "work-guard" }), 52);
       break;
+  }
+  // when there is nothing to build or fetch for a "make it here" goal: say plainly what is still missing, so the step is never a mystery
+  function madeStep(g, t) {
+    const R0 = (ix(c).recBy[t] || []).find(r => r.out[g]); if (!R0) return null;
+    const why = `Chapter goal: make ${gname(g)} in the village.`;
+    if (!all(t).length) {
+      const d = ix(c).bld[t], miss = Object.entries(d.cost).filter(([k, n]) => has(s, k) < n).map(([k, n]) => `${n} ${gname(k)} (you have ${Math.floor(has(s, k))})`);
+      return { text: `Get ready to build a ${name(t)}`, why: `${why} It costs ${Object.entries(d.cost).map(([k, n]) => n + " " + gname(k)).join(", ")}.${miss.length ? " Still missing: " + miss.join(", ") + "." : " No free spot: clear land in " + ix(c).area[d.areas[0]].name + "."}`, go: null };
+    }
+    if (planned(t)) return { text: `Wait for the ${name(t)} to be finished`, why: `${why} Builders are putting it up.`, go: null };
+    const miss = Object.entries(R0.in).filter(([k, n]) => has(s, k) < n);
+    if (miss.length) { const [k, n] = miss[0], src = MAKER[k], card = GOOD_PARTY[k] ? { id: "party", k: GOOD_PARTY[k] } : src && built(src).length && ix(c).bld[src].kind === "shop" ? { id: "rush", t: src } : null; return { card, text: `The ${name(t)} needs ${gname(k)}`, why: `${why} ${R0.name} takes ${n} ${gname(k)} a batch (you have ${Math.floor(has(s, k))}).${src && ix(c).bld[src] ? ` ${ix(c).bld[src].name}s make it.` : " Traders sell it."}`, go: null }; }
+    return { text: `The ${name(t)} makes ${gname(g)} this season`, why: `${why} It has what it needs; the helper puts someone to work there.`, go: null };
+  }
+  // the keep's iron (or other cost) when nothing above has a step: the concrete next thing, with a card for it
+  function keepStep() {
+    const d = ix(c).bld.keep; if (!opensOk(c, s, d)) return null;
+    for (const [g, n] of Object.entries(d.cost)) if (has(s, g) < n && MAKER[g]) { const a = madeStep(g, MAKER[g]); if (a) { a.why = `Chapter goal: the stone keep needs ${n} ${gname(g)} (you have ${Math.floor(has(s, g))}). ` + a.why.replace(/^Chapter goal: make [^.]*\. /, ""); return a; } }
+    return null;
   }
   // build even when one already exists (a second woodshed, another house)
   function build2(t, why) {

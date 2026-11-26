@@ -89,7 +89,9 @@ dealHand = function (c, s) {
 };
 
 // ---- builders eat: raising a building costs rations, so building every season drains the stores ----
-const rations = (c, d, s) => Math.round(d.bp * dget(c, s, "rations", 0.5));
+// a chapter-goal building (hall, school, keep) is a whole-valley effort: on Gentle the neighbours feed its builders
+const GOAL_BLD = { 3: ["hall", "school"], 4: ["keep"] };
+const rations = (c, d, s) => Math.round(d.bp * dget(c, s, "rations", 0.5) * ((GOAL_BLD[s.chapter] || []).includes(d.id) ? (s.config.diff === "gentle" ? 0 : 1) : 1));
 function eatRations(c, s, n) {
   for (const g of c.game.foods) { if (n <= 0) break; const t = Math.min(has(s, g), n); if (t > 0) { add(s, g, -t); n -= t; } }
 }

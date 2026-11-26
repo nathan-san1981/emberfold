@@ -18,9 +18,10 @@ function found(c, s, a) {
   s.config.opts = opts;
   s.config.preset = c.game.presets[a.preset] ? a.preset : "custom";
   s.config.diff = g.difficulty[a.diff] ? a.diff : "standard";
-  s.config.mode = a.mode === "challenge" ? "challenge" : "endless";
+  s.config.mode = a.mode === "challenge" || a.mode === "short" ? a.mode : "endless";
   s.config.pace = a.pace === 2 ? 2 : 1;   // cards played each season
-  if (s.config.mode === "challenge") s.config.years = CHALLENGE_YEARS;
+  if (s.config.mode === "challenge") s.config.years = (c.game.difficulty[s.config.diff] || {}).years || CHALLENGE_YEARS;   // Gentle gives two more years
+  if (s.config.mode === "short") { s.config.years = SHORT_YEARS; s.config.chapters = SHORT_CHAPTERS; }   // a short story: 3 chapters, 6 years, an ending
   s.config.name = String(a.name || "Emberfold").replace(/[<>]/g, "").trim().slice(0, 30) || "Emberfold";
   const d = g.difficulty[s.config.diff];
   // the people who came over the pass
@@ -31,10 +32,11 @@ function found(c, s, a) {
     const fam = pick(s, g.names.fam.filter(f => !s.people.some(p => p.fam === f)));
     const age = 20 + Math.floor(rnd(s) * 18);
     const a1 = makePerson(c, s, { sex: "f", age: age + Math.floor(rnd(s) * 5) - 2, fam }), b1 = makePerson(c, s, { sex: "m", age: age + Math.floor(rnd(s) * 5) - 2, fam });
-    if (st === 0 && i === 1) { b1.fam = pick(s, g.names.fam); a1.fam = b1.fam === a1.fam ? a1.fam : pick(s, g.names.fam); }
+    if (st === 0 && i === 1) { b1.fam = pick(s, g.names.fam); a1.fam = b1.fam === a1.fam ? a1.fam : pick(s, g.names.fam); a1.face = portraitFor(c, s, a1); b1.face = portraitFor(c, s, b1); }   // two strangers: their own looks
     else { a1.spouse = b1.id; b1.spouse = a1.id; cps.push([a1, b1]); }
   }
   for (let i = 0; i < kids; i++) { const [m, f] = cps[i % cps.length]; makePerson(c, s, { age: 4 + Math.floor(rnd(s) * 9), fam: m.fam, parents: [m.id, f.id] }); }
+  foundCast(c, s, cps);
   // the cart
   const mult = [1.5, 1, 0.6][opt(c, s, "cart")] * d.cart * (st === 2 ? 1.6 : st === 0 ? 0.6 : 1);
   for (const [k, n] of Object.entries(g.start.cart)) add(s, k, Math.round(n * mult));
@@ -49,7 +51,9 @@ function found(c, s, a) {
   s.card = null; s.seen = [{ id: "founding", text: "The founders crest the pass and see the valley for the first time.", out: "" }];
 }
 
-const CHALLENGE_YEARS = 12;
+const CHALLENGE_YEARS = 12, SHORT_YEARS = 6, SHORT_CHAPTERS = 3;
+// how many chapters this village plays to an ending (a short story stops after three)
+const chapterGoal = (c, s) => s.config.mode === "short" ? (s.config.chapters || SHORT_CHAPTERS) : c.game.chapters.length;
 // the village score: people, chapters, milestones, and (in a challenge) every season to spare when the last chapter is done
 function scoreOf(c, s) {
   const parts = [["People", s.people.length, 10], ["Chapters done", s.chapter, 150], ["Milestones", s.miles.length, 50]];
@@ -125,9 +129,9 @@ function resolveSeason(c, s) {
       rep.lines.push(`⚠️ ${s.config.name} is falling apart: ${n} people left of ${s.peak} at its biggest. ${s.crumble === 1 ? `Get back to ${floor} within two seasons` : `This is the last season to get back to ${floor}`}, or the families will give up and leave.`);
     } else s.crumble = 0;
   }
-  if (s.config.mode === "challenge" && !s.result && s.turn >= s.config.years * 4) {
+  if ((s.config.mode === "challenge" || s.config.mode === "short") && !s.result && s.turn >= s.config.years * 4) {
     s.result = { won: false, turn: s.turn }; s.result.score = scoreOf(c, s).total;
-    chron(s, `The ${s.config.years} years of the challenge are over: ${s.chapter} of 5 chapters done. Score ${s.result.score}.`, "timeup");
+    chron(s, s.config.mode === "short" ? `${s.config.years} years have passed: ${s.chapter} of ${chapterGoal(c, s)} chapters done.` : `The ${s.config.years} years of the challenge are over: ${s.chapter} of 5 chapters done. Score ${s.result.score}.`, "timeup");
     fx(s, { k: "timeup" });
   }
   if (season(s) === 0) chron(s, `Year ${year(s)} began with ${s.people.length} people.`, "year");
@@ -143,6 +147,11 @@ function goals(c, s) {
     chron(s, `Chapter done: ${ch.name}.`, "chapter"); fx(s, { k: "chapter", id: ch.id });
     s.report.lines.push(`Chapter done: ${ch.name}!${opt(c, s, "chapters") === 0 && s.chapter < c.game.chapters.length ? " New buildings are open." : ""}`);
     if (s.chapter < c.game.chapters.length) chapterGift(c, s, ch, s.report);
+    s.report.chapter = { i: s.chapter - 1, id: ch.id, story: chapterStory(c, s, ch) };
+    if (s.config.mode === "short" && s.chapter >= chapterGoal(c, s) && !s.result) {
+      s.result = { won: true, turn: s.turn, short: true }; s.result.score = scoreOf(c, s).total;
+      chron(s, `${s.config.name} came through its first ${chapterGoal(c, s)} chapters in ${lasted(s)}.`, "won"); fx(s, { k: "won" });
+    }
     if (s.chapter >= c.game.chapters.length && s.config.mode === "challenge" && !s.result) {
       s.result = { won: true, turn: s.turn }; const md = medalOf(c, s); if (md) s.result.medal = md.id;
       s.result.score = scoreOf(c, s).total;

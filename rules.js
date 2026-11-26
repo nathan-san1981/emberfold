@@ -79,26 +79,58 @@ const SKILL_TRAIT = { farm: "greenfingered", forage: "keeneyed", labour: "strong
 const SKILLS = ["farm", "forage", "labour", "build", "craft", "heal"];
 const person = (s, id) => s.people.find(p => p.id === id);
 
-// faces fit the age: young (under 30), middle (30-49), old (50+); nobody shares a face if it can be helped
+// faces fit the age: young (under 30), middle (30-49), old (50+); children small (under 8) or big (8-13);
+// nobody shares a face if it can be helped. A family shares one look (portraitLook: face -> look A-J, painted as
+// one family at every age): a child takes the look of the parent whose name it carries, anyone else the look their
+// surname already has here; a new family gets a look nobody else has. When a look has no free face of the right
+// age, a grown-up takes the next age in the look, then (and a child at once) a face outside the looks, then anything free.
 const ageBand = age => age < 30 ? "y" : age < 50 ? "m" : "o";
+const kidBand = age => age < 8 ? "s" : "b";
+const lookOf = (c, f) => (c.game.portraitLook || {})[f] || "";
+function familyLook(c, s, p) {
+  const L = c.game.portraitLook || {}; if (!Object.keys(L).length) return "";
+  const ps = (p.parents || []).map(id => person(s, id)).filter(Boolean);
+  for (const q of ps.filter(q => q.fam === p.fam).concat(ps)) if (lookOf(c, q.face)) return lookOf(c, q.face);
+  const n = {};
+  for (const q of s.people) if (q !== p && q.fam === p.fam && lookOf(c, q.face)) n[lookOf(c, q.face)] = (n[lookOf(c, q.face)] || 0) + 1;
+  const best = Object.keys(n).sort((x, y) => n[y] - n[x] || (x < y ? -1 : 1))[0];
+  if (best) return best;
+  const taken = new Set(s.people.filter(q => q !== p).map(q => lookOf(c, q.face)).filter(Boolean));
+  const open = [...new Set(Object.values(L))].sort().filter(l => !taken.has(l));
+  return open.length ? pick(s, open) : "";
+}
 function portraitFor(c, s, p) {
-  const P = c.game.portraits, list = isAdult(p) ? P[p.sex] : P[p.sex === "f" ? "girl" : "boy"];
+  const P = c.game.portraits, adult = isAdult(p), list = adult ? P[p.sex] : P[p.sex === "f" ? "girl" : "boy"];
   const used = new Set(s.people.filter(q => q !== p).map(q => q.face));
   const free = list.filter(f => !used.has(f));
-  const BA = c.game.portraitAge || {};
-  if (isAdult(p) && Object.keys(BA).length) {
-    const want = ageBand(p.age), near = want === "m" ? ["y", "o"] : ["m"];
-    for (const pool of [free.filter(f => BA[f] === want), free.filter(f => near.includes(BA[f])), list.filter(f => BA[f] === want)]) if (pool.length) return pick(s, pool);
-  }
+  const BA = c.game.portraitAge || {}, BK = c.game.portraitKid || {};
+  const band = f => adult ? BA[f] : BK[f];
+  const want = adult ? ageBand(p.age) : kidBand(p.age), near = adult ? (want === "m" ? ["y", "o"] : ["m"]) : [];
+  const fits = f => !band(f) || band(f) === want;                       // a face with no age band fits anyone
+  const look = familyLook(c, s, p);
+  const taken = new Set(s.people.filter(q => q !== p).map(q => lookOf(c, q.face)).filter(Boolean));
+  const inLook = free.filter(f => look && lookOf(c, f) === look), noLook = free.filter(f => !lookOf(c, f));
+  const pools = adult    // a grown-up may take the next age in the family look; a child's face always fits its age
+    ? [inLook.filter(f => band(f) === want), inLook.filter(f => near.includes(band(f))), noLook.filter(fits)]
+    : [inLook.filter(f => band(f) === want), noLook.filter(fits)];
+  pools.push(free.filter(f => !taken.has(lookOf(c, f)) && band(f) === want));
+  if (adult && Object.keys(BA).length) pools.push(free.filter(f => BA[f] === want), free.filter(f => near.includes(BA[f])), list.filter(f => BA[f] === want));
+  if (!adult && Object.keys(BK).length) pools.push(free.filter(fits));
+  for (const pool of pools) if (pool.length) return pick(s, pool);
   return pick(s, free.length ? free : list);
 }
-// a grown-up whose face no longer fits their age (or an old save) gets a fitting one
+// someone whose face no longer fits their age (a child growing, or an old save) gets a fitting one when there is one
 function refitFace(c, s, p) {
-  const BA = c.game.portraitAge || {};
-  if (!isAdult(p) || !Object.keys(BA).length || BA[p.face] === ageBand(p.age)) return;
-  const used = new Set(s.people.filter(q => q !== p).map(q => q.face)), want = ageBand(p.age);
-  const freeFit = c.game.portraits[p.sex].some(f => BA[f] === want && !used.has(f)), farOff = (BA[p.face] === "y" && want === "o") || (BA[p.face] === "o" && want === "y");
-  if (freeFit || farOff) p.face = portraitFor(c, s, p);
+  const adult = isAdult(p), B = adult ? c.game.portraitAge || {} : c.game.portraitKid || {};
+  if (!Object.keys(B).length || !B[p.face]) { if (adult && Object.keys(B).length) p.face = portraitFor(c, s, p); return; }
+  const want = adult ? ageBand(p.age) : kidBand(p.age);
+  if (B[p.face] === want) return;
+  const used = new Set(s.people.filter(q => q !== p).map(q => q.face));
+  const pool = c.game.portraits[adult ? p.sex : p.sex === "f" ? "girl" : "boy"];
+  const freeFit = pool.some(f => B[f] === want && !used.has(f)), farOff = (B[p.face] === "y" && want === "o") || (B[p.face] === "o" && want === "y");
+  if (!freeFit && !farOff) return;
+  const f = portraitFor(c, s, p);
+  if (B[f] === want || farOff) p.face = f;      // only ever a better fit: no flipping between two wrong ones
 }
 function rollTraits(c, s, n) {
   const out = [];
@@ -158,8 +190,11 @@ function lift(s, p, v, seasons) { p.lift = v; p.liftUntil = s.turn + seasons; }
 function related(a, b) {
   return a.parents.includes(b.id) || b.parents.includes(a.id) || (a.parents.length && a.parents.some(x => b.parents.includes(x)));
 }
-function befriend(s, a, b) { if (a === b || a.friends.includes(b.id)) return; a.feuds = a.feuds.filter(x => x !== b.id); b.feuds = b.feuds.filter(x => x !== a.id); a.friends = a.friends.concat(b.id).slice(-3); b.friends = b.friends.concat(a.id).slice(-3); }
-function feud(s, a, b) { if (a === b || a.feuds.includes(b.id)) return; a.friends = a.friends.filter(x => x !== b.id); b.friends = b.friends.filter(x => x !== a.id); a.feuds = a.feuds.concat(b.id).slice(-2); b.feuds = b.feuds.concat(a.id).slice(-2); }
+// friendships and falling-outs remember why and when (shown on the person's page)
+function relNote(s, a, b, why) { a.rel = a.rel || {}; b.rel = b.rel || {}; const n = { why: why || "", t: s.turn }; a.rel[b.id] = n; b.rel[a.id] = n; }
+function befriend(s, a, b, why) { if (a === b || a.friends.includes(b.id)) return; a.feuds = a.feuds.filter(x => x !== b.id); b.feuds = b.feuds.filter(x => x !== a.id); a.friends = a.friends.concat(b.id).slice(-3); b.friends = b.friends.concat(a.id).slice(-3); relNote(s, a, b, why); }
+function feud(s, a, b, why) { if (a === b || a.feuds.includes(b.id)) return; a.friends = a.friends.filter(x => x !== b.id); b.friends = b.friends.filter(x => x !== a.id); a.feuds = a.feuds.concat(b.id).slice(-2); b.feuds = b.feuds.concat(a.id).slice(-2); relNote(s, a, b, why); }
+function makeUp(s, a, b, why) { a.feuds = a.feuds.filter(x => x !== b.id); b.feuds = b.feuds.filter(x => x !== a.id); relNote(s, a, b, why); }
 
 // someone dies or leaves: grief for family and friends, jobs and homes freed
 function removePerson(c, s, p, how) {
@@ -192,7 +227,27 @@ const builtOf = (s, t) => s.blds.filter(b => b.t === t && b.bp <= 0);
 const hasBuilt = (s, t) => s.blds.some(b => b.t === t && b.bp <= 0);
 const bld = (s, k) => s.blds.find(b => b.k === k);
 function opensOk(c, s, d) { return opt(c, s, "chapters") === 1 || d.opens <= s.chapter; }
-function areaOpen(c, s, aid) { const a = ix(c).area[aid]; return Math.min(c.map.maxPlots, a.base + (s.cleared[aid] || 0) * c.map.clear.adds); }
+function areaOpen(c, s, aid) { const a = ix(c).area[aid]; return Math.min(c.map.maxPlots, (a.plots || []).length, a.base + (s.cleared[aid] || 0) * c.map.clear.adds); }
+// where things are on the map (plot x/y are % of the map picture); the cart on the Green is the first store
+function posOf(c, b) { const a = ix(c).area[b.area]; const pt = a && a.plots && a.plots[b.plot]; return pt ? { x: pt.x * (c.map.aspect || 1.6), y: pt.y } : null; }
+function storePos(c) { const st = c.map.store || { x: 50, y: 50 }; return { x: st.x * (c.map.aspect || 1.6), y: st.y }; }
+function dist(a, b) { return a && b ? Math.hypot(a.x - b.x, a.y - b.y) : 999; }
+const NEAR = { home: [[12, 0.2], [24, 0.1]], store: [[18, 0.1]] };   // within this distance: this bonus
+function bandOf(d, rows) { for (const [r, v] of rows) if (d <= r) return v; return 0; }
+function homeBonus(c, s, p, b) { const h = p.home && bld(s, p.home); return h && b ? bandOf(dist(posOf(c, h), posOf(c, b)), NEAR.home) * dget(c, s, "near", 1) : 0; }
+function storeBonus(c, s, b) {
+  const kind = bdef(c, b).kind; if (!["gather", "shop", "farm"].includes(kind)) return 0;
+  const pb = posOf(c, b); let d = dist(pb, storePos(c));
+  for (const x of s.blds) if (isDone(x) && (bdef(c, x) || {}).storePoint) d = Math.min(d, dist(pb, posOf(c, x)));
+  let area = 0; for (const x of s.blds) if (isDone(x)) { const ab = (bdef(c, x) || {}).areaBonus; if (ab && ab[b.area]) area = Math.max(area, ab[b.area]); }
+  return (bandOf(d, NEAR.store) + area) * dget(c, s, "near", 1);
+}
+// village places that cheer people who live within a short walk
+function nearMood(c, s, p) {
+  const h = p.home && bld(s, p.home); if (!h) return 0; let m = 0;
+  for (const b of s.blds) { const d = isDone(b) && bdef(c, b); if (d && d.nearMood && dist(posOf(c, h), posOf(c, b)) <= NEAR.home[1][0]) m = Math.max(m, d.nearMood); }
+  return m;
+}
 function plotFree(s, aid, plot) { return !s.blds.some(b => b.area === aid && b.plot === plot); }
 function freePlots(c, s, aid) { const out = []; for (let i = 0; i < areaOpen(c, s, aid); i++) if (plotFree(s, aid, i)) out.push(i); return out; }
 function clearingIn(s, aid) { return s.blds.filter(b => b.t === "_clear" && b.area === aid).length; }
@@ -202,6 +257,7 @@ function capacity(c, b) { const d = bdef(c, b); return d ? d.workers : 0; }
 function defence(c, s) {
   let d = 0;
   for (const b of s.blds) if (isDone(b) && bdef(c, b) && bdef(c, b).def) d += bdef(c, b).def;
+  for (const g of c.cards.goods) if (g.defEach) d += g.defEach * Math.min(Math.floor(has(s, g.id)), s.people.filter(isAdult).length);
   for (const p of s.people) {
     if (!isAdult(p) || p.sick) continue;
     d += 0.25;
@@ -211,15 +267,17 @@ function defence(c, s) {
   if (s.goods.tools) d += Math.min(3, s.goods.tools / 10);
   return r2(d);
 }
-function storeCap(c, s) { return 300 + 200 * builtOf(s, "storehouse").length + 80 * builtOf(s, "cellar").length; }
+function storeCap(c, s) { return 300 + 200 * builtOf(s, "storehouse").length + 80 * builtOf(s, "cellar").length
+    + s.blds.filter(isDone).reduce((t, b) => t + ((bdef(c, b) || {}).store || 0), 0)
+    + c.cards.goods.reduce((t, g) => t + (g.storeAdd ? g.storeAdd * Math.floor(has(s, g.id)) : 0), 0); }
 function storeUsed(c, s) { return Object.entries(s.goods).reduce((t, [g, n]) => t + (g === "firewood" ? n / 3 : n), 0); }
 function cropOk(c, s, crop) { return crop === "grain" || opt(c, s, "seeds") === 0 || s.seeds[crop]; }
 
 // homes: families stay together; stone houses first, shelters last
 function assignHomes(c, s) {
   const homes = s.blds.filter(b => isDone(b) && bdef(c, b).beds).sort((a, b) => bdef(c, b).beds - bdef(c, a).beds || (a.t === "shelter") - (b.t === "shelter"));
-  const order = { stonehouse: 0, house: 1, shelter: 2 };
-  homes.sort((a, b) => order[a.t] - order[b.t]);
+  const rank = h => { const d = bdef(c, h); return d.homeRank != null ? d.homeRank : 2; };
+  homes.sort((a, b) => rank(a) - rank(b));
   const free = homes.map(h => ({ h, left: bdef(c, h).beds }));
   const done = new Set();
   for (const p of s.people) p.home = null;
@@ -234,8 +292,12 @@ function assignHomes(c, s) {
   groups.sort((a, b) => b.length - a.length);
   for (const g of groups) {
     let rest = g.slice();
+    const wp = g.map(p => bld(s, p.job)).filter(Boolean).map(b => posOf(c, b)).filter(Boolean);
+    const aim = wp.length ? { x: wp.reduce((t, q) => t + q.x, 0) / wp.length, y: wp.reduce((t, q) => t + q.y, 0) / wp.length } : storePos(c);
+    const near = x => dist(posOf(c, x.h), aim);
     while (rest.length) {
-      const f = free.find(x => x.left >= rest.length) || free.filter(x => x.left > 0).sort((a, b) => b.left - a.left)[0];
+      const fit = free.filter(x => x.left >= rest.length).sort((a, b) => rank(a.h) - rank(b.h) || near(a) - near(b));
+      const f = fit[0] || free.filter(x => x.left > 0).sort((a, b) => b.left - a.left)[0];
       if (!f) break;
       const n = Math.min(f.left, rest.length);
       for (const p of rest.slice(0, n)) p.home = f.h.k;
@@ -277,6 +339,10 @@ function applyPlan(c, s, a) {
     pay(s, c.map.clear.cost);
     s.blds.push({ k: "b" + s.nextB++, t: "_clear", area: aid, plot: -1, bp: c.map.clear.bp, age: 0 });
   }
+  // the player can move chosen unfinished buildings to the front of the builders' queue (in the order given)
+  const first = [].concat(a.first || []).map(String);
+  if (first.length > 30) throw rule("Too many buildings to put first.");
+  if (first.length) { const pick = first.map(k => bld(s, k)).filter((b, i, arr) => b && b.bp > 0 && arr.indexOf(b) === i); s.blds = pick.concat(s.blds.filter(b => !pick.includes(b))); }
   // what the workshops make and what the fields grow
   for (const [k, o] of Object.entries(a.recipes || {})) {
     const b = bld(s, k); if (!b || !o) throw rule("That workshop is gone.");
@@ -295,7 +361,8 @@ function applyPlan(c, s, a) {
     if (!canWork(p) && job !== "idle") throw rule(`${p.name} is too young to work.`);
     if (!isAdult(p) && (job === "build" || job === "guard" || job === "heal")) throw rule(`${p.name} is too young for that job.`);
     if (!JOBS.includes(job)) { const b = bld(s, job); if (!b || !isDone(b) || !capacity(c, b)) throw rule("That is not a place to work."); }
-    if (p.job !== job) { p.moved = true; p.job = job; }
+    // a job the player changes sticks from season to season (the helper leaves it alone); "Suggest jobs" picks stay flexible
+    if (p.job !== job) { p.moved = true; p.job = job; p.pin = ![].concat(a.unpin || []).map(String).includes(String(pid)); }
   }
   for (const b of s.blds) if (isDone(b) && capacity(c, b) && workersAt(s, b.k).length > capacity(c, b)) throw rule(`${bdef(c, b).name} has room for ${capacity(c, b)} workers.`);
   // a trade with the visiting trader
@@ -370,7 +437,7 @@ function doWork(c, s, rep) {
     if (!isDone(b)) continue;
     const d = bdef(c, b); if (!d.workers) continue;
     const ws = workersAt(s, b.k).filter(p => workers.includes(p)); if (!ws.length) continue;
-    const pow = ws.reduce((t, p) => t + workMult(c, s, p, d.skill), 0) * (TOOL_JOBS[d.skill] ? gearF : 1);
+    const pow = ws.reduce((t, p) => t + workMult(c, s, p, d.skill) * (1 + homeBonus(c, s, p, b)), 0) * (TOOL_JOBS[d.skill] ? gearF : 1) * (1 + storeBonus(c, s, b));
     if (d.kind === "farm") {
       let pts = [12, 10, 8][opt(c, s, "harvest")] * SEASONF[se] * pow;
       if (b.area === "river") pts *= 1.2;
@@ -456,7 +523,7 @@ function upkeep(c, s, rep) {
   rep.cold = s.people.filter(p => p.cold >= 1).length;
   // spoilage of fresh food
   const wear = [0, 1, 1.4][opt(c, s, "wear")];
-  const rate = (hasBuilt(s, "cellar") ? 0.1 : 0.25) * wear;
+  const rate = Math.min(hasBuilt(s, "cellar") ? 0.1 : 0.25, ...s.blds.filter(isDone).map(b => (bdef(c, b) || {}).spoil).filter(x => x != null)) * wear;
   let sp = 0;
   for (const g of c.game.foods) { if (ix(c).good[g].keeps) continue; const n = r2(has(s, g) * rate); if (n > 0) { add(s, g, -n); sp += n; } }
   rep.spoiled = r2(sp);
@@ -519,7 +586,7 @@ function ageing(c, s, rep) {
     refitFace(c, s, p);
     if (!isAdult(p) && p.age >= 6 && school) p.schooled = true;
     if (!was && isAdult(p)) {
-      const n = (p.schooled ? 2 : 0) + 1;
+      const n = (p.schooled ? 2 + (has(s, "books") >= 1 ? 1 : 0) : 0) + 1;
       for (let i = 0; i < n; i++) { const k = i === 0 && p.calling ? p.calling : pick(s, SKILLS); p.sk[k] = Math.min(5, p.sk[k] + 1); }
       p.face = portraitFor(c, s, p);
       chron(s, `${fullName(p)} has grown up.`, "grown");
@@ -570,6 +637,14 @@ function marry(c, s, p, q, rep) {
   fx(s, { k: "wedding" }); s.stats.weddings++;
 }
 
+// fill {a} {b} {kid} {elder} {v} in story text with real villagers (given ones first, others picked at random)
+function fillNames(c, s, t, who) {
+  who = who || {}; const adults = s.people.filter(isAdult), kids = s.people.filter(p => !isAdult(p)), elders = adults.filter(p => p.age >= 50);
+  const a = who.a || (adults.length ? pick(s, adults) : null), b = who.b || (adults.length > 1 ? pick(s, adults.filter(p => p !== a)) : null);
+  const kid = who.kid || (kids.length ? pick(s, kids) : null), elder = who.elder || (elders.length ? pick(s, elders) : (adults.slice().sort((x, y) => y.age - x.age)[0] || null));
+  return String(t || "").replace(/\{a\}/g, a ? a.name : "someone").replace(/\{b\}/g, b ? b.name : "a neighbour").replace(/\{kid\}/g, kid ? kid.name : "a child")
+    .replace(/\{elder\}/g, elder ? elder.name : "the oldest settler").replace(/\{v\}/g, s.config.name);
+}
 function bonds(c, s, rep) {
   if (!opt(c, s, "bonds")) return;
   const adults = s.people.filter(isAdult);
@@ -579,8 +654,17 @@ function bonds(c, s, rep) {
     if (!near.length) continue;
     const q = pick(s, near);
     const sour = (tr(p, "gloomy") || tr(p, "stubborn") ? 0.5 : 0.3) - (tr(p, "cheerful") ? 0.15 : 0);
-    if (chance(s, sour)) { if (!p.feuds.includes(q.id)) { feud(s, p, q); log(s, `${p.name} and ${q.name} have fallen out.`, "feud"); } }
-    else if (!p.friends.includes(q.id)) { befriend(s, p, q); log(s, `${p.name} and ${q.name} have become friends.`, "friend"); }
+    const wb = q.job === p.job && bld(s, p.job), where = wb ? `at the ${bdef(c, wb).name.toLowerCase()}` : q.home === p.home ? "under the same roof" : "at work";
+    const FALL = [`argued over who works harder ${where}`, `a borrowed tool never came back`, `harsh words ${where}`, `a quarrel over the last of the bread`, `an old joke that went too far`, `who gets the warm spot by the fire`];
+    const LIKE = [`working side by side ${where}`, `sharing the load ${where}`, `long talks ${where}`, `a kindness when it was needed`, `laughing at the same jokes ${where}`];
+    if (chance(s, sour)) { if (!p.feuds.includes(q.id)) { feud(s, p, q, pick(s, FALL)); log(s, `${p.name} and ${q.name} have fallen out.`, "feud"); } }
+    else if (!p.friends.includes(q.id)) { befriend(s, p, q, pick(s, LIKE)); log(s, `${p.name} and ${q.name} have become friends.`, "friend"); }
+  }
+  // kept apart (different home and work), people on bad terms often make up
+  for (const p of adults) for (const id of p.feuds.slice()) {
+    const q = person(s, id); if (!q || p.id > q.id) continue;
+    const apart = p.home !== q.home && p.job !== q.job;
+    if (apart && chance(s, tr(p, "stubborn") || tr(q, "stubborn") ? 0.1 : 0.22)) { makeUp(s, p, q, "made up after some time apart"); log(s, `${p.name} and ${q.name} have made up.`, "friend"); if (rep && rep.lines) rep.lines.push(`🤝 ${p.name} and ${q.name} made up after some time apart.`); }
   }
 }
 
@@ -599,10 +683,10 @@ function stories(c, s, rep) {
     if (!a) continue;
     if ((st.fx === "friends" || st.fx === "feud") && !opt(c, s, "bonds")) continue;
     const job = (() => { const w = adults.filter(p => bld(s, p.job)); if (!w.length) return "builders"; const x = bld(s, pick(s, w).job); return bdef(c, x).name.toLowerCase() + " workers"; })();
-    const text = st.text.replace("{a}", a.name).replace("{b}", b ? b.name : "").replace("{job}", job);
+    const text = fillNames(c, s, st.text, { a, b }).replace(/\{job\}/g, job);
     const [kind, g, q] = st.fx.split(":");
-    if (kind === "friends") befriend(s, a, b);
-    else if (kind === "feud") feud(s, a, b);
+    if (kind === "friends") befriend(s, a, b, text);
+    else if (kind === "feud") feud(s, a, b, text);
     else if (kind === "childskill") { const k = pick(s, SKILLS); a.sk[k] = Math.min(5, a.sk[k] + 1); }
     else if (kind === "elderstories") for (const k of s.people.filter(p => !isAdult(p))) lift(s, k, 1, 2);
     else if (kind === "skillup") { const sk = jobSkill(c, s, a); if (sk) a.sk[sk] = Math.min(5, a.sk[sk] + 1); }
@@ -622,6 +706,16 @@ function moods(c, s, rep) {
   const adults = s.people.filter(isAdult);
   const ale = adults.length && has(s, "ale") >= adults.length * 0.5;
   if (ale) { add(s, "ale", -adults.length * 0.5); used(rep, "ale", adults.length * 0.5); }
+  // comfort goods (candles, furniture, toys, books): enough to go round lifts mood, and some get used up
+  const comfy = {};
+  for (const g of c.cards.goods) {
+    const cf = g.comfort; if (!cf || (cf.seasons && !cf.seasons.includes(season(s)))) continue;
+    const who = cf.kids ? s.people.filter(p => !isAdult(p)) : s.people; if (!who.length) continue;
+    const need = Math.ceil(who.length / cf.per);
+    if (has(s, g.id) >= need) { const u = r2(need * (cf.use != null ? cf.use : 1)); add(s, g.id, -u); used(rep, g.id, u); comfy[g.id] = cf; }
+  }
+  const placeMood = s.blds.filter(isDone).reduce((t, b) => t + ((bdef(c, b) || {}).mood || 0), 0);
+  const kidMood = s.blds.filter(isDone).reduce((t, b) => Math.max(t, (bdef(c, b) || {}).kidMood || 0), 0);
   const cheerHomes = new Set(s.people.filter(p => tr(p, "cheerful") && p.home).map(p => p.home));
   for (const p of s.people) {
     let m = 6;
@@ -629,7 +723,9 @@ function moods(c, s, rep) {
     if (tr(p, "gloomy")) m -= 1;
     if (p.home && cheerHomes.has(p.home) && !tr(p, "cheerful")) m += 1;
     const h = p.home && bld(s, p.home);
-    if (!h) m -= 2; else if (h.t === "shelter") m -= 1; else if (h.t === "stonehouse") m += 1;
+    if (!h) m -= 2; else if (h.t === "shelter") m -= 1; else m += (bdef(c, h) || {}).homeMood || 0;
+    m += placeMood + nearMood(c, s, p) + (isAdult(p) ? 0 : kidMood);
+    for (const cf of Object.values(comfy)) if (!cf.kids || !isAdult(p)) m += cf.mood;
     if (p.hunger) m -= 3;
     if (p.cold >= 1) m -= 2; else if (p.cold) m -= 1;
     if (p.sick) m -= 2; else if (p.hurt) m -= 1;
@@ -747,7 +843,7 @@ function startEvents(c, s) {
     s.cards.push(prepEvent(c, s, id));
   }
   // once the keep stands, raiders come to test it (the last chapter needs a raid driven off)
-  if (s.chapter === 4 && hasBuilt(s, "keep") && !s.stats.repelled && opt(c, s, "raiders") > 0 && season(s) !== 3 && !s.cards.some(x => x.id === "raiders") && chance(s, 0.5)) {
+  if (s.chapter === 4 && hasBuilt(s, "keep") && !s.stats.repelled && !(s.monsters || []).some(m => m.k === "wyvern") && !(s.omen && s.omen.k === "wyvern") && opt(c, s, "raiders") > 0 && season(s) !== 3 && !s.cards.some(x => x.id === "raiders") && chance(s, s.config.diff === "gentle" ? 0.8 : 0.5)) {
     s.cards = [prepEvent(c, s, "raiders", true)].concat(s.cards.filter(x => ix(c).ev[x.id].kind !== "threat"));
   }
   dealHand(c, s);
@@ -760,7 +856,7 @@ function prepEvent(c, s, id, keepTest) {
   const e = ix(c).ev[id], card = { id, text: e.text, choices: e.choices.map(x => x.k), out: "" };
   if (id === "raiders") { card.str = raidStrength(c, s); card.def = defence(c, s);
     // the keep's test: a band the keep can beat if everyone stands together
-    if (keepTest) { card.test = true; if (card.str > card.def * 0.9) card.str = Math.max(4, Math.round(card.def * 0.9)); card.text += " They have come to test the new keep. Stand together and the keep will hold."; } card.text += hasBuilt(s, "tower") ? ` The watchtower saw them coming: about ${card.str} strong against your ${Math.round(card.def)}.` : ""; }
+    if (keepTest) { card.test = true; const cap = s.config.diff === "gentle" ? 0.9 : 1.1; if (card.str > card.def * cap) card.str = Math.max(4, Math.round(card.def * cap)); card.text += card.str <= card.def ? " They have come to test the new keep. Stand together and the keep will hold." : " They have come to test the new keep. It will be close: more guards would help."; } card.text += hasBuilt(s, "tower") ? ` The watchtower saw them coming: about ${card.str} strong against your ${Math.round(card.def)}.` : ""; }
   if (id === "wedding") card.pair = weddingPair(s);
   if (id === "cavein") { const m = s.people.filter(p => { const b = bld(s, p.job); return b && b.t === "mine"; }); card.who = pick(s, m).id; card.text = `Part of the mine has fallen in, and ${person(s, card.who).name} is trapped.`; }
   if (id === "wanderer") { card.text += ""; }
@@ -832,7 +928,7 @@ function resolveEvent(c, s, card, k) {
     case "cough": {
       const share = k === "close" ? 0.12 : 0.3; if (k === "close") M.halfwork = 1;
       const names = [];
-      for (const p of s.people) { if (p.sick) continue; let ch = share * (tr(p, "hardy") ? 0.5 : 1) * (tr(p, "sickly") ? 2 : 1) * (hasBuilt(s, "well") ? 0.75 : 1); if (chance(s, ch)) { p.sick = 2; names.push(p.name); } }
+      for (const p of s.people) { if (p.sick) continue; let ch = share * (tr(p, "hardy") ? 0.5 : 1) * (tr(p, "sickly") ? 2 : 1) * (hasBuilt(s, "well") ? 0.75 : 1) * s.blds.filter(isDone).reduce((t, b) => t * ((bdef(c, b) || {}).sickLess || 1), 1); if (chance(s, ch)) { p.sick = 2; names.push(p.name); } }
       say(`${k === "close" ? "The houses were shut up and work slowed to half. " : ""}${names.length ? names.length + " fell ill: " + names.slice(0, 6).join(", ") + (names.length > 6 ? "…" : "") : "Nobody fell ill"}.`);
       break;
     }
@@ -1132,7 +1228,7 @@ resolveEvent = function (c, s, card, k) {
 const _kill0 = kill;
 kill = function (c, s, p, why) {
   if (!s.people.includes(p)) return;
-  s.graves = (s.graves || []).concat({ name: fullName(p), first: p.name, face: p.face, age: Math.floor(p.age), why: why || "", turn: s.turn, kid: !isAdult(p) });
+  s.graves = (s.graves || []).concat({ id: p.id, name: fullName(p), first: p.name, face: p.face, age: Math.floor(p.age), why: why || "", turn: s.turn, kid: !isAdult(p) });
   _kill0(c, s, p, why);
 };
 // each season: the hostage may come home; a forgiven thief may steal again; seed grain eaten means thin fields
@@ -1169,6 +1265,122 @@ function medalOf(c, s) {
   return { id: "bronze", emoji: "🥉", name: "Bronze" };
 }
 
+// ---- stories on events (2026-11-21): a 3-line story before the choice, a short "after" story about what it did ----
+// Events marked "generic" are written entirely in cards.json: their choices carry a "do" effect (gain, cost, mood,
+// hurt, sick, join, skill, odds) and an "after" story, so new events need no code.
+function pickNames(s, card) {
+  const adults = s.people.filter(isAdult), kids = s.people.filter(p => !isAdult(p)), elders = adults.filter(p => p.age >= 50);
+  const a = (card.who && person(s, card.who)) || (adults.length ? pick(s, adults) : null);
+  const b = adults.filter(p => p !== a).length ? pick(s, adults.filter(p => p !== a)) : null;
+  const kid = kids.length ? pick(s, kids) : null, elder = elders.length ? pick(s, elders) : adults.slice().sort((x, y) => y.age - x.age)[0] || null;
+  return { a: a && a.id, b: b && b.id, kid: kid && kid.id, elder: elder && elder.id };
+}
+function namesOf(s, card) { const n = card.names || {}, P = id => id && person(s, id); return { a: P(n.a), b: P(n.b), kid: P(n.kid), elder: P(n.elder) }; }
+const _eventOk1 = eventOk;
+eventOk = function (c, s, e) {
+  if (e.generic) {
+    if (!e.seasons.includes(season(s))) return false;
+    if (e.minYear && year(s) < e.minYear) return false;
+    if (e.needs && !hasBuilt(s, e.needs)) return false;
+    if (s.people.filter(isAdult).length < 2) return false;
+    return true;
+  }
+  return _eventOk1(c, s, e);
+};
+const _prepEvent1 = prepEvent;
+prepEvent = function (c, s, id, keepTest) {
+  const card = _prepEvent1(c, s, id, keepTest), e = ix(c).ev[id];
+  if (e && e.story) { card.names = pickNames(s, card); card.story = fillNames(c, s, e.story.join("\n"), namesOf(s, card)); }
+  if (e && e.generic) card.text = "";
+  return card;
+};
+function applyDo(c, s, d, nm) {
+  if (!d) return { out: [] };
+  if (d.odds) {
+    let r = rnd(s), sub = d.odds[d.odds.length - 1][1];
+    for (const [p, x] of d.odds) { if (r < p) { sub = x; break; } r -= p; }
+    return applyDo(c, s, sub, nm);
+  }
+  const out = [], G = ix(c).good;
+  for (const [g, n] of Object.entries(d.gain || {})) if (G[g] && n > 0) { add(s, g, n); out.push(`+${n} ${G[g].name.toLowerCase()}`); }
+  for (const [g, n] of Object.entries(d.cost || {})) if (G[g]) { const m = Math.min(n, Math.floor(has(s, g))); if (m > 0) { add(s, g, -m); out.push(`−${m} ${G[g].name.toLowerCase()}`); } }
+  if (d.mood) { for (const p of s.people) lift(s, p, d.mood, 1); out.push(d.mood > 0 ? "everyone is happier" : "spirits are low"); }
+  for (let i = 0; i < (d.hurt || 0); i++) { const p = someone(s, q => isAdult(q) && !q.hurt && !q.sick); if (p) { hurt(c, s, p, false); out.push(`${p.name} was hurt`); } }
+  for (let i = 0; i < (d.sick || 0); i++) { const p = someone(s, q => !q.sick && !(tr(q, "hardy") && chance(s, 0.5))); if (p) { p.sick = 2; out.push(`${p.name} fell ill`); } }
+  for (let i = 0; i < (d.join || 0); i++) { const p = makePerson(c, s, { age: 18 + Math.floor(rnd(s) * 25) }); chron(s, `${fullName(p)} came to the valley and stayed.`, "arrive"); out.push(`${p.name} ${p.fam} joins the village`); }
+  if (d.skill && SKILLS.includes(d.skill)) { const p = nm.a || someone(s, isAdult); if (p) { p.sk[d.skill] = Math.min(5, (p.sk[d.skill] || 0) + 1); out.push(`${p.name} got better at ${d.skill}`); } }
+  return { out, after: d.after };
+}
+const _resolveEvent2 = resolveEvent;
+resolveEvent = function (c, s, card, k) {
+  const e = ix(c).ev[card.id];
+  if (e && e.generic) {
+    const ch = (e.choices || []).find(x => x.k === k), nm = namesOf(s, card);
+    const r = applyDo(c, s, ch ? ch.do : e.do, nm);
+    card.out = r.out.length ? r.out.join(", ").replace(/^./, m => m.toUpperCase()) + "." : "";
+    const aft = r.after || (ch ? ch.after : e.after);
+    if (aft) card.after = fillNames(c, s, [].concat(aft).join("\n"), nm);
+    log(s, `${e.name}: ${card.out || "nothing much changed"}`, "event");
+    return;
+  }
+  _resolveEvent2(c, s, card, k);
+  const aft = e && e.after && (e.after[k || "_"] || (k == null ? e.after._ : null));
+  if (aft) card.after = fillNames(c, s, [].concat(aft).join("\n"), namesOf(s, card));
+};
+// the new events share the deck without crowding out the old ones: raiders (the last chapter needs one driven off)
+// and the harvest festival must still come up about as often as before
+const _eventWeight1 = eventWeight;
+eventWeight = function (c, s, e) {
+  let w = _eventWeight1(c, s, e);
+  if (e.generic) w *= 0.6;
+  if (e.id === "raiders") w *= s.chapter === 4 && !s.stats.repelled ? 2.2 : 1.5;
+  return w;
+};
+
+// ---- the founders who keep coming back (2026-11-25) ----
+// Every village starts with three people the stories return to: an elder who made the crossing, a child, and a rival
+// (the one who argues). Events and chapter pages name them while they live, and the ending says what became of them.
+function foundCast(c, s, cps) {
+  const fam = cps.length ? cps[0][0].fam : pick(s, c.game.names.fam);
+  const el = makePerson(c, s, { age: 54 + Math.floor(rnd(s) * 6), fam });
+  el.role = "elder";
+  const kids = s.people.filter(p => !isAdult(p)), others = s.people.filter(p => isAdult(p) && p !== el && p.fam !== fam);
+  const kid = kids.slice().sort((x, y) => x.age - y.age)[0] || null; if (kid) kid.role = "child";   // the youngest: a child for longest
+  const rv = others.find(p => tr(p, "stubborn") || tr(p, "gloomy")) || (others.length ? pick(s, others) : null); if (rv) rv.role = "rival";
+  s.cast = { elder: el.id, child: kid ? kid.id : null, rival: rv ? rv.id : null };
+  s.castFate = {};
+}
+const castP = (s, role) => { const id = (s.cast || {})[role]; return id ? person(s, id) : null; };
+// remember how each of them left the story
+const _removePerson1 = removePerson;
+removePerson = function (c, s, p, how) {
+  if (s.cast && p.role && s.cast[p.role] === p.id) s.castFate = Object.assign({}, s.castFate, { [p.role]: { how, turn: s.turn, age: Math.floor(p.age), name: fullName(p), first: p.name } });
+  _removePerson1(c, s, p, how);
+};
+// stories name the founders when they can
+const _pickNames1 = pickNames;
+pickNames = function (s, card) {
+  const n = _pickNames1(s, card), el = castP(s, "elder"), kid = castP(s, "child"), rv = castP(s, "rival");
+  if (el && n.a !== el.id) n.elder = el.id;
+  if (kid && !isAdult(kid) && n.a !== kid.id && chance(s, 0.7)) n.kid = kid.id;
+  if (rv && n.a !== rv.id && chance(s, 0.4)) n.b = rv.id;
+  return n;
+};
+const _fillNames1 = fillNames;
+fillNames = function (c, s, t, who) {
+  who = Object.assign({}, who || {});
+  const el = castP(s, "elder"); if (!who.elder && el) who.elder = el;
+  const rv = castP(s, "rival");
+  return _fillNames1(c, s, String(t || "").replace(/\{rival\}/g, rv ? rv.name : "{b}"), who);
+};
+// the paragraph on a chapter's page
+function chapterStory(c, s, ch) {
+  if (!ch || !ch.story) return "";
+  const kid = castP(s, "child"), who = { kid: kid && !isAdult(kid) ? kid : null };
+  const text = [].concat(ch.story).join(" ");
+  return fillNames(c, s, text, who);
+}
+
 
 // ---- founding, the season, goals ----
 R.newGame = function (c, seed) {
@@ -1189,9 +1401,10 @@ function found(c, s, a) {
   s.config.opts = opts;
   s.config.preset = c.game.presets[a.preset] ? a.preset : "custom";
   s.config.diff = g.difficulty[a.diff] ? a.diff : "standard";
-  s.config.mode = a.mode === "challenge" ? "challenge" : "endless";
+  s.config.mode = a.mode === "challenge" || a.mode === "short" ? a.mode : "endless";
   s.config.pace = a.pace === 2 ? 2 : 1;   // cards played each season
-  if (s.config.mode === "challenge") s.config.years = CHALLENGE_YEARS;
+  if (s.config.mode === "challenge") s.config.years = (c.game.difficulty[s.config.diff] || {}).years || CHALLENGE_YEARS;   // Gentle gives two more years
+  if (s.config.mode === "short") { s.config.years = SHORT_YEARS; s.config.chapters = SHORT_CHAPTERS; }   // a short story: 3 chapters, 6 years, an ending
   s.config.name = String(a.name || "Emberfold").replace(/[<>]/g, "").trim().slice(0, 30) || "Emberfold";
   const d = g.difficulty[s.config.diff];
   // the people who came over the pass
@@ -1202,10 +1415,11 @@ function found(c, s, a) {
     const fam = pick(s, g.names.fam.filter(f => !s.people.some(p => p.fam === f)));
     const age = 20 + Math.floor(rnd(s) * 18);
     const a1 = makePerson(c, s, { sex: "f", age: age + Math.floor(rnd(s) * 5) - 2, fam }), b1 = makePerson(c, s, { sex: "m", age: age + Math.floor(rnd(s) * 5) - 2, fam });
-    if (st === 0 && i === 1) { b1.fam = pick(s, g.names.fam); a1.fam = b1.fam === a1.fam ? a1.fam : pick(s, g.names.fam); }
+    if (st === 0 && i === 1) { b1.fam = pick(s, g.names.fam); a1.fam = b1.fam === a1.fam ? a1.fam : pick(s, g.names.fam); a1.face = portraitFor(c, s, a1); b1.face = portraitFor(c, s, b1); }   // two strangers: their own looks
     else { a1.spouse = b1.id; b1.spouse = a1.id; cps.push([a1, b1]); }
   }
   for (let i = 0; i < kids; i++) { const [m, f] = cps[i % cps.length]; makePerson(c, s, { age: 4 + Math.floor(rnd(s) * 9), fam: m.fam, parents: [m.id, f.id] }); }
+  foundCast(c, s, cps);
   // the cart
   const mult = [1.5, 1, 0.6][opt(c, s, "cart")] * d.cart * (st === 2 ? 1.6 : st === 0 ? 0.6 : 1);
   for (const [k, n] of Object.entries(g.start.cart)) add(s, k, Math.round(n * mult));
@@ -1220,7 +1434,9 @@ function found(c, s, a) {
   s.card = null; s.seen = [{ id: "founding", text: "The founders crest the pass and see the valley for the first time.", out: "" }];
 }
 
-const CHALLENGE_YEARS = 12;
+const CHALLENGE_YEARS = 12, SHORT_YEARS = 6, SHORT_CHAPTERS = 3;
+// how many chapters this village plays to an ending (a short story stops after three)
+const chapterGoal = (c, s) => s.config.mode === "short" ? (s.config.chapters || SHORT_CHAPTERS) : c.game.chapters.length;
 // the village score: people, chapters, milestones, and (in a challenge) every season to spare when the last chapter is done
 function scoreOf(c, s) {
   const parts = [["People", s.people.length, 10], ["Chapters done", s.chapter, 150], ["Milestones", s.miles.length, 50]];
@@ -1296,9 +1512,9 @@ function resolveSeason(c, s) {
       rep.lines.push(`⚠️ ${s.config.name} is falling apart: ${n} people left of ${s.peak} at its biggest. ${s.crumble === 1 ? `Get back to ${floor} within two seasons` : `This is the last season to get back to ${floor}`}, or the families will give up and leave.`);
     } else s.crumble = 0;
   }
-  if (s.config.mode === "challenge" && !s.result && s.turn >= s.config.years * 4) {
+  if ((s.config.mode === "challenge" || s.config.mode === "short") && !s.result && s.turn >= s.config.years * 4) {
     s.result = { won: false, turn: s.turn }; s.result.score = scoreOf(c, s).total;
-    chron(s, `The ${s.config.years} years of the challenge are over: ${s.chapter} of 5 chapters done. Score ${s.result.score}.`, "timeup");
+    chron(s, s.config.mode === "short" ? `${s.config.years} years have passed: ${s.chapter} of ${chapterGoal(c, s)} chapters done.` : `The ${s.config.years} years of the challenge are over: ${s.chapter} of 5 chapters done. Score ${s.result.score}.`, "timeup");
     fx(s, { k: "timeup" });
   }
   if (season(s) === 0) chron(s, `Year ${year(s)} began with ${s.people.length} people.`, "year");
@@ -1314,6 +1530,11 @@ function goals(c, s) {
     chron(s, `Chapter done: ${ch.name}.`, "chapter"); fx(s, { k: "chapter", id: ch.id });
     s.report.lines.push(`Chapter done: ${ch.name}!${opt(c, s, "chapters") === 0 && s.chapter < c.game.chapters.length ? " New buildings are open." : ""}`);
     if (s.chapter < c.game.chapters.length) chapterGift(c, s, ch, s.report);
+    s.report.chapter = { i: s.chapter - 1, id: ch.id, story: chapterStory(c, s, ch) };
+    if (s.config.mode === "short" && s.chapter >= chapterGoal(c, s) && !s.result) {
+      s.result = { won: true, turn: s.turn, short: true }; s.result.score = scoreOf(c, s).total;
+      chron(s, `${s.config.name} came through its first ${chapterGoal(c, s)} chapters in ${lasted(s)}.`, "won"); fx(s, { k: "won" });
+    }
     if (s.chapter >= c.game.chapters.length && s.config.mode === "challenge" && !s.result) {
       s.result = { won: true, turn: s.turn }; const md = medalOf(c, s); if (md) s.result.medal = md.id;
       s.result.score = scoreOf(c, s).total;
@@ -1482,18 +1703,21 @@ function dealHand(c, s) {
   let adv = [];
   try { v.forecast = forecast(c, s); adv = advice(c, v); } catch { adv = []; }
   const hand = [], keys = new Set(); let urg = false; const HN = s.config.pace === 2 ? 5 : 3;   // two-card seasons deal five
-  const push = (cd, why) => { const k = cd.id + ":" + (cd.t || cd.k || cd.area || ""); if (keys.has(k) || hand.length >= 10) return; const x = Object.assign({}, cd, why ? { why } : {}, urg ? { urgent: true } : {}); if (!cardInfo(c, s, x).ok) return; keys.add(k); hand.push(x); };
+  let goal = false;   // a card that moves an open chapter goal along
+  const push = (cd, why) => { const k = cd.id + ":" + (cd.t || cd.k || cd.area || ""); if (keys.has(k) || hand.length >= 10) return; const x = Object.assign({}, cd, why ? { why } : {}, urg ? { urgent: true } : {}, goal ? { goal: true } : {}); if (!cardInfo(c, s, x).ok) return; keys.add(k); hand.push(x); };
   // what the advice asks for, turned into cards
   for (const a of adv) {
     if (hand.length >= HN - 1) break;
     const g = a.go || {};
-    urg = a.pri < 40;
+    urg = a.pri < 40; goal = a.pri >= 50 && a.pri < 60;
+    if (a.card) push(a.card, a.why);
     if (g.build) push({ id: "build", t: g.build }, a.why);
     else if (g.clear) push({ id: "clear", area: g.clear }, a.why);
     else if (g.bld) { const b = s.blds.find(x => x.k === g.bld); if (b && bdef(c, b).kind === "shop") push({ id: "rush", t: b.t }, a.why); else if (b && GOOD_PARTY[Object.keys(c.cards.gather[b.t] ? c.cards.gather[b.t][0] : {})[0]]) push({ id: "party", k: GOOD_PARTY[Object.keys(c.cards.gather[b.t][0])[0]] }, a.why); }
     const m = /needs \d+ ([a-z ]+?) \(/.exec(a.why || "");
     if (m) { const gid = Object.keys(ix(c).good).find(k => ix(c).good[k].name.toLowerCase() === m[1]); if (gid && GOOD_PARTY[gid]) push({ id: "party", k: GOOD_PARTY[gid] }, a.why); }
   }
+  goal = false;
   // food if it is getting low, firewood before winter
   const need = s.people.reduce((t, p) => t + eats(p), 0);
   urg = foodStock(c, s) < need * 1.2;
@@ -1518,7 +1742,7 @@ function dealHand(c, s) {
   // the guide's pick is marked, then the hand is shuffled so the useful card is not always first
   // how loud the guide is depends on the difficulty: always, only when it matters, or only in the first year
   const gm = dget(c, s, "guide", "urgent"), first = year(s) === 1;
-  const top = hand[0]; if (top && top.why && (gm === "always" || first || (gm === "urgent" && top.urgent))) top.tip = true;
+  const top = hand[0]; if (top && top.why && (gm === "always" || first || (gm === "urgent" && (top.urgent || top.goal)))) top.tip = true;
   hand.forEach((x, i) => { x.rank = i; });   // how much the village needs it (tests use this; the screen does not show it)
   s.hand = shuffle(s, hand.slice(0, HN));
 }
@@ -1607,8 +1831,9 @@ function peopleCards(c, s) {
   if (out.length) return out.slice(-1);   // a death comes first
   const wp = weddingPair(s); if (wp) out.push({ id: "wed", p: wp[0], q: wp[1] });
   const young = s.people.filter(p => isAdult(p) && p.age <= 26 && !p.sick);
-  if (young.length) { const a = pick(s, young); const sk = pick(s, SKILLS.filter(k => (a.sk[k] || 0) < 4)); if (sk) out.push({ id: "apprentice", p: a.id, sk }); }
-  const sad = s.people.filter(p => isAdult(p) && p.mood <= 4).sort((x, y) => x.mood - y.mood)[0]; if (sad) out.push({ id: "cheer", p: sad.id });
+  // (no one-person cards: the apprentice and 'someone is miserable' cards were dropped 2026-11-21, they wasted a card)
+  if (false) {if (young.length) { const a = pick(s, young); const sk = pick(s, SKILLS.filter(k => (a.sk[k] || 0) < 4)); if (sk) out.push({ id: "apprentice", p: a.id, sk }); } }
+  if (false) {const sad = s.people.filter(p => isAdult(p) && p.mood <= 4).sort((x, y) => x.mood - y.mood)[0]; if (sad) out.push({ id: "cheer", p: sad.id }); }
   const elder = s.people.filter(p => p.age >= 45).sort((x, y) => y.age - x.age)[0]; if (elder && s.people.filter(p => !isAdult(p)).length >= 2) out.push({ id: "tale", p: elder.id });
   return out;
 }
@@ -1656,7 +1881,7 @@ function checkStreak(c, s) {
   const r = s.report;
   const good = !(r.short > 0) && !r.coldHomes && !r.deaths.length && !(r.coatsShort > 0);
   s.streak = good ? (s.streak || 0) + 1 : 0;
-  if (good && s.streak === 3) r.lines.push("🔥 Three good seasons in a row: you get a fourth card while it lasts.");
+  if (good && s.streak === 3) r.lines.push("⭐ Three good seasons in a row: you get a fourth card while it lasts.");
   if (!good && r.turn > 0) r.lines.push("The good-season streak is broken.");
 }
 const _dealHand1 = dealHand;
@@ -1781,7 +2006,9 @@ dealHand = function (c, s) {
 };
 
 // ---- builders eat: raising a building costs rations, so building every season drains the stores ----
-const rations = (c, d, s) => Math.round(d.bp * dget(c, s, "rations", 0.5));
+// a chapter-goal building (hall, school, keep) is a whole-valley effort: on Gentle the neighbours feed its builders
+const GOAL_BLD = { 3: ["hall", "school"], 4: ["keep"] };
+const rations = (c, d, s) => Math.round(d.bp * dget(c, s, "rations", 0.5) * ((GOAL_BLD[s.chapter] || []).includes(d.id) ? (s.config.diff === "gentle" ? 0 : 1) : 1));
 function eatRations(c, s, n) {
   for (const g of c.game.foods) { if (n <= 0) break; const t = Math.min(has(s, g), n); if (t > 0) { add(s, g, -t); n -= t; } }
 }
@@ -1800,6 +2027,263 @@ playCard = function (c, s, cd) {
   if (n > 0) { eatRations(c, s, n); s.played.lines.push(`The builders ate ${n} food.`); }
 };
 
+
+// ---- monsters (2026-11-25): creatures from the wild parts of the valley ----
+// Signs first (tracks, a missing goat, howling), then the creature itself: it shows on the map, lurks in its area and
+// grows bolder each season it stays; autumn and winter nights are long, so it is stronger then. Each season it tests the
+// village's ward: defence (guards, walls, tools, grown-ups) plus what works against its kind (hunters for beasts, charms
+// for things of the dark, torches against all). Ward high enough: it slinks off. Too low: a night attack, a card with a
+// choice under pressure (beacons, bar the doors, send the hunters, leave the stores out). Nobody is ever lost without a
+// choice; a failed hunt can cost a founder. Gentle: weaker and rarer, and nobody can be lost in the first chapter.
+// Short stories have one monster arc (the bog troll, climax in chapter 3); the long game ends with a wyvern boss whose
+// defeat counts as the raid the last chapter asks for.
+const MON = c => c.game.monsters || {};
+const monOn = (c, s) => opt(c, s, "beasts") === 1 && !!c.game.monsters;
+const monHero = s => { for (const role of ["rival", "elder", "child"]) { const p = castP(s, role); if (p && isAdult(p) && !p.sick && !p.hurt && p.age < 62) return p; } return null; };
+function monStr(c, s, m) {
+  const M = MON(c)[m.k];
+  let st = (M.str + 1.2 * s.chapter + 0.25 * (year(s) - 1)) * dget(c, s, "monster", 1) + (m.bold || 0);
+  if (season(s) >= 2) st *= M.night || 1.2;            // long nights
+  if (m.boss) st *= 1.15;
+  return Math.round(st * 10) / 10;
+}
+function monWard(c, s, m) {
+  const M = MON(c)[m.k]; let w = defence(c, s);
+  if (M.flies) { for (const b of s.blds) if (isDone(b) && b.t === "palisade") w -= bdef(c, b).def; if (hasBuilt(s, "tower")) w += 3; }
+  if (M.beast) w += 1.5 * s.blds.filter(b => b.t === "hunter" && isDone(b)).reduce((t, b) => t + workersAt(s, b.k).filter(p => !p.sick).length, 0);
+  if (M.dark) w += Math.min(4, Math.floor(has(s, "charms")));
+  if ((m.torch || 0) > s.turn) w += M.fire || 4;
+  return Math.round(w * 10) / 10;
+}
+const SEASON_NIGHT = ["spring", "summer", "autumn", "winter"];
+const safeNow = (c, s) => s.config.diff === "gentle" && s.chapter === 0;   // Gentle, first chapter: nobody can be lost or hurt
+function monLine(s, t) { if (s.report) s.report.lines.push("⚔️ " + t); }
+function monCardBase(c, s, m, id, extra) {
+  const M = MON(c)[m.k], card = Object.assign({ id, m: m.k, out: "", text: "", area: m.area }, extra || {});
+  card.names = pickNames(s, card);
+  const hero = monHero(s); if (hero) card.hero = hero.id;
+  card.str = monStr(c, s, m); card.ward = monWard(c, s, m); card.tip = M.tip; card.boss = !!m.boss;
+  return card;
+}
+// which monster may come now
+function monPick(c, s) {
+  if (s.config.mode === "short") return s.chapter >= 1 && s.chapter < 3 && !(s.monFate || {}).troll ? "troll" : null;
+  const se = season(s);
+  if (s.chapter === 4 && !(s.monFate || {}).wyvern && !(s.monSeen || {}).wyvern) return "wyvern";      // the boss of the last chapter
+  const list = Object.entries(MON(c)).filter(([k, M]) => !M.boss && s.chapter >= M.chapter && (!M.seasons || M.seasons.includes(se)));
+  if (!list.length) return null;
+  return weighted(s, list.map(([k, M]) => [k, (M.weight || 1) * (s.chapter >= M.chapter + 2 ? 0.5 : 1)]));
+}
+// signs one season ahead, then the arrival (the first time each kind comes, it has a story card)
+function monSpawn(c, s, cards) {
+  if (!monOn(c, s) || s.turn < 3) return;
+  s.monsters = s.monsters || [];
+  if (s.omen) {
+    const o = s.omen; s.omen = null;
+    if (s.monsters.some(m => m.k === o.k)) return;
+    const M = MON(c)[o.k], m = { k: o.k, area: o.area, since: s.turn, bold: 0, raids: 0, torch: 0, boss: !!M.boss || (s.config.mode === "short" && o.k === "troll") };
+    s.monsters.push(m); s.monsterAt = s.turn;
+    const first = !(s.monSeen || {})[o.k]; s.monSeen = Object.assign({}, s.monSeen, { [o.k]: s.turn });
+    chron(s, first ? `${M.name} came out of ${ix(c).area[o.area].name}.` : `${M.name} came back.`, "monster");
+    if (first) {
+      const card = monCardBase(c, s, m, "monster", { choices: ["torches", "hunt", "wait"], first: true });
+      card.story = fillNames(c, s, M.story.join("\n"), namesOf(s, card));
+      card.labels = { hunt: card.hero ? `${person(s, card.hero).name} leads a hunt` : "Hunt it down", torches: `Torches all round (−${M.torchCost || 6} firewood)`, wait: "Bar the doors and wait" };
+      card.sugg = monBotFirst(c, s, m, card); cards.push(card);
+    } else monLine(s, `${M.emoji} ${M.back} Strength ${monStr(c, s, m)} against your ward ${monWard(c, s, m)}.`);
+    return;
+  }
+  const cap = s.config.diff === "harsh" ? 2 : 1, boss = monPick(c, s) === "wyvern" && s.config.mode !== "short";
+  if (s.monsters.length >= cap || (s.monsterAt && s.turn - s.monsterAt < (boss ? 2 : 4))) return;
+  if (boss && s.monsters.length) return;
+  const k = monPick(c, s); if (!k) return;
+  const M = MON(c)[k];
+  let p = [0.08, 0.12, 0.14, 0.16, 0.18][Math.min(4, s.chapter)] * dget(c, s, "monsterOdds", 1) * (season(s) === 3 ? 1.3 : 1);
+  if (s.config.mode === "short") p = !(s.monSeen || {}).troll ? (s.turn >= 6 ? 0.45 : 0) : 0.2;
+  if (M.boss) p = 1;
+  if (!chance(s, p)) return;
+  s.omen = { k, turn: s.turn, area: pick(s, M.areas) };
+  monLine(s, `${M.emoji} ${fillNames(c, s, pick(s, M.signs), {})}`);
+  s.monsterAt = s.turn;
+}
+// the hunt: the odds come from the ward against the monster's strength, plus a founder who leads it
+function huntOdds(c, s, m, heroId) { const hero = heroId && person(s, heroId); return clamp(0.5 + (monWard(c, s, m) + (hero ? 3 : 0) - monStr(c, s, m)) * 0.07, 0.2, 0.9); }
+function monGone(c, s, m, how, by) {
+  const M = MON(c)[m.k]; s.monsters = (s.monsters || []).filter(x => x !== m);
+  // its hunt and torch cards leave the hand with it
+  if (s.hand) s.hand = s.hand.map(x => (x.id === "mhunt" || x.id === "mtorch") && x.m === m.k ? (["meat", "fish", "wood", "stone"].map(k => ({ id: "party", k })).find(p => !s.hand.some(y => y.id === "party" && y.k === p.k)) || { id: "rest" }) : x);
+  s.monFate = Object.assign({}, s.monFate, { [m.k]: { how, turn: s.turn, by: by ? by.name : "" } });
+  if (how === "slain" || how === "driven") {
+    if (M.boss && s.chapter === 4) s.stats.repelled++;        // the wyvern beaten counts as the raid driven off
+  }
+  if (how === "slain") {
+    s.stats.slain = (s.stats.slain || 0) + 1;
+    for (const [g, n] of Object.entries(M.loot || {})) add(s, g, n);
+    for (const p of s.people) lift(s, p, 1, 2);
+    if (by && !tr(by, "timid") && !tr(by, "brave")) by.traits = by.traits.concat("brave");
+    chron(s, `${by ? by.name + " led the hunt that killed" : "The village killed"} ${M.the}.`, "monster");
+    fx(s, { k: "milestone" });
+  } else if (how === "driven") chron(s, `${M.The} was driven off.`, "monster");
+}
+// someone taken in the night: a grave with a story
+function taken(c, s, m, p) {
+  const M = MON(c)[m.k], when = SEASON_NIGHT[season(s)];
+  kill(c, s, p, `taken by ${M.the} on a ${when} night`);
+  const g = (s.graves || [])[s.graves.length - 1]; if (g && g.id === p.id) g.story = fillNames(c, s, M.grave, { a: p });
+  for (const q of s.people) lift(s, q, -1, 2);
+}
+function huntIt(c, s, m, heroId, rep, night) {
+  const M = MON(c)[m.k], hero = heroId && person(s, heroId), odds = huntOdds(c, s, m, heroId);
+  const r = rnd(s), roll = 100 - Math.min(99, Math.floor(r * 100));
+  if (r < odds) { monGone(c, s, m, "slain", hero); rep.push(`${hero ? hero.name + " led the hunt. " : ""}${M.slain}`); return { roll, good: true, need: 101 - Math.round(odds * 100) }; }
+  m.bold = (m.bold || 0) + 1;
+  const p = safeNow(c, s) ? null : (hero && chance(s, 0.6) ? hero : someone(s, q => isAdult(q) && !q.sick && !q.hurt));
+  const gap = monStr(c, s, m) - monWard(c, s, m);
+  if (p && night && gap > 2 && chance(s, dget(c, s, "taken", 0.15))) { rep.push(`The hunt went wrong in the dark. ${p.name} did not come back.`); taken(c, s, m, p); }
+  else { if (p) hurt(c, s, p, false); rep.push(`The hunt failed: ${M.the} got away${p ? `, and ${p.name} was hurt` : ""}. It is bolder now.`); }
+  return { roll, good: false, need: 101 - Math.round(odds * 100) };
+}
+function monSteal(c, s, m, mult) {
+  const M = MON(c)[m.k], share = (s.config.diff === "gentle" ? 0.06 : 0.14) * (M.steals || 1) * mult, cap = Math.round((8 + 5 * s.chapter) * mult);
+  let left = cap; const lost = {};
+  for (const list of [M.takes || c.game.foods, c.game.foods]) {
+    for (const g of list) { if (left <= 0) break; const n = Math.min(left, Math.floor(has(s, g) * share)); if (n > 0) { add(s, g, -n); lost[g] = (lost[g] || 0) + n; left -= n; } }
+    if (Object.keys(lost).length) break;
+  }
+  return lost;
+}
+// each season: every monster tests the village. Strong enough: it slinks off. Not: a night attack card.
+function monTurn(c, s, cards) {
+  if (!monOn(c, s)) { s.monsters = []; s.omen = null; return; }
+  for (const m of (s.monsters || []).slice()) {
+    const M = MON(c)[m.k];
+    if (m.since === s.turn) continue;
+    if (s.config.mode === "short" && s.chapter >= 3) { monGone(c, s, m, "gone"); monLine(s, `${M.emoji} ${M.leaves}`); continue; }
+    const str = monStr(c, s, m), ward = monWard(c, s, m);
+    if (M.dark && has(s, "charms") >= 1) add(s, "charms", -1);
+    if (ward >= str && !m.boss) { monGone(c, s, m, "driven"); monLine(s, `${M.emoji} ${M.driven} (your ward ${ward} against its ${str})`); for (const p of s.people) lift(s, p, 1, 1); continue; }
+    if (m.raids >= (M.stay || 2) + (m.boss ? 1 : 0)) { monGone(c, s, m, "left"); monLine(s, `${M.emoji} ${M.leaves}`); continue; }
+    m.raids++; s.nights = (s.nights || 0) + 1;
+    const card = monCardBase(c, s, m, "monster", { night: true, choices: ["beacons", "bar", "hunters", "stores"] });
+    card.story = fillNames(c, s, (m.boss && M.bossAttack ? M.bossAttack : M.attack || []).join("\n"), namesOf(s, card));
+    card.labels = { beacons: `Light the beacons (−8 firewood)`, bar: "Bar the doors", hunters: card.hero ? `Send the hunters: ${person(s, card.hero).name} leads` : "Send the hunters", stores: "Leave the stores out for it" };
+    card.sugg = monBotNight(c, s, m, card); cards.push(card);
+  }
+}
+// how the helper (and the 👉 on the card) would answer
+function monBotFirst(c, s, m) { const M = MON(c)[m.k]; return huntOdds(c, s, m, monHero(s) && monHero(s).id) >= 0.7 ? "hunt" : has(s, "firewood") >= (M.torchCost || 6) + 10 ? "torches" : "wait"; }
+function monBotNight(c, s, m) {
+  const str = monStr(c, s, m), ward = monWard(c, s, m), hero = monHero(s);
+  if (has(s, "firewood") >= 16 && ward + 6 >= str) return "beacons";
+  if (huntOdds(c, s, m, hero && hero.id) >= 0.7) return "hunters";
+  if (!m.boss && foodStock(c, s) > s.people.length * 4) return "stores";
+  if (m.boss && huntOdds(c, s, m, hero && hero.id) >= 0.45) return "hunters";
+  return "bar";
+}
+const _botChoiceM = botChoice;
+botChoice = function (c, s) { if (s.card && s.card.id === "monster" && s.card.sugg) return s.card.sugg; return _botChoiceM(c, s); };
+// hook into the season: after the usual events are drawn, monsters test the village and new ones show their signs
+const _startEvents1 = startEvents;
+startEvents = function (c, s) {
+  _startEvents1(c, s);
+  if (s.over) return;
+  const cards = [];
+  monTurn(c, s, cards); monSpawn(c, s, cards);
+  if (cards.length) {
+    s.cards = cards.concat(s.cards); s.card = s.cards[0]; s.step = "event"; fx(s, { k: "card", id: "monster" });
+    dealHand(c, s);
+  }
+};
+const _resolveEvent3 = resolveEvent;
+resolveEvent = function (c, s, card, k) {
+  if (card.id !== "monster") return _resolveEvent3(c, s, card, k);
+  const m = (s.monsters || []).find(x => x.k === card.m), M = MON(c)[card.m] || {}, rep = [];
+  if (!m) { card.out = "It had already gone."; return; }
+  const after = key => { const a = (M.after || {})[key]; if (a) card.after = fillNames(c, s, [].concat(a).join("\n"), namesOf(s, card)); };
+  if (k === "hunt" || k === "hunters") { const r = huntIt(c, s, m, card.hero, rep, k === "hunters"); after(r.good ? "slain" : "failed"); card.roll = r.roll; card.good = r.good; }
+  else if (k === "torches") {
+    const n = Math.min(M.torchCost || 6, Math.floor(has(s, "firewood")));
+    if (n < (M.torchCost || 6) / 2) { rep.push(`There was not enough firewood for torches. Doors barred instead. ${M.The} is still out there.`); after("wait"); }
+    else { add(s, "firewood", -n); m.torch = s.turn + 3; rep.push(`Torches burn round the village for three seasons (−${n} firewood): +${M.fire || 4} ward.`); after("torches"); }
+  } else if (k === "wait") { rep.push(`Doors barred. ${M.The} is still out there.`); after("wait"); }
+  else if (k === "beacons") {
+    const n = Math.min(8, Math.floor(has(s, "firewood"))); add(s, "firewood", -n);
+    const ward = monWard(c, s, m) + (M.fire || 4) * (n / 8) + 2, str = monStr(c, s, m);
+    if (ward >= str) { monGone(c, s, m, "driven"); rep.push(`The beacons blazed all night (−${n} firewood). ${M.driven}`); after("beacons"); }
+    else { const lost = monSteal(c, s, m, 0.5); m.bold++; rep.push(`The beacons were not enough (${Math.round(ward)} against ${str}). It ${M.verb} and took ${lostText(c, lost)}.`); after("bar"); }
+  } else if (k === "bar") {
+    const lost = monSteal(c, s, m, 1.3); m.bold++;
+    for (const p of s.people) lift(s, p, -1, 1);
+    const gap = monStr(c, s, m) - monWard(c, s, m), p = !safeNow(c, s) && gap > 3 && chance(s, 0.3) ? someone(s, q => isAdult(q) && !q.sick && !q.hurt) : null;
+    if (p && gap > 4 && chance(s, dget(c, s, "taken", 0.15) * 2)) { rep.push(`In the dark, ${p.name} went out to the animals and did not come back.`); taken(c, s, m, p); }
+    else if (p) hurt(c, s, p, false);
+    rep.push(`Nobody slept. By morning it had taken ${lostText(c, lost)}${p && s.people.includes(p) ? `, and ${p.name} was hurt going out to the animals` : ""}.`); after("bar");
+  } else if (k === "stores") {
+    const lost = monSteal(c, s, m, 2.2); monGone(c, s, m, "fed");
+    rep.push(`Food left out on the green: ${lostText(c, lost)}. It ate, and went back to ${ix(c).area[m.area].name}.`); after("stores");
+  }
+  card.out = rep.join(" "); log(s, card.out, "event");
+};
+// the season cards: while a monster is about, the hand offers a hunt (and sometimes torches)
+const _cardInfoM = cardInfo;
+cardInfo = function (c, s, cd) {
+  if (cd.id !== "mhunt" && cd.id !== "mtorch") return _cardInfoM(c, s, cd);
+  const m = (s.monsters || []).find(x => x.k === cd.m), M = MON(c)[cd.m] || { name: "creature", the: "the creature", emoji: "👹" };
+  if (cd.id === "mtorch") return { title: `Torches against ${M.the}`, emoji: "🔥", cost: { firewood: M.torchCost || 6 }, gain: [`Torches burn all round for three seasons: +${M.fire || 4} ward`], why: M.tip, ok: !!m && has(s, "firewood") >= (M.torchCost || 6), no: m ? `Needs ${M.torchCost || 6} firewood` : "It has gone", monster: true };
+  const hero = cd.hero && person(s, cd.hero), odds = m ? huntOdds(c, s, m, cd.hero) : 0, need = 101 - Math.round(odds * 100);
+  return { title: hero ? `${hero.name} hunts ${M.the}` : `Hunt ${M.the}`, emoji: M.emoji, cost: {}, gain: [hero ? `${hero.name}, one of the founders, leads the hunt (+3)` : "The best hands go after it"],
+    odds: m ? [`Roll ${need}+ (${Math.round(odds * 100)}%): it is killed${M.loot ? ", with " + Object.entries(M.loot).map(([g, n]) => `${n} ${ix(c).good[g].name.toLowerCase()}`).join(", ") : ""}`, `Otherwise it gets away bolder${safeNow(c, s) ? "" : " and someone may be hurt"}`] : [],
+    why: M.tip, ok: !!m && adultsOf(s).filter(p => !p.sick && !p.hurt).length >= 2, no: m ? "Needs 2 fit adults" : "It has gone", gamble: true, monster: true };
+};
+const _playCardM = playCard;
+playCard = function (c, s, cd) {
+  if (cd.id !== "mhunt" && cd.id !== "mtorch") return _playCardM(c, s, cd);
+  const info = cardInfo(c, s, cd); if (!info.ok) throw rule(info.no || "That card cannot be played now.");
+  const m = s.monsters.find(x => x.k === cd.m), M = MON(c)[cd.m], rep = []; let r = null;
+  if (cd.id === "mtorch") { add(s, "firewood", -(M.torchCost || 6)); m.torch = s.turn + 3; rep.push(`Torches burn round ${s.config.name}. ${M.The} keeps to the dark.`); }
+  else r = huntIt(c, s, m, cd.hero, rep, false);
+  s.played = { card: cd, lines: rep, roll: r ? r.roll : null, need: r ? r.need : null }; if (r) s.lastRoll = { roll: r.roll, good: r.good };
+  log(s, rep.join(" "), "card");
+};
+const _dealHandM = dealHand;
+dealHand = function (c, s) {
+  _dealHandM(c, s);
+  const m = (s.monsters || [])[0]; if (!m || !s.hand) return;
+  const M = MON(c)[m.k], hero = monHero(s), urgent = m.raids > 0 || m.boss;
+  const hunt = { id: "mhunt", m: m.k, hero: hero ? hero.id : null, why: M.tip, urgent };
+  if (!cardInfo(c, s, hunt).ok) return;
+  const free = i => !s.hand[i].tip && s.hand[i].id !== "rally";
+  let i = s.hand.map((x, j) => j).reverse().find(j => free(j) && ["folk", "chance"].includes(cardRole(s.hand[j])));
+  if (i == null) i = s.hand.map((x, j) => j).reverse().find(free);
+  if (i == null) return;
+  s.hand[i] = Object.assign(hunt, { rank: s.hand[i].rank });
+  // the 👉 goes on the hunt only when it is likely to work and nothing more urgent is marked
+  if (huntOdds(c, s, m, hunt.hero) >= 0.65 && !s.hand.some(x => x.tip && x.urgent)) { for (const x of s.hand) delete x.tip; s.hand[i].tip = true; }
+  if (has(s, "firewood") >= 20 && (m.torch || 0) <= s.turn && chance(s, 0.5)) { const t = { id: "mtorch", m: m.k, why: M.tip }; const j = s.hand.map((x, j2) => j2).reverse().find(j2 => j2 !== i && free(j2) && cardRole(s.hand[j2]) !== "build"); if (j != null && cardInfo(c, s, t).ok) s.hand[j] = Object.assign(t, { rank: s.hand[j].rank }); }
+};
+// the helper puts people on guard while a monster is stronger than the village's ward
+const _botPlanM = botPlan;
+botPlan = function (c, s0, onlyJobs) {
+  const plan = _botPlanM(c, s0, onlyJobs);
+  const m = (s0.monsters || [])[0]; if (!m || !monOn(c, s0)) return plan;
+  const gap = monStr(c, s0, m) - monWard(c, s0, m); if (gap <= 0) return plan;
+  const n = Math.min(3, Math.ceil(gap / 1.25)), ids = Object.keys(plan.jobs).filter(id => { const p = person(s0, id); return p && isAdult(p) && !p.sick && !tr(p, "timid") && !["build", "heal", "guard"].includes(plan.jobs[id]); });
+  for (const id of ids.slice(-n)) plan.jobs[id] = "guard";
+  // charms from the apothecary against things of the dark (once medicine for the chapter is made)
+  if (MON(c)[m.k].dark && has(s0, "charms") < 3 && (s0.chapter !== 2 || madeSince(s0, "medicine"))) for (const b of s0.blds.filter(b => b.t === "apothecary" && isDone(b))) plan.recipes[b.k] = { r: "charms", q: 0 };
+  return plan;
+};
+// "Do this next": what works against the monster about now
+const _adviceM = advice;
+advice = function (c, s) {
+  const out = _adviceM(c, s), m = (s && s.monsters || [])[0];
+  if (!m || !s || s.step !== "plan" || !monOn(c, s)) return out;
+  const M = MON(c)[m.k], str = monStr(c, s, m), ward = monWard(c, s, m);
+  if (ward >= str) return out;
+  const a = { text: `Deal with ${M.the}`, why: `Strength ${str} against your ward ${ward}. ${M.tip}`, go: null, pri: m.raids ? 8 : 38, monster: m.k };
+  const i = out.findIndex(x => x.pri > a.pri); out.splice(i < 0 ? out.length : i, 0, a);
+  return out;
+};
 
 
 // ---- the engine's entry points ----
@@ -1861,12 +2345,30 @@ R.apply = function (c, state, a, by) {
       const hm = dget(c, s, "helper", "full");
       for (const [k, o] of Object.entries(bp.recipes || {})) if (!(a.recipes || {})[k]) { const b = bld(s, k); if (b && (hm === "full" || !b.r)) { b.r = o.r; b.q = o.q || 0; } }
       for (const [k, crop] of Object.entries(bp.crops || {})) if (!(a.crops || {})[k]) { const b = bld(s, k); if (b && (hm === "full" || !b.crop) && cropOk(c, s, crop)) b.crop = crop; }
-      for (const p of s.people) if (!mine.has(p.id) && sug[p.id] && canWork(p) && (hm !== "fill" || !p.job || p.job === "idle")) { if (p.job !== sug[p.id]) { p.job = sug[p.id]; } }
-      for (const b of s.blds) if (isDone(b) && capacity(c, b) && workersAt(s, b.k).length > capacity(c, b)) for (const p of workersAt(s, b.k).slice(capacity(c, b))) p.job = "idle";
+      const was = {}; for (const p of s.people) was[p.id] = p.job;
+      const jobOk = p => { if (!p.job || p.job === "idle") return false; if (JOBS.includes(p.job)) return isAdult(p); const b = bld(s, p.job); return !!(b && isDone(b) && capacity(c, b)); };
+      for (const p of s.people) {
+        if (mine.has(p.id) || !sug[p.id] || !canWork(p)) continue;
+        if (p.pin && jobOk(p) && !p.sick && sug[p.id] !== "guard") continue;      // the player's own pick: keep it (unless the village needs guards)
+        if (p.pin && !jobOk(p)) p.pin = false;           // their workplace is gone: the helper takes over
+        if (hm !== "fill" || !p.job || p.job === "idle") { if (p.job !== sug[p.id]) p.job = sug[p.id]; }
+      }
+      for (const b of s.blds) if (isDone(b) && capacity(c, b) && workersAt(s, b.k).length > capacity(c, b)) {
+        const ws = workersAt(s, b.k).sort((x, y) => (y.pin ? 1 : 0) - (x.pin ? 1 : 0) || (mine.has(y.id) ? 1 : 0) - (mine.has(x.id) ? 1 : 0));
+        for (const p of ws.slice(capacity(c, b))) p.job = "idle";
+      }
+      const jn = k => !k || k === "idle" ? "no job" : k === "build" ? "building" : k === "guard" ? "guard" : k === "heal" ? "healing" : (bld(s, k) ? bdef(c, bld(s, k)).name.toLowerCase() : "no job");
+      s._jobMoves = s.people.filter(p => !mine.has(p.id) && was[p.id] !== p.job && was[p.id] !== undefined && canWork(p)).map(p => {
+        const fb = bld(s, was[p.id]);
+        const why = p.job === "guard" && was[p.id] !== "guard" ? "to guard the village" : fb && fb.t === "field" && season(s) === 3 ? "no farming in winter" : p.sick ? "sick" : was[p.id] === "idle" ? "had no job" : "needed more";
+        return { name: p.name, from: jn(was[p.id]), to: jn(p.job), why };
+      });
     }
     s.hand = null;
     s.seen = [];
+    const moves = s._jobMoves || []; delete s._jobMoves;
     resolveSeason(c, s);
+    if (s.report) s.report.jobMoves = moves;
     if (s.played && s.report) s.report.played = s.played;
     return s;
   }
@@ -2041,7 +2543,7 @@ function advice(c, s) {
   }
   if (se <= 2 && year(s) >= 2 && has(s, "coats") < pop) say(make("coats", `Everyone needs a coat for the winter: ${Math.floor(has(s, "coats"))} coats for ${pop} people.`, 0), 32);
   if (f.homeless) say(build(canPay(s, ix(c).bld.house.cost) ? "house" : "shelter", `${f.homeless} ${f.homeless === 1 ? "person has" : "people have"} no bed.`, 0) || build2("house", `${f.homeless} people have no bed.`), 33);
-  if (opt(c, s, "storage") === 1 && storeUsed(c, s) > storeCap(c, s) * 0.85 && !planned("storehouse")) say(build2("storehouse", `The stores are nearly full (${Math.round(storeUsed(c, s))} of ${storeCap(c, s)}); anything over is lost.`), 34);
+  if (opt(c, s, "storage") === 1 && storeUsed(c, s) > storeCap(c, s) * 0.85 && !planned("storehouse")) say(build2("storehouse", `The stores are nearly full (${Math.round(storeUsed(c, s))} of ${storeCap(c, s)}); anything over is lost.`), (["wood", "stone", "ore", "clay"].reduce((t, g) => t + has(s, g), 0) > storeUsed(c, s) * 0.4 && s.chapter >= 3) ? 58 : 34);   // mostly heaps of wood and stone late on: a chapter goal comes first
   if (opt(c, s, "gear") === 1 && f.toolCover < 0.7 && opensOk(c, s, ix(c).bld.smithy)) say(make("tools", "Workers without a tool get much less done.", 0), 35);
   const sick = s.people.filter(p => p.sick || p.hurt).length;
   if (sick && !s.people.some(p => p.job === "heal" || (bld(s, p.job) && bld(s, p.job).t === "healer"))) say({ text: "Give someone the Healing job", why: `${sick} ${sick === 1 ? "person is" : "people are"} sick or hurt. Untended, they may die.`, go: { tab: "work", hl: "work-heal" } }, 7);
@@ -2063,7 +2565,7 @@ function advice(c, s) {
       break;
     }
     case 2:
-      for (const [g, w] of [["tools", "smithy"], ["coats", "weaver"], ["medicine", "apothecary"]]) if (!madeSince(s, g)) say(make(g, `Chapter goal: make ${gname(g)} in the village.`, 0), 50);
+      for (const [g, w] of [["tools", "smithy"], ["coats", "weaver"], ["medicine", "apothecary"]]) if (!madeSince(s, g)) say(make(g, `Chapter goal: make ${gname(g)} in the village.`, 0) || madeStep(g, w), 50);
       break;
     case 3:
       if (!all("hall").length) say(build("hall", "Chapter goal: a meeting hall. It cheers everyone and allows festivals.", 0), 50);
@@ -2072,10 +2574,29 @@ function advice(c, s) {
       if (pop < 25) say(more(25, "Chapter goal: 25 people."), 53);
       break;
     case 4:
-      if (!all("keep").length) say(build("keep", "Chapter goal: the stone keep.", 0), 50);
+      if (!all("keep").length) say(build("keep", "Chapter goal: the stone keep.", 0) || keepStep(), 50);
       if (pop < 35) say(more(35, "Chapter goal: 35 people."), 51);
       if (!s.stats.repelled && opt(c, s, "raiders") > 0 && hasBuilt(s, "keep")) say(goal("Put people on guard", "Chapter goal: drive off a raid. Raiders will come to test the keep; guards and the keep add to your defence.", { tab: "work", hl: "work-guard" }), 52);
       break;
+  }
+  // when there is nothing to build or fetch for a "make it here" goal: say plainly what is still missing, so the step is never a mystery
+  function madeStep(g, t) {
+    const R0 = (ix(c).recBy[t] || []).find(r => r.out[g]); if (!R0) return null;
+    const why = `Chapter goal: make ${gname(g)} in the village.`;
+    if (!all(t).length) {
+      const d = ix(c).bld[t], miss = Object.entries(d.cost).filter(([k, n]) => has(s, k) < n).map(([k, n]) => `${n} ${gname(k)} (you have ${Math.floor(has(s, k))})`);
+      return { text: `Get ready to build a ${name(t)}`, why: `${why} It costs ${Object.entries(d.cost).map(([k, n]) => n + " " + gname(k)).join(", ")}.${miss.length ? " Still missing: " + miss.join(", ") + "." : " No free spot: clear land in " + ix(c).area[d.areas[0]].name + "."}`, go: null };
+    }
+    if (planned(t)) return { text: `Wait for the ${name(t)} to be finished`, why: `${why} Builders are putting it up.`, go: null };
+    const miss = Object.entries(R0.in).filter(([k, n]) => has(s, k) < n);
+    if (miss.length) { const [k, n] = miss[0], src = MAKER[k], card = GOOD_PARTY[k] ? { id: "party", k: GOOD_PARTY[k] } : src && built(src).length && ix(c).bld[src].kind === "shop" ? { id: "rush", t: src } : null; return { card, text: `The ${name(t)} needs ${gname(k)}`, why: `${why} ${R0.name} takes ${n} ${gname(k)} a batch (you have ${Math.floor(has(s, k))}).${src && ix(c).bld[src] ? ` ${ix(c).bld[src].name}s make it.` : " Traders sell it."}`, go: null }; }
+    return { text: `The ${name(t)} makes ${gname(g)} this season`, why: `${why} It has what it needs; the helper puts someone to work there.`, go: null };
+  }
+  // the keep's iron (or other cost) when nothing above has a step: the concrete next thing, with a card for it
+  function keepStep() {
+    const d = ix(c).bld.keep; if (!opensOk(c, s, d)) return null;
+    for (const [g, n] of Object.entries(d.cost)) if (has(s, g) < n && MAKER[g]) { const a = madeStep(g, MAKER[g]); if (a) { a.why = `Chapter goal: the stone keep needs ${n} ${gname(g)} (you have ${Math.floor(has(s, g))}). ` + a.why.replace(/^Chapter goal: make [^.]*\. /, ""); return a; } }
+    return null;
   }
   // build even when one already exists (a second woodshed, another house)
   function build2(t, why) {
@@ -2306,7 +2827,7 @@ function botChoice(c, s) {
       case "journeyman": return "teach";
       case "lostchild": return "adopt";
       case "wedding": return fs > 3 ? "feast" : "toast";
-      case "festival": return foodStock(c, s) > 40 ? "hold" : "skip";
+      case "festival": return foodStock(c, s) > 40 || (!s.stats.festivals && foodStock(c, s) >= 20) ? "hold" : "skip";   // the chapter goal: hold it as soon as there is food for it
     }
     return card.choices[0];
   })();
@@ -2326,6 +2847,8 @@ R._ = { rule, ix, opt, applyPlan, resolveSeason, doWork, upkeep, assignHomes, fo
 R.ui = { ix, opt, year, season, isAdult, canWork, HELPER, workMult, skillLevel, jobSkill, bedsTotal, defence, opensOk, areaOpen, plotFree, freePlots, clearingIn, capacity, workersAt,
   bdef, isDone, hasBuilt, storeCap, storeUsed, cropOk, tradeRates, value, foodStock, eats, person, fullName, chapterProgress, forecast, applyPlan, clone, SKILLS, ADULT, ELDER };
 R.ui.advice = advice;
+R.ui.monStr = monStr; R.ui.monWard = monWard; R.ui.huntOdds = huntOdds;
+R.ui.homeBonus = homeBonus; R.ui.storeBonus = storeBonus; R.ui.posOf = posOf;
 R.ui.cardInfo = cardInfo; R.ui.cardRole = cardRole;
 R.ui.score = scoreOf; R.ui.medal = medalOf;
 // preview a plan on a copy of a view: returns { v, error }

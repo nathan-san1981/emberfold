@@ -58,12 +58,30 @@ R.apply = function (c, state, a, by) {
       const hm = dget(c, s, "helper", "full");
       for (const [k, o] of Object.entries(bp.recipes || {})) if (!(a.recipes || {})[k]) { const b = bld(s, k); if (b && (hm === "full" || !b.r)) { b.r = o.r; b.q = o.q || 0; } }
       for (const [k, crop] of Object.entries(bp.crops || {})) if (!(a.crops || {})[k]) { const b = bld(s, k); if (b && (hm === "full" || !b.crop) && cropOk(c, s, crop)) b.crop = crop; }
-      for (const p of s.people) if (!mine.has(p.id) && sug[p.id] && canWork(p) && (hm !== "fill" || !p.job || p.job === "idle")) { if (p.job !== sug[p.id]) { p.job = sug[p.id]; } }
-      for (const b of s.blds) if (isDone(b) && capacity(c, b) && workersAt(s, b.k).length > capacity(c, b)) for (const p of workersAt(s, b.k).slice(capacity(c, b))) p.job = "idle";
+      const was = {}; for (const p of s.people) was[p.id] = p.job;
+      const jobOk = p => { if (!p.job || p.job === "idle") return false; if (JOBS.includes(p.job)) return isAdult(p); const b = bld(s, p.job); return !!(b && isDone(b) && capacity(c, b)); };
+      for (const p of s.people) {
+        if (mine.has(p.id) || !sug[p.id] || !canWork(p)) continue;
+        if (p.pin && jobOk(p) && !p.sick && sug[p.id] !== "guard") continue;      // the player's own pick: keep it (unless the village needs guards)
+        if (p.pin && !jobOk(p)) p.pin = false;           // their workplace is gone: the helper takes over
+        if (hm !== "fill" || !p.job || p.job === "idle") { if (p.job !== sug[p.id]) p.job = sug[p.id]; }
+      }
+      for (const b of s.blds) if (isDone(b) && capacity(c, b) && workersAt(s, b.k).length > capacity(c, b)) {
+        const ws = workersAt(s, b.k).sort((x, y) => (y.pin ? 1 : 0) - (x.pin ? 1 : 0) || (mine.has(y.id) ? 1 : 0) - (mine.has(x.id) ? 1 : 0));
+        for (const p of ws.slice(capacity(c, b))) p.job = "idle";
+      }
+      const jn = k => !k || k === "idle" ? "no job" : k === "build" ? "building" : k === "guard" ? "guard" : k === "heal" ? "healing" : (bld(s, k) ? bdef(c, bld(s, k)).name.toLowerCase() : "no job");
+      s._jobMoves = s.people.filter(p => !mine.has(p.id) && was[p.id] !== p.job && was[p.id] !== undefined && canWork(p)).map(p => {
+        const fb = bld(s, was[p.id]);
+        const why = p.job === "guard" && was[p.id] !== "guard" ? "to guard the village" : fb && fb.t === "field" && season(s) === 3 ? "no farming in winter" : p.sick ? "sick" : was[p.id] === "idle" ? "had no job" : "needed more";
+        return { name: p.name, from: jn(was[p.id]), to: jn(p.job), why };
+      });
     }
     s.hand = null;
     s.seen = [];
+    const moves = s._jobMoves || []; delete s._jobMoves;
     resolveSeason(c, s);
+    if (s.report) s.report.jobMoves = moves;
     if (s.played && s.report) s.report.played = s.played;
     return s;
   }

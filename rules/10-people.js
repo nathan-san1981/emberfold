@@ -11,26 +11,58 @@ const SKILL_TRAIT = { farm: "greenfingered", forage: "keeneyed", labour: "strong
 const SKILLS = ["farm", "forage", "labour", "build", "craft", "heal"];
 const person = (s, id) => s.people.find(p => p.id === id);
 
-// faces fit the age: young (under 30), middle (30-49), old (50+); nobody shares a face if it can be helped
+// faces fit the age: young (under 30), middle (30-49), old (50+); children small (under 8) or big (8-13);
+// nobody shares a face if it can be helped. A family shares one look (portraitLook: face -> look A-J, painted as
+// one family at every age): a child takes the look of the parent whose name it carries, anyone else the look their
+// surname already has here; a new family gets a look nobody else has. When a look has no free face of the right
+// age, a grown-up takes the next age in the look, then (and a child at once) a face outside the looks, then anything free.
 const ageBand = age => age < 30 ? "y" : age < 50 ? "m" : "o";
+const kidBand = age => age < 8 ? "s" : "b";
+const lookOf = (c, f) => (c.game.portraitLook || {})[f] || "";
+function familyLook(c, s, p) {
+  const L = c.game.portraitLook || {}; if (!Object.keys(L).length) return "";
+  const ps = (p.parents || []).map(id => person(s, id)).filter(Boolean);
+  for (const q of ps.filter(q => q.fam === p.fam).concat(ps)) if (lookOf(c, q.face)) return lookOf(c, q.face);
+  const n = {};
+  for (const q of s.people) if (q !== p && q.fam === p.fam && lookOf(c, q.face)) n[lookOf(c, q.face)] = (n[lookOf(c, q.face)] || 0) + 1;
+  const best = Object.keys(n).sort((x, y) => n[y] - n[x] || (x < y ? -1 : 1))[0];
+  if (best) return best;
+  const taken = new Set(s.people.filter(q => q !== p).map(q => lookOf(c, q.face)).filter(Boolean));
+  const open = [...new Set(Object.values(L))].sort().filter(l => !taken.has(l));
+  return open.length ? pick(s, open) : "";
+}
 function portraitFor(c, s, p) {
-  const P = c.game.portraits, list = isAdult(p) ? P[p.sex] : P[p.sex === "f" ? "girl" : "boy"];
+  const P = c.game.portraits, adult = isAdult(p), list = adult ? P[p.sex] : P[p.sex === "f" ? "girl" : "boy"];
   const used = new Set(s.people.filter(q => q !== p).map(q => q.face));
   const free = list.filter(f => !used.has(f));
-  const BA = c.game.portraitAge || {};
-  if (isAdult(p) && Object.keys(BA).length) {
-    const want = ageBand(p.age), near = want === "m" ? ["y", "o"] : ["m"];
-    for (const pool of [free.filter(f => BA[f] === want), free.filter(f => near.includes(BA[f])), list.filter(f => BA[f] === want)]) if (pool.length) return pick(s, pool);
-  }
+  const BA = c.game.portraitAge || {}, BK = c.game.portraitKid || {};
+  const band = f => adult ? BA[f] : BK[f];
+  const want = adult ? ageBand(p.age) : kidBand(p.age), near = adult ? (want === "m" ? ["y", "o"] : ["m"]) : [];
+  const fits = f => !band(f) || band(f) === want;                       // a face with no age band fits anyone
+  const look = familyLook(c, s, p);
+  const taken = new Set(s.people.filter(q => q !== p).map(q => lookOf(c, q.face)).filter(Boolean));
+  const inLook = free.filter(f => look && lookOf(c, f) === look), noLook = free.filter(f => !lookOf(c, f));
+  const pools = adult    // a grown-up may take the next age in the family look; a child's face always fits its age
+    ? [inLook.filter(f => band(f) === want), inLook.filter(f => near.includes(band(f))), noLook.filter(fits)]
+    : [inLook.filter(f => band(f) === want), noLook.filter(fits)];
+  pools.push(free.filter(f => !taken.has(lookOf(c, f)) && band(f) === want));
+  if (adult && Object.keys(BA).length) pools.push(free.filter(f => BA[f] === want), free.filter(f => near.includes(BA[f])), list.filter(f => BA[f] === want));
+  if (!adult && Object.keys(BK).length) pools.push(free.filter(fits));
+  for (const pool of pools) if (pool.length) return pick(s, pool);
   return pick(s, free.length ? free : list);
 }
-// a grown-up whose face no longer fits their age (or an old save) gets a fitting one
+// someone whose face no longer fits their age (a child growing, or an old save) gets a fitting one when there is one
 function refitFace(c, s, p) {
-  const BA = c.game.portraitAge || {};
-  if (!isAdult(p) || !Object.keys(BA).length || BA[p.face] === ageBand(p.age)) return;
-  const used = new Set(s.people.filter(q => q !== p).map(q => q.face)), want = ageBand(p.age);
-  const freeFit = c.game.portraits[p.sex].some(f => BA[f] === want && !used.has(f)), farOff = (BA[p.face] === "y" && want === "o") || (BA[p.face] === "o" && want === "y");
-  if (freeFit || farOff) p.face = portraitFor(c, s, p);
+  const adult = isAdult(p), B = adult ? c.game.portraitAge || {} : c.game.portraitKid || {};
+  if (!Object.keys(B).length || !B[p.face]) { if (adult && Object.keys(B).length) p.face = portraitFor(c, s, p); return; }
+  const want = adult ? ageBand(p.age) : kidBand(p.age);
+  if (B[p.face] === want) return;
+  const used = new Set(s.people.filter(q => q !== p).map(q => q.face));
+  const pool = c.game.portraits[adult ? p.sex : p.sex === "f" ? "girl" : "boy"];
+  const freeFit = pool.some(f => B[f] === want && !used.has(f)), farOff = (B[p.face] === "y" && want === "o") || (B[p.face] === "o" && want === "y");
+  if (!freeFit && !farOff) return;
+  const f = portraitFor(c, s, p);
+  if (B[f] === want || farOff) p.face = f;      // only ever a better fit: no flipping between two wrong ones
 }
 function rollTraits(c, s, n) {
   const out = [];
@@ -90,8 +122,11 @@ function lift(s, p, v, seasons) { p.lift = v; p.liftUntil = s.turn + seasons; }
 function related(a, b) {
   return a.parents.includes(b.id) || b.parents.includes(a.id) || (a.parents.length && a.parents.some(x => b.parents.includes(x)));
 }
-function befriend(s, a, b) { if (a === b || a.friends.includes(b.id)) return; a.feuds = a.feuds.filter(x => x !== b.id); b.feuds = b.feuds.filter(x => x !== a.id); a.friends = a.friends.concat(b.id).slice(-3); b.friends = b.friends.concat(a.id).slice(-3); }
-function feud(s, a, b) { if (a === b || a.feuds.includes(b.id)) return; a.friends = a.friends.filter(x => x !== b.id); b.friends = b.friends.filter(x => x !== a.id); a.feuds = a.feuds.concat(b.id).slice(-2); b.feuds = b.feuds.concat(a.id).slice(-2); }
+// friendships and falling-outs remember why and when (shown on the person's page)
+function relNote(s, a, b, why) { a.rel = a.rel || {}; b.rel = b.rel || {}; const n = { why: why || "", t: s.turn }; a.rel[b.id] = n; b.rel[a.id] = n; }
+function befriend(s, a, b, why) { if (a === b || a.friends.includes(b.id)) return; a.feuds = a.feuds.filter(x => x !== b.id); b.feuds = b.feuds.filter(x => x !== a.id); a.friends = a.friends.concat(b.id).slice(-3); b.friends = b.friends.concat(a.id).slice(-3); relNote(s, a, b, why); }
+function feud(s, a, b, why) { if (a === b || a.feuds.includes(b.id)) return; a.friends = a.friends.filter(x => x !== b.id); b.friends = b.friends.filter(x => x !== a.id); a.feuds = a.feuds.concat(b.id).slice(-2); b.feuds = b.feuds.concat(a.id).slice(-2); relNote(s, a, b, why); }
+function makeUp(s, a, b, why) { a.feuds = a.feuds.filter(x => x !== b.id); b.feuds = b.feuds.filter(x => x !== a.id); relNote(s, a, b, why); }
 
 // someone dies or leaves: grief for family and friends, jobs and homes freed
 function removePerson(c, s, p, how) {

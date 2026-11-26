@@ -6,7 +6,27 @@ const builtOf = (s, t) => s.blds.filter(b => b.t === t && b.bp <= 0);
 const hasBuilt = (s, t) => s.blds.some(b => b.t === t && b.bp <= 0);
 const bld = (s, k) => s.blds.find(b => b.k === k);
 function opensOk(c, s, d) { return opt(c, s, "chapters") === 1 || d.opens <= s.chapter; }
-function areaOpen(c, s, aid) { const a = ix(c).area[aid]; return Math.min(c.map.maxPlots, a.base + (s.cleared[aid] || 0) * c.map.clear.adds); }
+function areaOpen(c, s, aid) { const a = ix(c).area[aid]; return Math.min(c.map.maxPlots, (a.plots || []).length, a.base + (s.cleared[aid] || 0) * c.map.clear.adds); }
+// where things are on the map (plot x/y are % of the map picture); the cart on the Green is the first store
+function posOf(c, b) { const a = ix(c).area[b.area]; const pt = a && a.plots && a.plots[b.plot]; return pt ? { x: pt.x * (c.map.aspect || 1.6), y: pt.y } : null; }
+function storePos(c) { const st = c.map.store || { x: 50, y: 50 }; return { x: st.x * (c.map.aspect || 1.6), y: st.y }; }
+function dist(a, b) { return a && b ? Math.hypot(a.x - b.x, a.y - b.y) : 999; }
+const NEAR = { home: [[12, 0.2], [24, 0.1]], store: [[18, 0.1]] };   // within this distance: this bonus
+function bandOf(d, rows) { for (const [r, v] of rows) if (d <= r) return v; return 0; }
+function homeBonus(c, s, p, b) { const h = p.home && bld(s, p.home); return h && b ? bandOf(dist(posOf(c, h), posOf(c, b)), NEAR.home) * dget(c, s, "near", 1) : 0; }
+function storeBonus(c, s, b) {
+  const kind = bdef(c, b).kind; if (!["gather", "shop", "farm"].includes(kind)) return 0;
+  const pb = posOf(c, b); let d = dist(pb, storePos(c));
+  for (const x of s.blds) if (isDone(x) && (bdef(c, x) || {}).storePoint) d = Math.min(d, dist(pb, posOf(c, x)));
+  let area = 0; for (const x of s.blds) if (isDone(x)) { const ab = (bdef(c, x) || {}).areaBonus; if (ab && ab[b.area]) area = Math.max(area, ab[b.area]); }
+  return (bandOf(d, NEAR.store) + area) * dget(c, s, "near", 1);
+}
+// village places that cheer people who live within a short walk
+function nearMood(c, s, p) {
+  const h = p.home && bld(s, p.home); if (!h) return 0; let m = 0;
+  for (const b of s.blds) { const d = isDone(b) && bdef(c, b); if (d && d.nearMood && dist(posOf(c, h), posOf(c, b)) <= NEAR.home[1][0]) m = Math.max(m, d.nearMood); }
+  return m;
+}
 function plotFree(s, aid, plot) { return !s.blds.some(b => b.area === aid && b.plot === plot); }
 function freePlots(c, s, aid) { const out = []; for (let i = 0; i < areaOpen(c, s, aid); i++) if (plotFree(s, aid, i)) out.push(i); return out; }
 function clearingIn(s, aid) { return s.blds.filter(b => b.t === "_clear" && b.area === aid).length; }
@@ -16,6 +36,7 @@ function capacity(c, b) { const d = bdef(c, b); return d ? d.workers : 0; }
 function defence(c, s) {
   let d = 0;
   for (const b of s.blds) if (isDone(b) && bdef(c, b) && bdef(c, b).def) d += bdef(c, b).def;
+  for (const g of c.cards.goods) if (g.defEach) d += g.defEach * Math.min(Math.floor(has(s, g.id)), s.people.filter(isAdult).length);
   for (const p of s.people) {
     if (!isAdult(p) || p.sick) continue;
     d += 0.25;
@@ -25,15 +46,17 @@ function defence(c, s) {
   if (s.goods.tools) d += Math.min(3, s.goods.tools / 10);
   return r2(d);
 }
-function storeCap(c, s) { return 300 + 200 * builtOf(s, "storehouse").length + 80 * builtOf(s, "cellar").length; }
+function storeCap(c, s) { return 300 + 200 * builtOf(s, "storehouse").length + 80 * builtOf(s, "cellar").length
+    + s.blds.filter(isDone).reduce((t, b) => t + ((bdef(c, b) || {}).store || 0), 0)
+    + c.cards.goods.reduce((t, g) => t + (g.storeAdd ? g.storeAdd * Math.floor(has(s, g.id)) : 0), 0); }
 function storeUsed(c, s) { return Object.entries(s.goods).reduce((t, [g, n]) => t + (g === "firewood" ? n / 3 : n), 0); }
 function cropOk(c, s, crop) { return crop === "grain" || opt(c, s, "seeds") === 0 || s.seeds[crop]; }
 
 // homes: families stay together; stone houses first, shelters last
 function assignHomes(c, s) {
   const homes = s.blds.filter(b => isDone(b) && bdef(c, b).beds).sort((a, b) => bdef(c, b).beds - bdef(c, a).beds || (a.t === "shelter") - (b.t === "shelter"));
-  const order = { stonehouse: 0, house: 1, shelter: 2 };
-  homes.sort((a, b) => order[a.t] - order[b.t]);
+  const rank = h => { const d = bdef(c, h); return d.homeRank != null ? d.homeRank : 2; };
+  homes.sort((a, b) => rank(a) - rank(b));
   const free = homes.map(h => ({ h, left: bdef(c, h).beds }));
   const done = new Set();
   for (const p of s.people) p.home = null;
@@ -48,8 +71,12 @@ function assignHomes(c, s) {
   groups.sort((a, b) => b.length - a.length);
   for (const g of groups) {
     let rest = g.slice();
+    const wp = g.map(p => bld(s, p.job)).filter(Boolean).map(b => posOf(c, b)).filter(Boolean);
+    const aim = wp.length ? { x: wp.reduce((t, q) => t + q.x, 0) / wp.length, y: wp.reduce((t, q) => t + q.y, 0) / wp.length } : storePos(c);
+    const near = x => dist(posOf(c, x.h), aim);
     while (rest.length) {
-      const f = free.find(x => x.left >= rest.length) || free.filter(x => x.left > 0).sort((a, b) => b.left - a.left)[0];
+      const fit = free.filter(x => x.left >= rest.length).sort((a, b) => rank(a.h) - rank(b.h) || near(a) - near(b));
+      const f = fit[0] || free.filter(x => x.left > 0).sort((a, b) => b.left - a.left)[0];
       if (!f) break;
       const n = Math.min(f.left, rest.length);
       for (const p of rest.slice(0, n)) p.home = f.h.k;
@@ -91,6 +118,10 @@ function applyPlan(c, s, a) {
     pay(s, c.map.clear.cost);
     s.blds.push({ k: "b" + s.nextB++, t: "_clear", area: aid, plot: -1, bp: c.map.clear.bp, age: 0 });
   }
+  // the player can move chosen unfinished buildings to the front of the builders' queue (in the order given)
+  const first = [].concat(a.first || []).map(String);
+  if (first.length > 30) throw rule("Too many buildings to put first.");
+  if (first.length) { const pick = first.map(k => bld(s, k)).filter((b, i, arr) => b && b.bp > 0 && arr.indexOf(b) === i); s.blds = pick.concat(s.blds.filter(b => !pick.includes(b))); }
   // what the workshops make and what the fields grow
   for (const [k, o] of Object.entries(a.recipes || {})) {
     const b = bld(s, k); if (!b || !o) throw rule("That workshop is gone.");
@@ -109,7 +140,8 @@ function applyPlan(c, s, a) {
     if (!canWork(p) && job !== "idle") throw rule(`${p.name} is too young to work.`);
     if (!isAdult(p) && (job === "build" || job === "guard" || job === "heal")) throw rule(`${p.name} is too young for that job.`);
     if (!JOBS.includes(job)) { const b = bld(s, job); if (!b || !isDone(b) || !capacity(c, b)) throw rule("That is not a place to work."); }
-    if (p.job !== job) { p.moved = true; p.job = job; }
+    // a job the player changes sticks from season to season (the helper leaves it alone); "Suggest jobs" picks stay flexible
+    if (p.job !== job) { p.moved = true; p.job = job; p.pin = ![].concat(a.unpin || []).map(String).includes(String(pid)); }
   }
   for (const b of s.blds) if (isDone(b) && capacity(c, b) && workersAt(s, b.k).length > capacity(c, b)) throw rule(`${bdef(c, b).name} has room for ${capacity(c, b)} workers.`);
   // a trade with the visiting trader

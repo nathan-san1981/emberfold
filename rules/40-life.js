@@ -46,7 +46,7 @@ function ageing(c, s, rep) {
     refitFace(c, s, p);
     if (!isAdult(p) && p.age >= 6 && school) p.schooled = true;
     if (!was && isAdult(p)) {
-      const n = (p.schooled ? 2 : 0) + 1;
+      const n = (p.schooled ? 2 + (has(s, "books") >= 1 ? 1 : 0) : 0) + 1;
       for (let i = 0; i < n; i++) { const k = i === 0 && p.calling ? p.calling : pick(s, SKILLS); p.sk[k] = Math.min(5, p.sk[k] + 1); }
       p.face = portraitFor(c, s, p);
       chron(s, `${fullName(p)} has grown up.`, "grown");
@@ -97,6 +97,14 @@ function marry(c, s, p, q, rep) {
   fx(s, { k: "wedding" }); s.stats.weddings++;
 }
 
+// fill {a} {b} {kid} {elder} {v} in story text with real villagers (given ones first, others picked at random)
+function fillNames(c, s, t, who) {
+  who = who || {}; const adults = s.people.filter(isAdult), kids = s.people.filter(p => !isAdult(p)), elders = adults.filter(p => p.age >= 50);
+  const a = who.a || (adults.length ? pick(s, adults) : null), b = who.b || (adults.length > 1 ? pick(s, adults.filter(p => p !== a)) : null);
+  const kid = who.kid || (kids.length ? pick(s, kids) : null), elder = who.elder || (elders.length ? pick(s, elders) : (adults.slice().sort((x, y) => y.age - x.age)[0] || null));
+  return String(t || "").replace(/\{a\}/g, a ? a.name : "someone").replace(/\{b\}/g, b ? b.name : "a neighbour").replace(/\{kid\}/g, kid ? kid.name : "a child")
+    .replace(/\{elder\}/g, elder ? elder.name : "the oldest settler").replace(/\{v\}/g, s.config.name);
+}
 function bonds(c, s, rep) {
   if (!opt(c, s, "bonds")) return;
   const adults = s.people.filter(isAdult);
@@ -106,8 +114,17 @@ function bonds(c, s, rep) {
     if (!near.length) continue;
     const q = pick(s, near);
     const sour = (tr(p, "gloomy") || tr(p, "stubborn") ? 0.5 : 0.3) - (tr(p, "cheerful") ? 0.15 : 0);
-    if (chance(s, sour)) { if (!p.feuds.includes(q.id)) { feud(s, p, q); log(s, `${p.name} and ${q.name} have fallen out.`, "feud"); } }
-    else if (!p.friends.includes(q.id)) { befriend(s, p, q); log(s, `${p.name} and ${q.name} have become friends.`, "friend"); }
+    const wb = q.job === p.job && bld(s, p.job), where = wb ? `at the ${bdef(c, wb).name.toLowerCase()}` : q.home === p.home ? "under the same roof" : "at work";
+    const FALL = [`argued over who works harder ${where}`, `a borrowed tool never came back`, `harsh words ${where}`, `a quarrel over the last of the bread`, `an old joke that went too far`, `who gets the warm spot by the fire`];
+    const LIKE = [`working side by side ${where}`, `sharing the load ${where}`, `long talks ${where}`, `a kindness when it was needed`, `laughing at the same jokes ${where}`];
+    if (chance(s, sour)) { if (!p.feuds.includes(q.id)) { feud(s, p, q, pick(s, FALL)); log(s, `${p.name} and ${q.name} have fallen out.`, "feud"); } }
+    else if (!p.friends.includes(q.id)) { befriend(s, p, q, pick(s, LIKE)); log(s, `${p.name} and ${q.name} have become friends.`, "friend"); }
+  }
+  // kept apart (different home and work), people on bad terms often make up
+  for (const p of adults) for (const id of p.feuds.slice()) {
+    const q = person(s, id); if (!q || p.id > q.id) continue;
+    const apart = p.home !== q.home && p.job !== q.job;
+    if (apart && chance(s, tr(p, "stubborn") || tr(q, "stubborn") ? 0.1 : 0.22)) { makeUp(s, p, q, "made up after some time apart"); log(s, `${p.name} and ${q.name} have made up.`, "friend"); if (rep && rep.lines) rep.lines.push(`🤝 ${p.name} and ${q.name} made up after some time apart.`); }
   }
 }
 
@@ -126,10 +143,10 @@ function stories(c, s, rep) {
     if (!a) continue;
     if ((st.fx === "friends" || st.fx === "feud") && !opt(c, s, "bonds")) continue;
     const job = (() => { const w = adults.filter(p => bld(s, p.job)); if (!w.length) return "builders"; const x = bld(s, pick(s, w).job); return bdef(c, x).name.toLowerCase() + " workers"; })();
-    const text = st.text.replace("{a}", a.name).replace("{b}", b ? b.name : "").replace("{job}", job);
+    const text = fillNames(c, s, st.text, { a, b }).replace(/\{job\}/g, job);
     const [kind, g, q] = st.fx.split(":");
-    if (kind === "friends") befriend(s, a, b);
-    else if (kind === "feud") feud(s, a, b);
+    if (kind === "friends") befriend(s, a, b, text);
+    else if (kind === "feud") feud(s, a, b, text);
     else if (kind === "childskill") { const k = pick(s, SKILLS); a.sk[k] = Math.min(5, a.sk[k] + 1); }
     else if (kind === "elderstories") for (const k of s.people.filter(p => !isAdult(p))) lift(s, k, 1, 2);
     else if (kind === "skillup") { const sk = jobSkill(c, s, a); if (sk) a.sk[sk] = Math.min(5, a.sk[sk] + 1); }
@@ -149,6 +166,16 @@ function moods(c, s, rep) {
   const adults = s.people.filter(isAdult);
   const ale = adults.length && has(s, "ale") >= adults.length * 0.5;
   if (ale) { add(s, "ale", -adults.length * 0.5); used(rep, "ale", adults.length * 0.5); }
+  // comfort goods (candles, furniture, toys, books): enough to go round lifts mood, and some get used up
+  const comfy = {};
+  for (const g of c.cards.goods) {
+    const cf = g.comfort; if (!cf || (cf.seasons && !cf.seasons.includes(season(s)))) continue;
+    const who = cf.kids ? s.people.filter(p => !isAdult(p)) : s.people; if (!who.length) continue;
+    const need = Math.ceil(who.length / cf.per);
+    if (has(s, g.id) >= need) { const u = r2(need * (cf.use != null ? cf.use : 1)); add(s, g.id, -u); used(rep, g.id, u); comfy[g.id] = cf; }
+  }
+  const placeMood = s.blds.filter(isDone).reduce((t, b) => t + ((bdef(c, b) || {}).mood || 0), 0);
+  const kidMood = s.blds.filter(isDone).reduce((t, b) => Math.max(t, (bdef(c, b) || {}).kidMood || 0), 0);
   const cheerHomes = new Set(s.people.filter(p => tr(p, "cheerful") && p.home).map(p => p.home));
   for (const p of s.people) {
     let m = 6;
@@ -156,7 +183,9 @@ function moods(c, s, rep) {
     if (tr(p, "gloomy")) m -= 1;
     if (p.home && cheerHomes.has(p.home) && !tr(p, "cheerful")) m += 1;
     const h = p.home && bld(s, p.home);
-    if (!h) m -= 2; else if (h.t === "shelter") m -= 1; else if (h.t === "stonehouse") m += 1;
+    if (!h) m -= 2; else if (h.t === "shelter") m -= 1; else m += (bdef(c, h) || {}).homeMood || 0;
+    m += placeMood + nearMood(c, s, p) + (isAdult(p) ? 0 : kidMood);
+    for (const cf of Object.values(comfy)) if (!cf.kids || !isAdult(p)) m += cf.mood;
     if (p.hunger) m -= 3;
     if (p.cold >= 1) m -= 2; else if (p.cold) m -= 1;
     if (p.sick) m -= 2; else if (p.hurt) m -= 1;

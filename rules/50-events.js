@@ -71,7 +71,7 @@ function startEvents(c, s) {
     s.cards.push(prepEvent(c, s, id));
   }
   // once the keep stands, raiders come to test it (the last chapter needs a raid driven off)
-  if (s.chapter === 4 && hasBuilt(s, "keep") && !s.stats.repelled && opt(c, s, "raiders") > 0 && season(s) !== 3 && !s.cards.some(x => x.id === "raiders") && chance(s, 0.5)) {
+  if (s.chapter === 4 && hasBuilt(s, "keep") && !s.stats.repelled && !(s.monsters || []).some(m => m.k === "wyvern") && !(s.omen && s.omen.k === "wyvern") && opt(c, s, "raiders") > 0 && season(s) !== 3 && !s.cards.some(x => x.id === "raiders") && chance(s, s.config.diff === "gentle" ? 0.8 : 0.5)) {
     s.cards = [prepEvent(c, s, "raiders", true)].concat(s.cards.filter(x => ix(c).ev[x.id].kind !== "threat"));
   }
   dealHand(c, s);
@@ -84,7 +84,7 @@ function prepEvent(c, s, id, keepTest) {
   const e = ix(c).ev[id], card = { id, text: e.text, choices: e.choices.map(x => x.k), out: "" };
   if (id === "raiders") { card.str = raidStrength(c, s); card.def = defence(c, s);
     // the keep's test: a band the keep can beat if everyone stands together
-    if (keepTest) { card.test = true; if (card.str > card.def * 0.9) card.str = Math.max(4, Math.round(card.def * 0.9)); card.text += " They have come to test the new keep. Stand together and the keep will hold."; } card.text += hasBuilt(s, "tower") ? ` The watchtower saw them coming: about ${card.str} strong against your ${Math.round(card.def)}.` : ""; }
+    if (keepTest) { card.test = true; const cap = s.config.diff === "gentle" ? 0.9 : 1.1; if (card.str > card.def * cap) card.str = Math.max(4, Math.round(card.def * cap)); card.text += card.str <= card.def ? " They have come to test the new keep. Stand together and the keep will hold." : " They have come to test the new keep. It will be close: more guards would help."; } card.text += hasBuilt(s, "tower") ? ` The watchtower saw them coming: about ${card.str} strong against your ${Math.round(card.def)}.` : ""; }
   if (id === "wedding") card.pair = weddingPair(s);
   if (id === "cavein") { const m = s.people.filter(p => { const b = bld(s, p.job); return b && b.t === "mine"; }); card.who = pick(s, m).id; card.text = `Part of the mine has fallen in, and ${person(s, card.who).name} is trapped.`; }
   if (id === "wanderer") { card.text += ""; }
@@ -156,7 +156,7 @@ function resolveEvent(c, s, card, k) {
     case "cough": {
       const share = k === "close" ? 0.12 : 0.3; if (k === "close") M.halfwork = 1;
       const names = [];
-      for (const p of s.people) { if (p.sick) continue; let ch = share * (tr(p, "hardy") ? 0.5 : 1) * (tr(p, "sickly") ? 2 : 1) * (hasBuilt(s, "well") ? 0.75 : 1); if (chance(s, ch)) { p.sick = 2; names.push(p.name); } }
+      for (const p of s.people) { if (p.sick) continue; let ch = share * (tr(p, "hardy") ? 0.5 : 1) * (tr(p, "sickly") ? 2 : 1) * (hasBuilt(s, "well") ? 0.75 : 1) * s.blds.filter(isDone).reduce((t, b) => t * ((bdef(c, b) || {}).sickLess || 1), 1); if (chance(s, ch)) { p.sick = 2; names.push(p.name); } }
       say(`${k === "close" ? "The houses were shut up and work slowed to half. " : ""}${names.length ? names.length + " fell ill: " + names.slice(0, 6).join(", ") + (names.length > 6 ? "…" : "") : "Nobody fell ill"}.`);
       break;
     }

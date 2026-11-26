@@ -266,8 +266,93 @@
    "Linden"
   ]
  },
- "portraitAge": {"pf.01": "y", "pf.02": "y", "pf.04": "y", "pf.06": "y", "pf.08": "y", "pf.12": "y", "pf.05": "m", "pf.07": "m", "pf.09": "m", "pf.10": "m", "pf.03": "o", "pf.11": "o", "pm.02": "y", "pm.04": "y", "pm.06": "y", "pm.08": "y", "pm.12": "y", "pm.01": "m", "pm.07": "m", "pm.10": "m", "pm.11": "m", "pm.03": "o", "pm.05": "o", "pm.09": "o"},
-  "portraits": {
+ "portraitAge": {
+  "pf.01": "y",
+  "pf.02": "y",
+  "pf.04": "y",
+  "pf.06": "y",
+  "pf.08": "y",
+  "pf.12": "y",
+  "pf.05": "m",
+  "pf.07": "m",
+  "pf.09": "m",
+  "pf.10": "m",
+  "pf.03": "o",
+  "pf.11": "o",
+  "pm.02": "y",
+  "pm.04": "y",
+  "pm.06": "y",
+  "pm.08": "y",
+  "pm.12": "y",
+  "pm.01": "m",
+  "pm.07": "m",
+  "pm.10": "m",
+  "pm.11": "m",
+  "pm.03": "o",
+  "pm.05": "o",
+  "pm.09": "o",
+  "pf.13": "y",
+  "pf.14": "m",
+  "pf.15": "o",
+  "pm.13": "y",
+  "pm.14": "m",
+  "pm.15": "o",
+  "pf.16": "y",
+  "pf.17": "m",
+  "pf.18": "o",
+  "pm.16": "y",
+  "pm.17": "m",
+  "pm.18": "o",
+  "pf.19": "y",
+  "pf.20": "m",
+  "pf.21": "o",
+  "pm.19": "y",
+  "pm.20": "m",
+  "pm.21": "o",
+  "pf.22": "y",
+  "pf.23": "m",
+  "pf.24": "o",
+  "pm.22": "y",
+  "pm.23": "m",
+  "pm.24": "o",
+  "pf.25": "y",
+  "pf.26": "m",
+  "pf.27": "o",
+  "pm.25": "y",
+  "pm.26": "m",
+  "pm.27": "o",
+  "pf.28": "y",
+  "pf.29": "m",
+  "pf.30": "o",
+  "pm.28": "y",
+  "pm.29": "m",
+  "pm.30": "o",
+  "pf.31": "y",
+  "pf.32": "m",
+  "pf.33": "o",
+  "pm.31": "y",
+  "pm.32": "m",
+  "pm.33": "o",
+  "pf.34": "y",
+  "pf.35": "m",
+  "pf.36": "o",
+  "pm.34": "y",
+  "pm.35": "m",
+  "pm.36": "o",
+  "pf.37": "y",
+  "pf.38": "m",
+  "pf.39": "o",
+  "pm.37": "y",
+  "pm.38": "m",
+  "pm.39": "o",
+  "pf.40": "y",
+  "pf.41": "m",
+  "pf.42": "o",
+  "pm.40": "y",
+  "pm.41": "m",
+  "pm.42": "o"
+ },
+ "portraits": {
   "f": [
    "pf.01",
    "pf.02",
@@ -280,7 +365,37 @@
    "pf.09",
    "pf.10",
    "pf.11",
-   "pf.12"
+   "pf.12",
+   "pf.13",
+   "pf.14",
+   "pf.15",
+   "pf.16",
+   "pf.17",
+   "pf.18",
+   "pf.19",
+   "pf.20",
+   "pf.21",
+   "pf.22",
+   "pf.23",
+   "pf.24",
+   "pf.25",
+   "pf.26",
+   "pf.27",
+   "pf.28",
+   "pf.29",
+   "pf.30",
+   "pf.31",
+   "pf.32",
+   "pf.33",
+   "pf.34",
+   "pf.35",
+   "pf.36",
+   "pf.37",
+   "pf.38",
+   "pf.39",
+   "pf.40",
+   "pf.41",
+   "pf.42"
   ],
   "m": [
    "pm.01",
@@ -294,17 +409,87 @@
    "pm.09",
    "pm.10",
    "pm.11",
-   "pm.12"
+   "pm.12",
+   "pm.13",
+   "pm.14",
+   "pm.15",
+   "pm.16",
+   "pm.17",
+   "pm.18",
+   "pm.19",
+   "pm.20",
+   "pm.21",
+   "pm.22",
+   "pm.23",
+   "pm.24",
+   "pm.25",
+   "pm.26",
+   "pm.27",
+   "pm.28",
+   "pm.29",
+   "pm.30",
+   "pm.31",
+   "pm.32",
+   "pm.33",
+   "pm.34",
+   "pm.35",
+   "pm.36",
+   "pm.37",
+   "pm.38",
+   "pm.39",
+   "pm.40",
+   "pm.41",
+   "pm.42"
   ],
   "girl": [
    "pc.1",
    "pc.3",
-   "pc.5"
+   "pc.5",
+   "pc.7",
+   "pc.9",
+   "pc.11",
+   "pc.13",
+   "pc.15",
+   "pc.17",
+   "pc.19",
+   "pc.21",
+   "pc.23",
+   "pc.25",
+   "pc.27",
+   "pc.29",
+   "pc.31",
+   "pc.33",
+   "pc.35",
+   "pc.37",
+   "pc.39",
+   "pc.41",
+   "pc.43",
+   "pc.45"
   ],
   "boy": [
    "pc.2",
    "pc.4",
-   "pc.6"
+   "pc.6",
+   "pc.8",
+   "pc.10",
+   "pc.12",
+   "pc.14",
+   "pc.16",
+   "pc.18",
+   "pc.20",
+   "pc.22",
+   "pc.24",
+   "pc.26",
+   "pc.28",
+   "pc.30",
+   "pc.32",
+   "pc.34",
+   "pc.36",
+   "pc.38",
+   "pc.40",
+   "pc.42",
+   "pc.44",
+   "pc.46"
   ]
  },
  "difficulty": {
@@ -318,25 +503,33 @@
    "rare": 1.4,
    "winter": 0.85,
    "guide": "always",
-      "helper": "full",
-      "breakup": 0,
-      "rations": 0.25,
-   "grow": 0.3
+   "helper": "full",
+   "breakup": 0,
+   "rations": 0.25,
+   "grow": 0.3,
+   "near": 1,
+   "monster": 0.8,
+   "monsterOdds": 1.0,
+   "taken": 0.05
   },
   "standard": {
    "name": "Standard",
    "cart": 1.0,
-   "threat": 0.35,
+   "threat": 0.4,
    "raid": 0,
-   "gather": 1.05,
+   "gather": 1.0,
    "dark": 1.0,
    "rare": 1.0,
    "winter": 0.95,
    "guide": "urgent",
-      "helper": "full",
-      "breakup": 0.6,
-      "rations": 0.5,
-   "grow": 0.7
+   "helper": "full",
+   "breakup": 0.6,
+   "rations": 0.75,
+   "grow": 1.0,
+   "near": 1,
+   "monster": 1.2,
+   "monsterOdds": 1.5,
+   "taken": 0.2
   },
   "harsh": {
    "name": "Harsh",
@@ -348,10 +541,14 @@
    "rare": 0.6,
    "winter": 1.25,
    "guide": "first",
-      "helper": "plain",
-      "breakup": 0.7,
-      "rations": 0.5,
-   "grow": 1.5
+   "helper": "plain",
+   "breakup": 0.7,
+   "rations": 0.5,
+   "grow": 1.5,
+   "near": 0.5,
+   "monster": 1.25,
+   "monsterOdds": 1.4,
+   "taken": 0.25
   }
  },
  "options": [
@@ -1021,7 +1218,8 @@
      "coats": 3,
      "tools": 2
     }
-   }
+   },
+   "story": "The snow went grey, then went away. {elder} walked the edge of the fields and counted the living twice. “We stay,” {elder} said, and even {rival}, who had wanted to turn back at the pass, did not argue."
   },
   {
    "id": "roots",
@@ -1046,7 +1244,8 @@
      "coats": 3,
      "herbs": 4
     }
-   }
+   },
+   "story": "There are real walls now, and a storehouse that smells of new wood. {kid} carved the village's name over its door, spelled wrong, and nobody had the heart to fix it."
   },
   {
    "id": "made",
@@ -1068,7 +1267,8 @@
      "planks": 10,
      "medicine": 2
     }
-   }
+   },
+   "story": "The first coat sewn here, the first tool forged here, the first jar of medicine. {rival} held the new hammer up to the light and admitted that it was good work."
   },
   {
    "id": "proper",
@@ -1094,7 +1294,8 @@
      "planks": 15,
      "iron": 8
     }
-   }
+   },
+   "story": "Under the hall roof, with the harvest in and the school bell hung, {elder} told the story of the crossing again. The children born here asked what a war was."
   },
   {
    "id": "stone",
@@ -1103,7 +1304,8 @@
     "35 people",
     "The stone keep",
     "Drive off a raid"
-   ]
+   ],
+   "story": "The keep stands. When the raiders turned back from its walls, {v} stopped being a camp that might fail and became a place on the map."
   }
  ],
  "milestones": [
@@ -1178,7 +1380,617 @@
   "fruit",
   "bread",
   "smoked",
-  "grain"
+  "grain",
+  "honey",
+  "milk",
+  "cheese",
+  "jam",
+  "pickles",
+  "pie"
  ],
- "maxVillages": 3
+ "maxVillages": 3,
+ "monsters": {
+  "wolves": {
+   "name": "The grey wolves",
+   "The": "The wolf pack",
+   "the": "the wolf pack",
+   "emoji": "🐺",
+   "areas": [
+    "forest",
+    "hills"
+   ],
+   "chapter": 0,
+   "seasons": [
+    1,
+    2,
+    3
+   ],
+   "str": 5,
+   "night": 1.25,
+   "beast": true,
+   "fire": 4,
+   "torchCost": 6,
+   "steals": 1,
+   "takes": [
+    "meat",
+    "smoked",
+    "milk",
+    "cheese",
+    "fish"
+   ],
+   "loot": {
+    "hides": 4,
+    "meat": 6
+   },
+   "stay": 2,
+   "weight": 2,
+   "tip": "Wolves fear fire and numbers. Torches, guards, or hunters at a hunter's lodge keep them off, and a palisade (+5) helps a lot.",
+   "signs": [
+    "Tracks in the frost by the goat pen: big ones, more than a few.",
+    "A goat is missing from the pen. The rope was not cut. It was chewed.",
+    "{kid} says there were eyes at the edge of the trees last night. Lots of eyes.",
+    "Howling up in the dark woods, closer each night."
+   ],
+   "story": [
+    "It is very quiet. Even the dogs have stopped barking.",
+    "Then the howl. One, then five, then too many to count, all round the houses.",
+    "In the morning there are paw prints at every door. {a} measures one against a hand. It is bigger."
+   ],
+   "attack": [
+    "Night.",
+    "The fire is low.",
+    "Something is scratching at {a}'s door.",
+    "The goats are screaming in the pen.",
+    "Then nothing at all."
+   ],
+   "back": "Howling again. The wolf pack is back.",
+   "driven": "The wolves circled once, saw the fires and the guards, and went back up the hill.",
+   "leaves": "The wolf pack has moved on. The woods are quiet again.",
+   "verb": "got into the pens",
+   "slain": "The wolf pack is broken. There will be hides for the winter, and nobody fears the woods tonight.",
+   "grave": "{a} went out to the pens with a lantern and was not found until the snow melted. The wolves never came that close again.",
+   "after": {
+    "slain": [
+     "The hunters came home at dawn, muddy and grinning.",
+     "{kid} sat up half the night to hear the story."
+    ],
+    "failed": [
+     "The pack melted into the trees. The hunters came back cold and quiet."
+    ],
+    "torches": [
+     "Fires all round the houses, every night. It smells of pine smoke.",
+     "The eyes stay out past the light."
+    ],
+    "wait": [
+     "Doors barred, fires high.",
+     "All night the howling went round and round the houses."
+    ],
+    "beacons": [
+     "Every beacon lit at once. The whole valley was orange.",
+     "The howling went further and further away."
+    ],
+    "bar": [
+     "Nobody slept.",
+     "In the morning, {a} counted the animals twice."
+    ],
+    "stores": [
+     "The meat went out on the green at dusk. By dawn there was nothing left, not even bones.",
+     "The wolves did not come back that winter."
+    ]
+   }
+  },
+  "troll": {
+   "name": "The bog troll",
+   "The": "The bog troll",
+   "the": "the bog troll",
+   "emoji": "🧌",
+   "areas": [
+    "lake",
+    "river"
+   ],
+   "chapter": 1,
+   "seasons": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "str": 7,
+   "night": 1.2,
+   "beast": false,
+   "fire": 5,
+   "torchCost": 8,
+   "steals": 1.3,
+   "takes": [
+    "grain",
+    "veg",
+    "bread",
+    "pickles",
+    "fish",
+    "fruit",
+    "honey"
+   ],
+   "loot": {
+    "stone": 20,
+    "tools": 2
+   },
+   "stay": 3,
+   "weight": 1,
+   "tip": "The troll is big and slow, and it hates light. Beacons and torches turn it back; enough guards and a good hunt can bring it down.",
+   "signs": [
+    "The fish traps were pulled up and torn open. Something big walked out of the water.",
+    "Footprints in the reeds, deep enough to stand in.",
+    "{elder} says the old ones spoke of a thing under the lake. Nobody laughs this time.",
+    "The well smells of bog water this morning."
+   ],
+   "story": [
+    "The reeds part. Something stands up out of the water that is taller than the roof.",
+    "It does not hurry. It looks at the village for a long time, the way you look at a full larder.",
+    "Then it goes back under, and the water closes over it without a ripple."
+   ],
+   "attack": [
+    "A smell of mud and rot.",
+    "The ground thumps. Once. Twice.",
+    "The storehouse door groans.",
+    "{a} is holding {kid} very still in the dark.",
+    "It is right outside."
+   ],
+   "bossAttack": [
+    "Thump.",
+    "Thump.",
+    "The whole house shakes. Dust falls from the beams.",
+    "It knows where the food is now. It is not leaving.",
+    "{a} looks at {b}. Somebody has to do something."
+   ],
+   "back": "The smell of bog water again. The troll is back.",
+   "driven": "The troll stood at the edge of the light, then turned and waded back into the dark water.",
+   "leaves": "The bog troll has gone back under the lake. The reeds are still.",
+   "verb": "tore the storehouse door off",
+   "slain": "The bog troll fell like a tree and did not get up. It turned grey by morning, as grey as stone, and the stone is good.",
+   "grave": "{a} stood in the storehouse door with a torch so the others could run. The troll went back to the lake. {a} did not come home.",
+   "after": {
+    "slain": [
+     "Half the village went down to the shore to look at it.",
+     "{kid} touched it with a stick and ran all the way home."
+    ],
+    "failed": [
+     "It shrugged them off like flies and walked back into the water."
+    ],
+    "torches": [
+     "A ring of fire round the storehouse, every night.",
+     "Out on the lake, something big waits for the fire to go out."
+    ],
+    "wait": [
+     "Doors barred.",
+     "In the night, something tried the storehouse door, then went away."
+    ],
+    "beacons": [
+     "The beacons roared. In the glare it looked smaller, somehow.",
+     "It went back into the water and stayed there."
+    ],
+    "bar": [
+     "The storehouse is a mess of mud and broken jars.",
+     "Nobody wants to fetch water from the lake now."
+    ],
+    "stores": [
+     "A cart of food rolled down to the shore at dusk.",
+     "In the morning the cart was in pieces, and the lake was calm."
+    ]
+   }
+  },
+  "direwolves": {
+   "name": "The dire wolf pack",
+   "The": "The dire wolf pack",
+   "the": "the dire wolves",
+   "emoji": "🐺",
+   "areas": [
+    "forest"
+   ],
+   "chapter": 2,
+   "seasons": [
+    2,
+    3
+   ],
+   "str": 9,
+   "night": 1.3,
+   "beast": true,
+   "fire": 4,
+   "torchCost": 10,
+   "steals": 1.4,
+   "takes": [
+    "meat",
+    "smoked",
+    "milk",
+    "cheese",
+    "fish",
+    "grain"
+   ],
+   "loot": {
+    "hides": 8,
+    "meat": 10
+   },
+   "stay": 2,
+   "weight": 1,
+   "tip": "Dire wolves are wolves the size of ponies. Hunters at a hunter's lodge count extra against them, and a palisade (+5) and guards hold the wall.",
+   "signs": [
+    "A dead deer by the river, and nothing has eaten it except the best parts.",
+    "The horses will not go near the forest edge.",
+    "Paw prints in the snow as wide as a dinner plate.",
+    "{kid} heard the howl and came home crying. It was not like the other wolves."
+   ],
+   "story": [
+    "There is a howl, deeper than any wolf, and the whole valley goes silent to listen.",
+    "On the ridge, shapes against the moon. Too big. Far too big.",
+    "{elder} gathers the children in and does not say anything at all."
+   ],
+   "attack": [
+    "Winter dark.",
+    "The wind drops.",
+    "A long, low growl, right under the window.",
+    "Something heavy hits the door.",
+    "{a} holds it shut."
+   ],
+   "back": "That deep howl again. The dire wolves are back.",
+   "driven": "The dire wolves tested the wall, found the guards ready, and went back into the forest.",
+   "leaves": "The dire wolves have gone deeper into the forest.",
+   "verb": "broke into the pens",
+   "slain": "The dire wolf pack is gone. Their hides are the warmest thing anyone in the valley owns.",
+   "grave": "{a} went to bring in the last of the sheep. Only the lantern came back.",
+   "after": {
+    "slain": [
+     "The hunters came home with their spears broken and their eyes shining.",
+     "There will be a song about this."
+    ],
+    "failed": [
+     "They came home with less than they left with, and they did not talk about it."
+    ],
+    "torches": [
+     "Fires all round, every night.",
+     "The growling stays out past the light, waiting."
+    ],
+    "wait": [
+     "Doors barred.",
+     "The howling went on until dawn."
+    ],
+    "beacons": [
+     "Every beacon lit. The pack went back up the ridge.",
+     "In the morning, the snow around the fires was trampled flat."
+    ],
+    "bar": [
+     "Nobody slept.",
+     "In the morning, the pens were open."
+    ],
+    "stores": [
+     "They left the meat out at the forest edge.",
+     "The pack took it and did not come back."
+    ]
+   }
+  },
+  "wight": {
+   "name": "The barrow wight",
+   "The": "The barrow wight",
+   "the": "the barrow wight",
+   "emoji": "👻",
+   "areas": [
+    "hills"
+   ],
+   "chapter": 2,
+   "seasons": [
+    2,
+    3
+   ],
+   "str": 8,
+   "night": 1.35,
+   "dark": true,
+   "fire": 3,
+   "torchCost": 8,
+   "steals": 0.6,
+   "takes": [
+    "bread",
+    "grain",
+    "honey",
+    "cheese"
+   ],
+   "loot": {
+    "iron": 4
+   },
+   "stay": 3,
+   "weight": 1,
+   "tip": "Swords do little against a wight. Charms from the apothecary (herbs and iron) keep it back, and so does a ring of light. Brave guards help.",
+   "signs": [
+    "A cold mist came down off the old barrows and did not lift all day.",
+    "The milk went sour in the night, every pail of it.",
+    "{kid} says someone was singing on the hill. Nobody lives on the hill.",
+    "The candles in the hall all went out at once."
+   ],
+   "story": [
+    "Up on the hill, where the old kings are buried, a light comes on that nobody lit.",
+    "Cold comes down the slope like water. The fires go small and blue.",
+    "Something walks at the edge of the mist, slow and patient, and it is singing in a voice like frost."
+   ],
+   "attack": [
+    "Cold.",
+    "Every fire turns blue.",
+    "Singing, very close, very soft.",
+    "{a} cannot move.",
+    "{kid} is asking who is at the window."
+   ],
+   "back": "The cold mist is back on the barrows.",
+   "driven": "The charms and the light held. The singing went back up the hill.",
+   "leaves": "The light on the barrows has gone out. It is only a hill again.",
+   "verb": "walked through the village like a winter",
+   "slain": "The hunters went up the hill with charms and fire, and the light on the barrows went out for good.",
+   "grave": "{a} answered the singing. In the morning there was only frost on the path up to the barrows.",
+   "after": {
+    "slain": [
+     "The mist lifted by noon. The sun on the hill felt warm for the first time in weeks."
+    ],
+    "failed": [
+     "They came down the hill pale and silent and would not say what they saw."
+    ],
+    "torches": [
+     "Fires all round, every night.",
+     "The singing stays up on the hill."
+    ],
+    "wait": [
+     "Doors barred, curtains drawn.",
+     "Nobody looked out of the window. Nobody."
+    ],
+    "beacons": [
+     "The beacons burned white and steady.",
+     "The singing stopped."
+    ],
+    "bar": [
+     "The cold got in anyway.",
+     "In the morning, frost on the inside of the windows."
+    ],
+    "stores": [
+     "Bread and honey left at the foot of the barrows, like the old stories say.",
+     "The light went out. It took the offering."
+    ]
+   }
+  },
+  "wyvern": {
+   "name": "The wyvern",
+   "The": "The wyvern",
+   "the": "the wyvern",
+   "emoji": "🐉",
+   "areas": [
+    "hills"
+   ],
+   "chapter": 4,
+   "boss": true,
+   "seasons": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "str": 12,
+   "night": 1.1,
+   "flies": true,
+   "fire": 3,
+   "torchCost": 10,
+   "steals": 1.5,
+   "takes": [
+    "meat",
+    "smoked",
+    "cheese",
+    "grain",
+    "bread"
+   ],
+   "loot": {
+    "iron": 10,
+    "stone": 30
+   },
+   "stay": 4,
+   "weight": 0,
+   "tip": "A wyvern flies: walls do not stop it. The watchtower sees it coming (+3), the stone keep shelters everyone (+8), and guards with tools drive it off. Beating it counts as the raid the last chapter asks for.",
+   "signs": [
+    "A shadow passed over the fields at noon. Too big for any bird.",
+    "Sheep gone from the high meadow. Not taken off the ground: taken from above.",
+    "{kid} points at the sky over the hills and does not say anything.",
+    "The smell of smoke from the hills, where nobody lights fires."
+   ],
+   "story": [
+    "{v} has grown: smoke from all those chimneys can be seen from the far hills, and something on the far hills has seen it.",
+    "A sound like a sail cracking in the wind, and the light goes dark over the green.",
+    "It lands on the hilltop and watches the village, the way a cat watches a door. It is waiting."
+   ],
+   "attack": [
+    "Wind.",
+    "A sound like a sail cracking.",
+    "The light goes out.",
+    "Everyone in the keep.",
+    "{a} counts the children.",
+    "One short."
+   ],
+   "bossAttack": [
+    "It is on the roof.",
+    "Claws on stone, right over their heads.",
+    "{elder} says: everyone stand together.",
+    "{a} picks up a spear.",
+    "This is the night everything was built for."
+   ],
+   "back": "A shadow over the fields again.",
+   "driven": "The wyvern circled the keep three times, screamed, and flew away over the mountains.",
+   "leaves": "The wyvern has flown away over the mountains.",
+   "verb": "tore the roof off the store",
+   "slain": "The wyvern came down on the green and did not get up. The whole valley came out to see it.",
+   "grave": "{a} ran for the keep last, holding the gate for the others. The wyvern was faster.",
+   "after": {
+    "slain": [
+     "They will tell this one for a hundred years.",
+     "{kid} gets to keep one of the scales."
+    ],
+    "failed": [
+     "It shook off the spears and went back to its hill."
+    ],
+    "torches": [
+     "Fires on every roof, every night.",
+     "Up on the hill, two eyes like coals."
+    ],
+    "wait": [
+     "Everyone in the keep.",
+     "All night, the sound of wings."
+    ],
+    "beacons": [
+     "The beacons lit the keep like a lantern.",
+     "The wyvern screamed at the light and flew away."
+    ],
+    "bar": [
+     "The keep held.",
+     "The barns did not."
+    ],
+    "stores": [
+     "They drove a cart of meat up to the hill.",
+     "The wyvern took it, and went away over the mountains."
+    ]
+   }
+  }
+ },
+ "portraitLook": {
+  "pf.13": "A",
+  "pf.14": "A",
+  "pf.15": "A",
+  "pm.13": "A",
+  "pm.14": "A",
+  "pm.15": "A",
+  "pc.7": "A",
+  "pc.9": "A",
+  "pc.8": "A",
+  "pc.10": "A",
+  "pf.16": "B",
+  "pf.17": "B",
+  "pf.18": "B",
+  "pm.16": "B",
+  "pm.17": "B",
+  "pm.18": "B",
+  "pc.11": "B",
+  "pc.13": "B",
+  "pc.12": "B",
+  "pc.14": "B",
+  "pf.19": "C",
+  "pf.20": "C",
+  "pf.21": "C",
+  "pm.19": "C",
+  "pm.20": "C",
+  "pm.21": "C",
+  "pc.15": "C",
+  "pc.17": "C",
+  "pc.16": "C",
+  "pc.18": "C",
+  "pf.22": "D",
+  "pf.23": "D",
+  "pf.24": "D",
+  "pm.22": "D",
+  "pm.23": "D",
+  "pm.24": "D",
+  "pc.19": "D",
+  "pc.21": "D",
+  "pc.20": "D",
+  "pc.22": "D",
+  "pf.25": "E",
+  "pf.26": "E",
+  "pf.27": "E",
+  "pm.25": "E",
+  "pm.26": "E",
+  "pm.27": "E",
+  "pc.23": "E",
+  "pc.25": "E",
+  "pc.24": "E",
+  "pc.26": "E",
+  "pf.28": "F",
+  "pf.29": "F",
+  "pf.30": "F",
+  "pm.28": "F",
+  "pm.29": "F",
+  "pm.30": "F",
+  "pc.27": "F",
+  "pc.29": "F",
+  "pc.28": "F",
+  "pc.30": "F",
+  "pf.31": "G",
+  "pf.32": "G",
+  "pf.33": "G",
+  "pm.31": "G",
+  "pm.32": "G",
+  "pm.33": "G",
+  "pc.31": "G",
+  "pc.33": "G",
+  "pc.32": "G",
+  "pc.34": "G",
+  "pf.34": "H",
+  "pf.35": "H",
+  "pf.36": "H",
+  "pm.34": "H",
+  "pm.35": "H",
+  "pm.36": "H",
+  "pc.35": "H",
+  "pc.37": "H",
+  "pc.36": "H",
+  "pc.38": "H",
+  "pf.37": "I",
+  "pf.38": "I",
+  "pf.39": "I",
+  "pm.37": "I",
+  "pm.38": "I",
+  "pm.39": "I",
+  "pc.39": "I",
+  "pc.41": "I",
+  "pc.40": "I",
+  "pc.42": "I",
+  "pf.40": "J",
+  "pf.41": "J",
+  "pf.42": "J",
+  "pm.40": "J",
+  "pm.41": "J",
+  "pm.42": "J",
+  "pc.43": "J",
+  "pc.45": "J",
+  "pc.44": "J",
+  "pc.46": "J"
+ },
+ "portraitKid": {
+  "pc.7": "s",
+  "pc.9": "b",
+  "pc.8": "s",
+  "pc.10": "b",
+  "pc.11": "s",
+  "pc.13": "b",
+  "pc.12": "s",
+  "pc.14": "b",
+  "pc.15": "s",
+  "pc.17": "b",
+  "pc.16": "s",
+  "pc.18": "b",
+  "pc.19": "s",
+  "pc.21": "b",
+  "pc.20": "s",
+  "pc.22": "b",
+  "pc.23": "s",
+  "pc.25": "b",
+  "pc.24": "s",
+  "pc.26": "b",
+  "pc.27": "s",
+  "pc.29": "b",
+  "pc.28": "s",
+  "pc.30": "b",
+  "pc.31": "s",
+  "pc.33": "b",
+  "pc.32": "s",
+  "pc.34": "b",
+  "pc.35": "s",
+  "pc.37": "b",
+  "pc.36": "s",
+  "pc.38": "b",
+  "pc.39": "s",
+  "pc.41": "b",
+  "pc.40": "s",
+  "pc.42": "b",
+  "pc.43": "s",
+  "pc.45": "b",
+  "pc.44": "s",
+  "pc.46": "b"
+ }
 }
